@@ -88,6 +88,50 @@ namespace ppforest2::stats {
   types::FeatureVector sd(types::FeatureMatrix const& data);
 
   /**
+   * @brief Sample quantile of sorted values, by definition 7 of Hyndman and
+   *        Fan (1996).
+   *
+   * Hyndman and Fan compare nine definitions of the sample quantile, which
+   * differ in where they place the p-quantile among the order statistics.
+   * Definition 7 numbers the @p sorted values from 0 to n - 1, places the
+   * p-quantile at position `h = (n - 1) * p` and interpolates linearly
+   * between the two values around it:
+   *
+   * @code
+   *   Q(p) = x[floor(h)] + (h - floor(h)) * (x[floor(h) + 1] - x[floor(h)])
+   * @endcode
+   *
+   * The minimum is then the 0-quantile and the maximum the 1-quantile. It
+   * is the default of R's `quantile()` (`type = 7`).
+   *
+   * Hyndman, R. J. and Fan, Y. (1996). Sample quantiles in statistical
+   * packages. The American Statistician, 50(4), 361-365.
+   * https://doi.org/10.1080/00031305.1996.10473566
+   *
+   * @param sorted  Values in ascending order, at least one.
+   * @param p       Probability in [0, 1].
+   */
+  types::Feature quantile(std::vector<types::Feature> const& sorted, types::Feature p);
+
+  /** @brief A measure of the center of a sample. */
+  enum class Center { Mean, Median };
+
+  /**
+   * @brief The mean or the median of @p values, at least one.
+   *
+   * The median is `quantile(values, 0.5)`.
+   */
+  types::Feature center(types::FeatureVector const& values, Center center);
+
+  /**
+   * @brief The spread of @p values around their @p center, at least one value.
+   *
+   * The sample standard deviation around the mean, and the interquartile
+   * range (`quantile` at 0.75 minus at 0.25) around the median.
+   */
+  types::Feature spread(types::FeatureVector const& values, Center center);
+
+  /**
    * @brief Majority vote over a sequence of integer-coded class labels.
    *
    * Returns the label with the largest count. Ties are broken by the

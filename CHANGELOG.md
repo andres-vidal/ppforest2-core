@@ -3,6 +3,7 @@
 ## New features
 
 - CLI: `predict --help` describes how the data's columns are matched to the model: by name, in any order, with the last column that is not a feature read as the response, or by position for a model saved without feature names.
+- Core: the `between_centers` cutpoint strategy places the split between the two groups' projected means or medians (`center`), optionally weighted by group size, spread or standard error (`weight`). Its eight combinations are the split rules of PPforest's `rule` argument, of which only rule 1 (`mean_of_means`) was available. On the command line: `--cutpoint between_centers:center=median,weight=size`.
 
 ## Bug fixes
 

@@ -7,6 +7,7 @@
 #include <limits>
 #include <sstream>
 #include <string_view>
+#include <vector>
 
 namespace ppforest2 {
   namespace {
@@ -16,7 +17,7 @@ namespace ppforest2 {
      * Shared between `only_keys` and `require_enum`, which both build
      * messages of the form `"allowed: a, b, c"`.
      */
-    std::string join_allowed(std::initializer_list<char const*> allowed) {
+    template<typename Names> std::string join_allowed(Names const& allowed) {
       std::string out;
       bool first = true;
       for (char const* a : allowed) {
@@ -51,7 +52,7 @@ namespace ppforest2 {
     }
 
     /** @brief Linear lookup used by `only_keys` and `require_enum`. */
-    bool is_one_of(std::string_view value, std::initializer_list<char const*> allowed) {
+    template<typename Names> bool is_one_of(std::string_view value, Names const& allowed) {
       for (char const* a : allowed) {
         if (value == a) {
           return true;
@@ -184,6 +185,10 @@ namespace ppforest2 {
   }
 
   std::string JsonReader::require_enum(std::string const& key, std::initializer_list<char const*> allowed) const {
+    return require_name(key, std::vector<char const*>(allowed));
+  }
+
+  std::string JsonReader::require_name(std::string const& key, std::vector<char const*> const& allowed) const {
     auto const& v = require_present(key);
     if (!v.is_string()) {
       throw_type_error(child_path(key), "string", v);

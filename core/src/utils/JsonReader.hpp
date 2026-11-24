@@ -1,8 +1,12 @@
 #pragma once
 
+#include "utils/NameTable.hpp"
+
+#include <cstddef>
 #include <initializer_list>
 #include <limits>
 #include <string>
+#include <vector>
 
 #include <nlohmann/json.hpp>
 
@@ -79,6 +83,17 @@ namespace ppforest2 {
      *         the value is not in the allowed set.
      */
     std::string require_enum(std::string const& key, std::initializer_list<char const*> allowed) const;
+
+    /**
+     * @brief Extract a required string named in @p names, as its enum value.
+     *
+     * @throws std::runtime_error if the key is missing, not a string, or
+     *         not a name in @p names.
+     */
+    template<typename Enum, std::size_t N>
+    Enum require_enum(std::string const& key, utils::NameTable<Enum, N> const& names) const {
+      return names.value_of(require_name(key, names.names()));
+    }
 
     /**
      * @brief Extract a required integer value, optionally constrained.
@@ -191,5 +206,6 @@ namespace ppforest2 {
 
     std::string child_path(std::string const& key) const;
     nlohmann::json const& require_present(std::string const& key) const;
+    std::string require_name(std::string const& key, std::vector<char const*> const& allowed) const;
   };
 }

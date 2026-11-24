@@ -35,6 +35,12 @@ namespace ppforest2::cutpoint {
     virtual void compute(NodeContext& ctx, stats::RNG& rng) const = 0;
   };
 
+  /** @brief What each center is weighted by in a `BetweenCenters` cutpoint. */
+  enum class Weight { None, Size, Spread, StandardError };
+
   /** @brief Factory function for mean-of-means split cutpoint. */
   Cutpoint::Ptr mean_of_means();
+
+  /** @brief Factory function for a cutpoint between two group centers. */
+  Cutpoint::Ptr between_centers(stats::Center center, Weight weight);
 }

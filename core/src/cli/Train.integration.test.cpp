@@ -660,6 +660,37 @@ TEST(CLITrain, TrainWithThresholdStrategy) {
   EXPECT_EQ(j["config"]["cutpoint"]["name"], "mean_of_means");
 }
 
+/* Train with --cutpoint between_centers and both parameters saves them in the config. */
+TEST(CLITrain, TrainWithBetweenCentersParameters) {
+  TempFile const model;
+  model.clear();
+  auto result = run_ppforest2(
+      "-q train -d " + IRIS_CSV + " -n 0 -r 0 --cutpoint between_centers:center=median,weight=spread -s " + model.path()
+  );
+  ASSERT_EQ(result.exit_code, 0) << result.stderr_output;
+
+  auto j = json::parse(model.read());
+  EXPECT_EQ(j["config"]["cutpoint"]["name"], "between_centers");
+  EXPECT_EQ(j["config"]["cutpoint"]["center"], "median");
+  EXPECT_EQ(j["config"]["cutpoint"]["weight"], "spread");
+}
+
+/* A regression tree trains with a between_centers rule other than the default. */
+TEST(CLITrain, TrainRegressionWithBetweenCentersParameters) {
+  TempFile const model;
+  model.clear();
+  auto result = run_ppforest2(
+      "-q train --mode regression -d " + MTCARS_CSV +
+      " -n 0 -r 0 --cutpoint between_centers:center=median,weight=standard_error -s " + model.path()
+  );
+  ASSERT_EQ(result.exit_code, 0) << result.stderr_output;
+
+  auto j = json::parse(model.read());
+  EXPECT_EQ(j["config"]["mode"], "regression");
+  EXPECT_EQ(j["config"]["cutpoint"]["center"], "median");
+  EXPECT_EQ(j["config"]["cutpoint"]["weight"], "standard_error");
+}
+
 /* Train with all three explicit strategy flags produces correct config. */
 TEST(CLITrain, TrainWithAllStrategies) {
   TempFile const model;

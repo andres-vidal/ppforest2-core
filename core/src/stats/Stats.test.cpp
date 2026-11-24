@@ -5,6 +5,10 @@
 
 #include "utils/Macros.hpp"
 
+#include <cmath>
+#include <stdexcept>
+#include <vector>
+
 using namespace ppforest2;
 using namespace ppforest2::stats;
 using namespace ppforest2::types;
@@ -217,6 +221,76 @@ TEST(Stats, SdMatrixEqualsSqrtOfVarMatrix) {
 // ---------------------------------------------------------------------------
 // majority_vote
 // ---------------------------------------------------------------------------
+
+// Expected values are R's quantile(x, p).
+TEST(Stats, QuantileMedianOfOddCount) {
+  EXPECT_FLOAT_EQ(quantile({1.0F, 2.0F, 3.0F, 4.0F, 5.0F}, 0.5F), 3.0F);
+}
+
+TEST(Stats, QuantileMedianOfEvenCountInterpolates) {
+  EXPECT_FLOAT_EQ(quantile({0.0F, 1.0F, 2.0F, 9.0F}, 0.5F), 1.5F);
+}
+
+TEST(Stats, QuantileQuartilesAreType7) {
+  std::vector<Feature> const values = {0.0F, 1.0F, 2.0F, 9.0F};
+
+  EXPECT_FLOAT_EQ(quantile(values, 0.25F), 0.75F);
+  EXPECT_FLOAT_EQ(quantile(values, 0.75F), 3.75F);
+}
+
+TEST(Stats, QuantileInterpolatesBetweenOrderStatistics) {
+  EXPECT_FLOAT_EQ(quantile({1.0F, 3.0F, 4.0F, 10.0F}, 0.1F), 1.6F);
+}
+
+TEST(Stats, QuantileEndpointsAreMinimumAndMaximum) {
+  std::vector<Feature> const values = {-2.0F, 0.5F, 7.0F};
+
+  EXPECT_FLOAT_EQ(quantile(values, 0.0F), -2.0F);
+  EXPECT_FLOAT_EQ(quantile(values, 1.0F), 7.0F);
+}
+
+TEST(Stats, QuantileSingleValue) {
+  EXPECT_FLOAT_EQ(quantile({4.0F}, 0.25F), 4.0F);
+}
+
+TEST(Stats, QuantileEmptyThrows) {
+  EXPECT_THROW(quantile({}, 0.5F), std::runtime_error);
+}
+
+TEST(Stats, QuantileProbabilityOutOfRangeThrows) {
+  EXPECT_THROW(quantile({1.0F, 2.0F}, 1.5F), std::runtime_error);
+}
+
+// Group 0, 1, 2, 9: mean 3, median 1.5, sd sqrt(50 / 3), IQR 3.75 - 0.75 = 3.
+TEST(Stats, CenterMean) {
+  EXPECT_FLOAT_EQ(center(VEC(Feature, 0.0, 1.0, 2.0, 9.0), Center::Mean), 3.0F);
+}
+
+TEST(Stats, CenterMedian) {
+  EXPECT_FLOAT_EQ(center(VEC(Feature, 9.0, 0.0, 2.0, 1.0), Center::Median), 1.5F);
+}
+
+TEST(Stats, SpreadAroundMeanIsStandardDeviation) {
+  EXPECT_FLOAT_EQ(spread(VEC(Feature, 0.0, 1.0, 2.0, 9.0), Center::Mean), std::sqrt(50.0F / 3.0F));
+}
+
+TEST(Stats, SpreadAroundMedianIsInterquartileRange) {
+  EXPECT_FLOAT_EQ(spread(VEC(Feature, 9.0, 0.0, 2.0, 1.0), Center::Median), 3.0F);
+}
+
+TEST(Stats, SpreadOfSingleValueIsZero) {
+  EXPECT_FLOAT_EQ(spread(VEC(Feature, 4.0), Center::Mean), 0.0F);
+  EXPECT_FLOAT_EQ(spread(VEC(Feature, 4.0), Center::Median), 0.0F);
+}
+
+TEST(Stats, CenterOfEmptyThrows) {
+  EXPECT_THROW(center(FeatureVector(0), Center::Mean), std::runtime_error);
+  EXPECT_THROW(center(FeatureVector(0), Center::Median), std::runtime_error);
+}
+
+TEST(Stats, SpreadOfEmptyThrows) {
+  EXPECT_THROW(spread(FeatureVector(0), Center::Mean), std::runtime_error);
+}
 
 TEST(Stats, MajorityVoteSingleValue) {
   ASSERT_FLOAT_EQ(majority_vote({Outcome(7)}), Outcome(7));
