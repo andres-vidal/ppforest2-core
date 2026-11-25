@@ -39,6 +39,14 @@ namespace ppforest2::cutpoint {
       GroupStatistics statistics;
       statistics.size = static_cast<Feature>(projected.size());
 
+      // A constant group is centered on its value with no spread. Its float
+      // mean can differ from that value by rounding, which would give it a
+      // small spread and keep the rule without spread from applying.
+      if (projected.minCoeff() == projected.maxCoeff()) {
+        statistics.center = projected(0);
+        return statistics;
+      }
+
       // The median and the interquartile range use `stats::quantile`, the
       // definition PPforest gets from R's `quantile()`.
       statistics.center = stats::center(projected, center);
