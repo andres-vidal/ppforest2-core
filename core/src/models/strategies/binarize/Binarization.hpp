@@ -54,4 +54,10 @@ namespace ppforest2::binarize {
 
   /** @brief Factory function for no binarization: the node keeps all its groups. */
   Binarization::Ptr none();
+
+  /** @brief The gap a `NearestGroups` binarization divides the groups at. */
+  enum class Gap { Largest, MinEntropy };
+
+  /** @brief Factory function for the nearest-groups binarization. */
+  Binarization::Ptr nearest_groups(Gap gap = Gap::Largest);
 }
