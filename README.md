@@ -195,6 +195,9 @@ ppforest2 train -d data.csv --no-metrics         # skip variable importance
 | `--binarize <spec>`      | *(mode-aware)*   | Binarization strategy (e.g. `largest_gap`, `none`)                 |
 | `--grouping <spec>`      | *(mode-aware)*   | Grouping strategy (e.g. `by_label`, `by_observation`, `by_cutpoint`) |
 | `--leaf <spec>`          | *(mode-aware)*   | Leaf strategy (e.g. `majority_vote`, `mean_response`)              |
+| `--multiple-splits`      | —                | Let a class be split more than once (see [Splitting a Group More Than Once](#splitting-a-group-more-than-once)); excludes `--cutpoint`/`--grouping` |
+| `--min-entropy <X>`      | `0.5`            | With `--multiple-splits`: entropy below which a node stops; excludes `--stop` |
+| `--min-proportion <X>`   | `0.05`           | With `--multiple-splits`: share of the data at or below which a node stops; excludes `--stop` |
 | `-s, --save <file>`      | `model.json`     | Output model path (`.json` added if missing)                       |
 | `--no-save`              | —                | Skip saving the model                                              |
 | `--no-metrics`           | —                | Skip variable importance computation                               |
@@ -286,7 +289,7 @@ ppforest2 evaluate -d data.csv -n 50 -i 20
 | `--convergence-min <N>`     | `10`     | Minimum iterations before checking convergence    |
 | `--convergence-window <N>`  | `3`      | Consecutive stable checks required to stop        |
 
-All model parameters (`--size`, `--lambda`, `--seed`, `--n-vars`/`--p-vars`, `--threads`, `--max-retries`) and strategy flags (`--pp`, `--vars`, `--cutpoint`, `--stop`, `--binarize`, `--grouping`, `--leaf`) are also available.
+All model parameters (`--size`, `--lambda`, `--seed`, `--n-vars`/`--p-vars`, `--threads`, `--max-retries`, `--multiple-splits`, `--min-entropy`, `--min-proportion`) and strategy flags (`--pp`, `--vars`, `--cutpoint`, `--stop`, `--binarize`, `--grouping`, `--leaf`) are also available.
 
 ### `benchmark` — Multi-Scenario Benchmarks
 
@@ -393,6 +396,15 @@ ppforest2 train -d data.csv -n 0 --binarize none --cutpoint min_entropy --groupi
 ```
 
 `--binarize none` requires a cutpoint and a grouping that accept more than two groups, which are `min_entropy` and `by_observation`. Both also work after a binarization.
+
+`--multiple-splits` sets the cutpoint, the grouping and PPtreeExt's stop rules, and leaves the binarization as given. With the default binarization, a node with more than two groups reduces them to two and optimizes its projection again before the entropy cutpoint, as a tree that splits each group once does; `--binarize none` gives PPtreeExt's single projection over all the groups:
+
+```bash
+ppforest2 train -d data.csv -n 0 --multiple-splits                  # binarizes, as by default
+ppforest2 train -d data.csv -n 0 --multiple-splits --binarize none  # as PPtreeExt
+```
+
+`--min-entropy` and `--min-proportion` change the two thresholds (`--multiple-splits --min-entropy 0.3`), and an explicit `--stop` replaces the stop rules altogether. In a config file the shortcut is `"multiple_splits": true`, with `"min_entropy"` and `"min_proportion"`.
 
 A tree that splits a group more than once is not bounded by the number of groups, so it needs stop rules besides `pure_node`. `min_entropy:<threshold>` stops at a node whose groups have entropy below the threshold (`-sum(p * log(p))` over the group shares: 0 for a pure node, `log(G)` for G groups of equal size), and `min_proportion:<proportion>` at a node that holds at most that share of the training observations. PPtreeExt uses `0.5` and `0.05`. Both rules follow its code; the paper describes a minimum number of observations and a minimum reduction in entropy instead.
 
