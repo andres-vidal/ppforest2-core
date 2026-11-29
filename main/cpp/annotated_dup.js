@@ -48,7 +48,8 @@ var annotated_dup =
       ] ],
       [ "io", "namespaceppforest2_1_1io.html", [
         [ "csv", "namespaceppforest2_1_1io_1_1csv.html", [
-          [ "FeatureSet", "structppforest2_1_1io_1_1csv_1_1FeatureSet.html", "structppforest2_1_1io_1_1csv_1_1FeatureSet" ]
+          [ "PredictionData", "structppforest2_1_1io_1_1csv_1_1PredictionData.html", "structppforest2_1_1io_1_1csv_1_1PredictionData" ],
+          [ "ResponseColumn", "structppforest2_1_1io_1_1csv_1_1ResponseColumn.html", "structppforest2_1_1io_1_1csv_1_1ResponseColumn" ]
         ] ],
         [ "layout", "namespaceppforest2_1_1io_1_1layout.html", [
           [ "Column", "structppforest2_1_1io_1_1layout_1_1Column.html", "structppforest2_1_1io_1_1layout_1_1Column" ]

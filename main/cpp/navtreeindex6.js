@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"namespaceppforest2_1_1serialization.html#a01cba52c86eb7eac278667da8255e95b":[3,0,2,8,26],
+"namespaceppforest2_1_1serialization.html#a052bad7805eab558173c7ea9aca52354":[3,0,2,8,12],
 "namespaceppforest2_1_1serialization.html#a09eca2e12bf9f725e0e2cada774853fb":[3,0,2,8,5],
 "namespaceppforest2_1_1serialization.html#a0d3a4b3777332f1c526369d3375a4830":[3,0,2,8,31],
 "namespaceppforest2_1_1serialization.html#a107afa7dd5edd4dffbb2d201dbda07b3":[3,0,2,8,35],
@@ -247,7 +249,5 @@ var NAVTREEINDEX6 =
 "structppforest2_1_1TrainingSpec_1_1Builder_1_1Config.html#adc80e58ece9ed10a3c57a60f36aabf94":[3,0,2,28,0,0,0],
 "structppforest2_1_1TrainingSpec_1_1Builder_1_1Config.html#adc80e58ece9ed10a3c57a60f36aabf94":[4,0,1,23,0,0,0],
 "structppforest2_1_1VariableImportance.html":[3,0,2,34],
-"structppforest2_1_1VariableImportance.html":[4,0,1,29],
-"structppforest2_1_1VariableImportance.html#a56fdf2538c7867b8c5d7183a7268a4d3":[3,0,2,34,0],
-"structppforest2_1_1VariableImportance.html#a56fdf2538c7867b8c5d7183a7268a4d3":[4,0,1,29,0]
+"structppforest2_1_1VariableImportance.html":[4,0,1,29]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX7 =
 {
+"structppforest2_1_1VariableImportance.html#a56fdf2538c7867b8c5d7183a7268a4d3":[3,0,2,34,0],
+"structppforest2_1_1VariableImportance.html#a56fdf2538c7867b8c5d7183a7268a4d3":[4,0,1,29,0],
 "structppforest2_1_1VariableImportance.html#a9d993434c9ada143fd61ad34d87eadc7":[3,0,2,34,1],
 "structppforest2_1_1VariableImportance.html#a9d993434c9ada143fd61ad34d87eadc7":[4,0,1,29,1],
 "structppforest2_1_1VariableImportance.html#aedc45885ac99406da00595eba4fc5a44":[3,0,2,34,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX7 =
 "structppforest2_1_1cli_1_1Params.html#afa5909b3a7a98f16fa84a6e6e3b620f1":[3,0,2,1,7,7],
 "structppforest2_1_1cli_1_1Params.html#afa5909b3a7a98f16fa84a6e6e3b620f1":[4,0,1,1,7,7],
 "structppforest2_1_1cli_1_1ScenarioResult.html":[3,0,2,1,8],
-"structppforest2_1_1cli_1_1ScenarioResult.html":[4,0,1,1,8],
-"structppforest2_1_1cli_1_1ScenarioResult.html#a0c55bd0a3cc116bac43e9edfeea0320f":[3,0,2,1,8,3],
-"structppforest2_1_1cli_1_1ScenarioResult.html#a0c55bd0a3cc116bac43e9edfeea0320f":[4,0,1,1,8,3]
+"structppforest2_1_1cli_1_1ScenarioResult.html":[4,0,1,1,8]
 };

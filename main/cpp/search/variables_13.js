@@ -1,7 +1,7 @@
 var searchData=
 [
   ['value_0',['value',['../classppforest2_1_1TreeLeaf.html#a3dcede83d0b1792a8dd9c06707443763',1,'ppforest2::TreeLeaf::value'],['../structppforest2_1_1viz_1_1NodeData.html#afa33392d520aff7a552fbaecfa8bb1e3',1,'ppforest2::viz::NodeData::value']]],
-  ['values_1',['values',['../structppforest2_1_1stats_1_1ConfusionMatrix.html#a2d3e3a8f8d3a9eb59cce5fe877a02088',1,'ppforest2::stats::ConfusionMatrix']]],
+  ['values_1',['values',['../structppforest2_1_1io_1_1csv_1_1ResponseColumn.html#a875508cb542458faf73500669b9763bf',1,'ppforest2::io::csv::ResponseColumn::values'],['../structppforest2_1_1stats_1_1ConfusionMatrix.html#a2d3e3a8f8d3a9eb59cce5fe877a02088',1,'ppforest2::stats::ConfusionMatrix::values']]],
   ['var_5fi_2',['var_i',['../classppforest2_1_1viz_1_1SpatialVisitor.html#a618949950c9b5954a0ea234ac40386b9',1,'ppforest2::viz::SpatialVisitor']]],
   ['var_5fj_3',['var_j',['../classppforest2_1_1viz_1_1SpatialVisitor.html#a728721406a96b1e61f7d08bc3cc55336',1,'ppforest2::viz::SpatialVisitor']]],
   ['var_5fselection_4',['var_selection',['../structppforest2_1_1NodeContext.html#a43619c7e57131486517c2182bab1fc58',1,'ppforest2::NodeContext']]],

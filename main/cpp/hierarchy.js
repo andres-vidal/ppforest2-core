@@ -28,7 +28,6 @@ var hierarchy =
       [ "ppforest2::cli::ScenarioResult", "structppforest2_1_1cli_1_1ScenarioResult.html", null ]
     ] ],
     [ "ppforest2::serialization::Export< T >", "structppforest2_1_1serialization_1_1Export.html", null ],
-    [ "ppforest2::io::csv::FeatureSet", "structppforest2_1_1io_1_1csv_1_1FeatureSet.html", null ],
     [ "ppforest2::stats::GroupPartition", "classppforest2_1_1stats_1_1GroupPartition.html", null ],
     [ "ppforest2::viz::HalfSpace", "structppforest2_1_1viz_1_1HalfSpace.html", null ],
     [ "ppforest2::JsonReader", "classppforest2_1_1JsonReader.html", null ],
@@ -54,6 +53,7 @@ var hierarchy =
     [ "ppforest2::stats::Normal", "classppforest2_1_1stats_1_1Normal.html", null ],
     [ "ppforest2::io::Output", "structppforest2_1_1io_1_1Output.html", null ],
     [ "ppforest2::cli::Params", "structppforest2_1_1cli_1_1Params.html", null ],
+    [ "ppforest2::io::csv::PredictionData", "structppforest2_1_1io_1_1csv_1_1PredictionData.html", null ],
     [ "ppforest2::cli::serve::PredictionResult", "structppforest2_1_1cli_1_1serve_1_1PredictionResult.html", null ],
     [ "ppforest2::cli::serve::PredictionStore", "classppforest2_1_1cli_1_1serve_1_1PredictionStore.html", null ],
     [ "ProcessResult", "structProcessResult.html", null ],
@@ -62,6 +62,7 @@ var hierarchy =
     [ "ppforest2::stats::simulation::params::Regression", "structppforest2_1_1stats_1_1simulation_1_1params_1_1Regression.html", null ],
     [ "ppforest2::stats::RegressionMetrics", "structppforest2_1_1stats_1_1RegressionMetrics.html", null ],
     [ "ppforest2::cli::serve::Response", "structppforest2_1_1cli_1_1serve_1_1Response.html", null ],
+    [ "ppforest2::io::csv::ResponseColumn", "structppforest2_1_1io_1_1csv_1_1ResponseColumn.html", null ],
     [ "ppforest2::pp::ProjectionPursuit::Result", "structppforest2_1_1pp_1_1ProjectionPursuit_1_1Result.html", null ],
     [ "ppforest2::vars::VariableSelection::Result", "structppforest2_1_1vars_1_1VariableSelection_1_1Result.html", null ],
     [ "std::runtime_error", null, [
