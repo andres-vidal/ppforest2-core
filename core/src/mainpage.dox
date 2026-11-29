@@ -49,7 +49,7 @@
  *     0, 0, 0, 3,                   // size (0 = single tree), seed, threads, max_retries
  *     pp::pda(0.0),                 // LDA (no penalty)
  *     vars::all(),                  // use all variables
- *     cutpoint::mean_of_means());   // midpoint split rule
+ *     cutpoint::between_centers()); // midpoint of group means
  *
  *   // Train via the unified entry point:
  *   auto model = Model::train(spec, data.x, data.y);
@@ -73,7 +73,7 @@
  *     500, 0, 0, 3,                 // size, seed, threads, max_retries
  *     pp::pda(0.0),                 // LDA
  *     vars::uniform(3),             // sample 3 variables per split
- *     cutpoint::mean_of_means());   // midpoint split rule
+ *     cutpoint::between_centers()); // midpoint of group means
  *
  *   // Use the typed factory when you want classification-specific API
  *   // (proportions, oob_error) without downcasting from the bimodal base.
@@ -130,9 +130,9 @@
  *   vars::Uniform (sample @c count variables uniformly at random, for forests).
  *
  * - **cutpoint::Cutpoint** — split cutpoint computation. \n
- *   Built-in: cutpoint::MeanOfMeans (midpoint of projected group means),
- *   cutpoint::BetweenCenters (between the group means or medians, optionally
- *   weighted by group size, spread or standard error).
+ *   Built-in: cutpoint::BetweenCenters (between the group means or medians,
+ *   optionally weighted by group size, spread or standard error; by default,
+ *   the midpoint of the group means).
  *
  * - **stop::StopRule** — node stopping condition. \n
  *   Built-in: stop::PureNode (stop when the node contains a single group).
@@ -157,14 +157,14 @@
  *     0, 0, 0, 3,                   // size, seed, threads, max_retries
  *     pp::pda(0.5),                 // PDA with lambda = 0.5
  *     vars::all(),                  // use all variables
- *     cutpoint::mean_of_means());   // midpoint of group means
+ *     cutpoint::between_centers()); // midpoint of group means
  *
  *   // Random forest:
  *   TrainingSpec spec(
  *     100, 0, 0, 3,                 // size, seed, threads, max_retries
  *     pp::pda(0.5),                 // PDA with lambda = 0.5
  *     vars::uniform(4),             // sample 4 variables per split
- *     cutpoint::mean_of_means());   // midpoint of group means
+ *     cutpoint::between_centers()); // midpoint of group means
  * @endcode
  *
  * Strategies are held via `shared_ptr` and are immutable after construction,

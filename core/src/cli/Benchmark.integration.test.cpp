@@ -230,7 +230,7 @@ TEST(CLIBenchmark, BenchmarkWithStrategyConfig) {
       "p_vars": 0.5,
       "iterations": 1,
       "pp": { "name": "pda", "lambda": 0.3 },
-      "cutpoint": { "name": "mean_of_means" }
+      "cutpoint": { "name": "between_centers" }
     },
     "scenarios": [
       { "name": "strat-forest", "n": 50, "p": 3, "g": 2, "size": 5, "p_vars": 0.67 },

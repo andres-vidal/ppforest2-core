@@ -37,7 +37,7 @@ namespace ppforest2::cli {
 
     sub->add_option("--pp", model.pp_input, "PP strategy (e.g. pda, pda:lambda=0.5)");
     sub->add_option("--vars", model.vars_input, "Variable selection strategy (e.g. all, uniform:count=3)");
-    sub->add_option("--cutpoint", model.cutpoint_input, "Split cutpoint strategy (e.g. mean_of_means)");
+    sub->add_option("--cutpoint", model.cutpoint_input, "Split cutpoint strategy (e.g. between_centers:center=median)");
     sub->add_option(
         "--stop",
         model.stop_inputs,

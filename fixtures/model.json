@@ -4,7 +4,7 @@
       "name": "largest_gap"
     },
     "cutpoint": {
-      "name": "mean_of_means"
+      "name": "between_centers"
     },
     "data": "data/classification/iris.csv",
     "grouping": {

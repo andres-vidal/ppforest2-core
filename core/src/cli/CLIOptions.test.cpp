@@ -894,10 +894,10 @@ TEST(ParseArgs, VarsStrategyUnknownParamStoresConfig) {
   EXPECT_EQ(opts.model.vars_config["unknown"].get<int>(), 1);
 }
 
-/* --cutpoint mean_of_means is accepted. */
-TEST(ParseArgs, ThresholdStrategyMeanOfMeans) {
-  auto opts = parse({"ppforest2", "train", "-d", IRIS_PATH.c_str(), "--cutpoint", "mean_of_means"});
-  EXPECT_EQ(opts.model.cutpoint_input, "mean_of_means");
+/* --cutpoint between_centers is accepted. */
+TEST(ParseArgs, ThresholdStrategyBetweenCenters) {
+  auto opts = parse({"ppforest2", "train", "-d", IRIS_PATH.c_str(), "--cutpoint", "between_centers"});
+  EXPECT_EQ(opts.model.cutpoint_input, "between_centers");
 }
 
 /* --cutpoint with an unknown strategy name stores the config; error at construction time. */
@@ -930,11 +930,11 @@ TEST(ParseArgs, AllExplicitStrategies) {
        "--vars",
        "uniform:count=2",
        "--cutpoint",
-       "mean_of_means"}
+       "between_centers"}
   );
   EXPECT_EQ(opts.model.pp_input, "pda:lambda=0.3");
   EXPECT_EQ(opts.model.vars_input, "uniform:count=2");
-  EXPECT_EQ(opts.model.cutpoint_input, "mean_of_means");
+  EXPECT_EQ(opts.model.cutpoint_input, "between_centers");
   EXPECT_FLOAT_EQ(opts.model.pp_config["lambda"].get<float>(), 0.3F);
   EXPECT_EQ(opts.model.vars_config["count"].get<int>(), 2);
 }

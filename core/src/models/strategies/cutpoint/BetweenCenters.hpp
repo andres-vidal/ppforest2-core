@@ -21,7 +21,7 @@ namespace ppforest2::cutpoint {
    *
    * | center | weight         | PPforest rule |
    * |--------|----------------|---------------|
-   * | mean   | none           | 1 (same as MeanOfMeans) |
+   * | mean   | none           | 1 |
    * | mean   | size           | 2 |
    * | mean   | spread         | 3 (standard deviation) |
    * | mean   | standard_error | 4 (standard deviation / sqrt(n)) |
@@ -35,8 +35,8 @@ namespace ppforest2::cutpoint {
    * either group has no spread, `spread` falls back to `none` and
    * `standard_error` to `size`, as PPforest does.
    *
-   * In JSON and on the command line, `center` defaults to `mean` and
-   * `weight` to `none`.
+   * `center` defaults to `mean` and `weight` to `none`, the midpoint of
+   * the two means, which is the default cutpoint of a training spec.
    */
   class BetweenCenters : public Cutpoint {
   public:

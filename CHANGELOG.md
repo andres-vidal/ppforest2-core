@@ -1,9 +1,13 @@
 # ppforest2 (development version)
 
+## Breaking changes
+
+- Core: the `mean_of_means` cutpoint strategy is removed. `between_centers` with its defaults (`center=mean`, `weight=none`) computes the same midpoint of the two groups' projected means and replaces it as the default cutpoint. A saved model or configuration file that names `mean_of_means` no longer loads; use `between_centers` instead.
+
 ## New features
 
 - CLI: `predict --help` describes how the data's columns are matched to the model: by name, in any order, with the last column that is not a feature read as the response, or by position for a model saved without feature names.
-- Core: the `between_centers` cutpoint strategy places the split between the two groups' projected means or medians (`center`), optionally weighted by group size, spread or standard error (`weight`). Its eight combinations are the split rules of PPforest's `rule` argument, of which only rule 1 (`mean_of_means`) was available. On the command line: `--cutpoint between_centers:center=median,weight=size`.
+- Core: the `between_centers` cutpoint strategy places the split between the two groups' projected means or medians (`center`), optionally weighted by group size, spread or standard error (`weight`). Its eight combinations are the split rules of PPforest's `rule` argument, of which only rule 1 was available. `between_centers` without parameters is that rule and the default cutpoint. On the command line: `--cutpoint between_centers:center=median,weight=size`.
 
 ## Bug fixes
 

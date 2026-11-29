@@ -8,7 +8,7 @@
  *
  * Contains the abstract Cutpoint interface and concrete implementations
  * that determine the split cutpoint in projected space. The built-in
- * MeanOfMeans uses the midpoint of the two group means.
+ * BetweenCenters places it between the two projected group centers.
  */
 namespace ppforest2 {
   struct NodeContext;
@@ -38,9 +38,11 @@ namespace ppforest2::cutpoint {
   /** @brief What each center is weighted by in a `BetweenCenters` cutpoint. */
   enum class Weight { None, Size, Spread, StandardError };
 
-  /** @brief Factory function for mean-of-means split cutpoint. */
-  Cutpoint::Ptr mean_of_means();
-
-  /** @brief Factory function for a cutpoint between two group centers. */
-  Cutpoint::Ptr between_centers(stats::Center center, Weight weight);
+  /**
+   * @brief Factory function for a cutpoint between two group centers.
+   *
+   * The defaults are the midpoint of the two means, the default cutpoint
+   * of a training spec.
+   */
+  Cutpoint::Ptr between_centers(stats::Center center = stats::Center::Mean, Weight weight = Weight::None);
 }

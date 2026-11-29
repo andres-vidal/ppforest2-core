@@ -124,7 +124,7 @@ namespace ppforest2::cutpoint {
     JsonReader const r{j, "between_centers"};
     r.only_keys({"name", "center", "weight"});
 
-    // Both are optional: the mean of means is the cutpoint by default.
+    // Both are optional: the midpoint of the means is the cutpoint by default.
     auto const center = r.contains("center") ? r.require_enum("center", center_names) : Center::Mean;
     auto const weight = r.contains("weight") ? r.require_enum("weight", weight_names) : Weight::None;
 

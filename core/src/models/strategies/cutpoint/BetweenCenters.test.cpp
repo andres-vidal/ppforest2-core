@@ -3,7 +3,6 @@
 
 #include "models/strategies/cutpoint/BetweenCenters.hpp"
 #include "models/strategies/cutpoint/Cutpoint.hpp"
-#include "models/strategies/cutpoint/MeanOfMeans.hpp"
 #include "models/strategies/NodeContext.hpp"
 #include "test/NodeContextFixture.hpp"
 #include "utils/Macros.hpp"
@@ -73,6 +72,12 @@ TEST(CutpointBetweenCenters, FromJsonDefaultsToMeanWithoutWeight) {
   EXPECT_EQ(BetweenCenters::from_json(j)->to_json(), expected);
 }
 
+TEST(CutpointBetweenCenters, FactoryDefaultsToMeanWithoutWeight) {
+  json const expected = {{"name", "between_centers"}, {"center", "mean"}, {"weight", "none"}};
+
+  EXPECT_EQ(between_centers()->to_json(), expected);
+}
+
 TEST(CutpointBetweenCenters, FromJsonUnknownCenterThrows) {
   json const j = {{"name", "between_centers"}, {"center", "mode"}};
   EXPECT_THROW(BetweenCenters::from_json(j), std::runtime_error);
@@ -97,6 +102,11 @@ TEST(CutpointBetweenCenters, RegistryLookup) {
   EXPECT_EQ(strategy->to_json(), j);
 }
 
+TEST(CutpointBetweenCenters, RegistryUnknownStrategyThrows) {
+  json const j = {{"name", "unknown_cutpoint"}};
+  EXPECT_THROW(Cutpoint::from_json(j), std::runtime_error);
+}
+
 TEST(CutpointBetweenCenters, SupportsBothModes) {
   auto const modes = BetweenCenters(Center::Mean, Weight::None).supported_modes();
 
@@ -109,14 +119,20 @@ TEST(CutpointBetweenCenters, DisplayNameNamesCenterAndWeight) {
 }
 
 /* PPforest rule 1: (3 + 14) / 2. */
-TEST(CutpointBetweenCenters, MeanWithoutWeightIsMeanOfMeans) {
+TEST(CutpointBetweenCenters, MeanWithoutWeightIsMidpointOfMeans) {
   EXPECT_FLOAT_EQ(cutpoint_of(Center::Mean, Weight::None), 8.5F);
+}
 
-  NodeContextFixture f(MAT(Feature, rows(7), 0, 1, 2, 9, 10, 12, 20), VEC(GroupId, 0, 0, 0, 0, 1, 1, 1));
-  f.ctx.projector = VEC(Feature, 1);
-  MeanOfMeans().locate(f.ctx, f.rng);
+/*
+ * Group 0 rows [1, 0], [0, 1] and group 1 rows [4, 0], [0, 4] project onto
+ * [1, 1] as 1, 1 and 4, 4: the midpoint of the means is 2.5.
+ */
+TEST(CutpointBetweenCenters, MeanWithoutWeightProjectsEveryFeature) {
+  NodeContextFixture f(MAT(Feature, rows(4), 1, 0, 0, 1, 4, 0, 0, 4), VEC(GroupId, 0, 0, 1, 1));
+  f.ctx.projector = VEC(Feature, 1, 1);
+  between_centers()->locate(f.ctx, f.rng);
 
-  EXPECT_FLOAT_EQ(cutpoint_of(Center::Mean, Weight::None), f.ctx.cutpoint.value());
+  EXPECT_FLOAT_EQ(f.ctx.cutpoint.value(), 2.5F);
 }
 
 /* PPforest rule 2: each mean weighted by the other group's size, (3 * 3 + 14 * 4) / 7. */

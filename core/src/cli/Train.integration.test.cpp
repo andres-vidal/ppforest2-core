@@ -352,7 +352,7 @@ TEST(CLITrain, ConfigFileExplicitStrategies) {
     out << R"({
       "pp": { "name": "pda", "lambda": 0.3 },
       "vars": { "name": "uniform", "count": 2 },
-      "cutpoint": { "name": "mean_of_means" },
+      "cutpoint": { "name": "between_centers" },
       "size": 5,
       "seed": 0
     })";
@@ -649,15 +649,15 @@ TEST(CLITrain, TrainWithVarsAll) {
   EXPECT_EQ(j["config"]["vars"]["name"], "all");
 }
 
-/* Train with --cutpoint mean_of_means saves cutpoint config. */
+/* Train with --cutpoint between_centers saves cutpoint config. */
 TEST(CLITrain, TrainWithThresholdStrategy) {
   TempFile const model;
   model.clear();
-  auto result = run_ppforest2("-q train -d " + IRIS_CSV + " -n 5 -r 0 --cutpoint mean_of_means -s " + model.path());
+  auto result = run_ppforest2("-q train -d " + IRIS_CSV + " -n 5 -r 0 --cutpoint between_centers -s " + model.path());
   EXPECT_EQ(result.exit_code, 0);
 
   auto j = json::parse(model.read());
-  EXPECT_EQ(j["config"]["cutpoint"]["name"], "mean_of_means");
+  EXPECT_EQ(j["config"]["cutpoint"]["name"], "between_centers");
 }
 
 /* Train with --cutpoint between_centers and both parameters saves them in the config. */
@@ -698,7 +698,7 @@ TEST(CLITrain, TrainWithAllStrategies) {
   auto result = run_ppforest2(
       "-q train -d " + IRIS_CSV +
       " -n 5 -r 0 "
-      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint mean_of_means "
+      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint between_centers "
       "-s " +
       model.path()
   );
@@ -709,7 +709,7 @@ TEST(CLITrain, TrainWithAllStrategies) {
   EXPECT_FLOAT_EQ(j["config"]["pp"]["lambda"].get<float>(), 0.3F);
   EXPECT_EQ(j["config"]["vars"]["name"], "uniform");
   EXPECT_EQ(j["config"]["vars"]["count"], 2);
-  EXPECT_EQ(j["config"]["cutpoint"]["name"], "mean_of_means");
+  EXPECT_EQ(j["config"]["cutpoint"]["name"], "between_centers");
 }
 
 /* Train with --leaf majority_vote saves leaf config. */
@@ -747,7 +747,7 @@ TEST(CLITrain, StrategyConfigNoDisplayName) {
   auto result = run_ppforest2(
       "-q train -d " + IRIS_CSV +
       " -n 5 -r 0 "
-      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint mean_of_means "
+      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint between_centers "
       "-s " +
       model.path()
   );
@@ -808,7 +808,7 @@ TEST(CLITrain, ImplicitExplicitVarsEquivalent) {
       << "Exports from --n-vars and --vars should be identical";
 }
 
-/* -l 0.3 --n-vars 2 and --pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint mean_of_means produce identical exports. */
+/* -l 0.3 --n-vars 2 and --pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint between_centers produce identical exports. */
 TEST(CLITrain, ImplicitExplicitAllEquivalent) {
   TempFile const model_implicit;
   TempFile const model_explicit;
@@ -819,7 +819,7 @@ TEST(CLITrain, ImplicitExplicitAllEquivalent) {
   auto r2 = run_ppforest2(
       "-q train -d " + IRIS_CSV +
       " -n 5 -r 0 "
-      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint mean_of_means -s " +
+      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint between_centers -s " +
       model_explicit.path()
   );
   ASSERT_EQ(r1.exit_code, 0);
@@ -829,7 +829,7 @@ TEST(CLITrain, ImplicitExplicitAllEquivalent) {
       << "Exports from shortcuts and --pp/--vars/--cutpoint should be identical";
 }
 
-/* Single tree: -l 0.5 and --pp pda:lambda=0.5 --vars all --cutpoint mean_of_means produce identical exports. */
+/* Single tree: -l 0.5 and --pp pda:lambda=0.5 --vars all --cutpoint between_centers produce identical exports. */
 TEST(CLITrain, ImplicitExplicitSingleTreeEquivalent) {
   TempFile const model_implicit;
   TempFile const model_explicit;
@@ -840,7 +840,7 @@ TEST(CLITrain, ImplicitExplicitSingleTreeEquivalent) {
   auto r2 = run_ppforest2(
       "-q train -d " + IRIS_CSV +
       " -n 0 -r 0 "
-      "--pp pda:lambda=0.5 --vars all --cutpoint mean_of_means -s " +
+      "--pp pda:lambda=0.5 --vars all --cutpoint between_centers -s " +
       model_explicit.path()
   );
   ASSERT_EQ(r1.exit_code, 0);

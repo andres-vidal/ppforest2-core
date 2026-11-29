@@ -4,7 +4,7 @@
  *        the post-compute invariant on `ctx.cutpoint`, the 2-group
  *        precondition on the active partition, and the
  *        orient-by-projected-mean step that writes `ctx.lower_group` /
- *        `ctx.upper_group`. Concrete subclasses (`MeanOfMeans`, ...) are
+ *        `ctx.upper_group`. Concrete subclasses (`BetweenCenters`, ...) are
  *        exercised elsewhere.
  */
 #include <gtest/gtest.h>

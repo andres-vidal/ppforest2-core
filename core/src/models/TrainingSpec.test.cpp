@@ -6,6 +6,7 @@
 #include <nlohmann/json.hpp>
 
 #include "models/TrainingSpec.hpp"
+#include "models/strategies/cutpoint/BetweenCenters.hpp"
 #include "utils/UserError.hpp"
 
 using namespace ppforest2;
@@ -97,7 +98,7 @@ TEST(TrainingSpec, FromJsonDefaultsOptionalFields) {
   json const j = {
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "pure_node"}}},
       {"binarize", {{"name", "largest_gap"}}},
       {"grouping", {{"name", "by_label"}}},
@@ -122,7 +123,7 @@ TEST(TrainingSpec, FromJsonDefaultsOptionalFields) {
 TEST(TrainingSpec, FromJsonMissingPPDefaultsToPda) {
   json const j = {
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "pure_node"}}},
       {"binarize", {{"name", "largest_gap"}}},
       {"grouping", {{"name", "by_label"}}},
@@ -135,7 +136,7 @@ TEST(TrainingSpec, FromJsonMissingPPDefaultsToPda) {
 TEST(TrainingSpec, FromJsonMissingVarsDefaultsToAll) {
   json const j = {
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "pure_node"}}},
       {"binarize", {{"name", "largest_gap"}}},
       {"grouping", {{"name", "by_label"}}},
@@ -145,7 +146,7 @@ TEST(TrainingSpec, FromJsonMissingVarsDefaultsToAll) {
   EXPECT_EQ(spec->vars->to_json().at("name"), "all");
 }
 
-TEST(TrainingSpec, FromJsonMissingCutpointDefaultsToMeanOfMeans) {
+TEST(TrainingSpec, FromJsonMissingCutpointDefaultsToBetweenCenters) {
   json const j = {
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
@@ -155,7 +156,7 @@ TEST(TrainingSpec, FromJsonMissingCutpointDefaultsToMeanOfMeans) {
       {"leaf", {{"name", "majority_vote"}}}
   };
   auto spec = TrainingSpec::from_json(j);
-  EXPECT_EQ(spec->cutpoint->to_json().at("name"), "mean_of_means");
+  EXPECT_EQ(spec->cutpoint->to_json().at("name"), "between_centers");
 }
 
 TEST(TrainingSpec, FromJsonMissingStopUsesClassificationDefault) {
@@ -163,7 +164,7 @@ TEST(TrainingSpec, FromJsonMissingStopUsesClassificationDefault) {
       {"mode", "classification"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"binarize", {{"name", "largest_gap"}}},
       {"grouping", {{"name", "by_label"}}},
       {"leaf", {{"name", "majority_vote"}}}
@@ -177,7 +178,7 @@ TEST(TrainingSpec, FromJsonMissingStopUsesRegressionDefault) {
       {"mode", "regression"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"binarize", {{"name", "disabled"}}},
       {"grouping", {{"name", "by_cutpoint"}}},
       {"leaf", {{"name", "mean_response"}}}
@@ -196,7 +197,7 @@ TEST(TrainingSpec, FromJsonMissingBinarizeUsesModeDefault) {
       {"mode", "classification"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "pure_node"}}},
       {"grouping", {{"name", "by_label"}}},
       {"leaf", {{"name", "majority_vote"}}}
@@ -207,7 +208,7 @@ TEST(TrainingSpec, FromJsonMissingBinarizeUsesModeDefault) {
       {"mode", "regression"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "min_size"}, {"min_size", 5}}},
       {"grouping", {{"name", "by_cutpoint"}}},
       {"leaf", {{"name", "mean_response"}}}
@@ -220,7 +221,7 @@ TEST(TrainingSpec, FromJsonMissingGroupingUsesModeDefault) {
       {"mode", "classification"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "pure_node"}}},
       {"binarize", {{"name", "largest_gap"}}},
       {"leaf", {{"name", "majority_vote"}}}
@@ -231,7 +232,7 @@ TEST(TrainingSpec, FromJsonMissingGroupingUsesModeDefault) {
       {"mode", "regression"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "min_size"}, {"min_size", 5}}},
       {"binarize", {{"name", "disabled"}}},
       {"leaf", {{"name", "mean_response"}}}
@@ -244,7 +245,7 @@ TEST(TrainingSpec, FromJsonMissingLeafUsesModeDefault) {
       {"mode", "classification"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "pure_node"}}},
       {"binarize", {{"name", "largest_gap"}}},
       {"grouping", {{"name", "by_label"}}}
@@ -255,7 +256,7 @@ TEST(TrainingSpec, FromJsonMissingLeafUsesModeDefault) {
       {"mode", "regression"},
       {"pp", {{"name", "pda"}, {"lambda", 0.3}}},
       {"vars", {{"name", "uniform"}, {"count", 2}}},
-      {"cutpoint", {{"name", "mean_of_means"}}},
+      {"cutpoint", {{"name", "between_centers"}}},
       {"stop", {{"name", "min_size"}, {"min_size", 5}}},
       {"binarize", {{"name", "disabled"}}},
       {"grouping", {{"name", "by_cutpoint"}}}
@@ -298,7 +299,7 @@ TEST(TrainingSpec, ToJsonContainsAllStrategyFields) {
 
   EXPECT_EQ(j["pp"], pp::pda(0.3F)->to_json());
   EXPECT_EQ(j["vars"], vars::uniform(2)->to_json());
-  EXPECT_EQ(j["cutpoint"], cutpoint::mean_of_means()->to_json());
+  EXPECT_EQ(j["cutpoint"], cutpoint::between_centers()->to_json());
   EXPECT_EQ(j["stop"], stop::pure_node()->to_json());
   EXPECT_EQ(j["binarize"], binarize::largest_gap()->to_json());
   EXPECT_EQ(j["grouping"], grouping::by_label()->to_json());
@@ -485,7 +486,7 @@ TEST(TrainingSpec, ApplyDefaultsClassification) {
 
   EXPECT_EQ(b.config.pp->to_json().at("name"), "pda");
   EXPECT_EQ(b.config.vars->to_json().at("name"), "all");
-  EXPECT_EQ(b.config.cutpoint->to_json().at("name"), "mean_of_means");
+  EXPECT_EQ(b.config.cutpoint->to_json().at("name"), "between_centers");
   EXPECT_EQ(b.config.stop->to_json().at("name"), "pure_node");
   EXPECT_EQ(b.config.binarization->to_json().at("name"), "largest_gap");
   EXPECT_EQ(b.config.grouping->to_json().at("name"), "by_label");
@@ -498,7 +499,7 @@ TEST(TrainingSpec, ApplyDefaultsRegression) {
 
   EXPECT_EQ(b.config.pp->to_json().at("name"), "pda");
   EXPECT_EQ(b.config.vars->to_json().at("name"), "all");
-  EXPECT_EQ(b.config.cutpoint->to_json().at("name"), "mean_of_means");
+  EXPECT_EQ(b.config.cutpoint->to_json().at("name"), "between_centers");
   // Regression stop: composite `any` of min_size(5) and min_variance(0.01).
   auto const& sj = b.config.stop->to_json();
   EXPECT_EQ(sj.at("name"), "any");
