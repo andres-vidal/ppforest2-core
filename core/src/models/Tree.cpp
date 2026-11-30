@@ -98,7 +98,7 @@ namespace ppforest2 {
       spec.select_vars(ctx, rng);
 
       spec.find_projection(ctx, rng);
-      if (step.y.groups.size() > 2) {
+      if (step.y.groups.size() > 2 && spec.binarization->binarizes()) {
         spec.make_binary(ctx, rng);
         spec.find_projection(ctx, rng);
       }
