@@ -190,7 +190,7 @@ namespace ppforest2 {
        * Defaults by mode:
        * - `pp`:       `pp::pda(0.0)`                 (both modes)
        * - `vars`:     `vars::all()`                  (both modes)
-       * - `cutpoint`: `cutpoint::mean_of_means()`    (both modes)
+       * - `cutpoint`: `cutpoint::between_centers()`  (both modes)
        * - `stop`:     `stop::pure_node()` for classification;
        *               `stop::any({min_size(5), min_variance(0.01)})` for regression
        * - `binarize`: `binarize::largest_gap()` for classification;

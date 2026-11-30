@@ -22,8 +22,8 @@ add_library(ppforest2-strategies STATIC
   binarize/Binarization.cpp
   binarize/Disabled.cpp
   binarize/LargestGap.cpp
+  cutpoint/BetweenCenters.cpp
   cutpoint/Cutpoint.cpp
-  cutpoint/MeanOfMeans.cpp
   grouping/ByCutpoint.cpp
   grouping/ByLabel.cpp
   grouping/Grouping.cpp

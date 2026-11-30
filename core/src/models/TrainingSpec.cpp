@@ -32,7 +32,7 @@ namespace ppforest2 {
         c.vars = vars::all();
       }
       if (!c.cutpoint) {
-        c.cutpoint = cutpoint::mean_of_means();
+        c.cutpoint = cutpoint::between_centers();
       }
     }
 

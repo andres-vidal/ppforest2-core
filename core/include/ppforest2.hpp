@@ -20,7 +20,7 @@
 #include "models/strategies/vars/All.hpp"
 
 #include "models/strategies/cutpoint/Cutpoint.hpp"
-#include "models/strategies/cutpoint/MeanOfMeans.hpp"
+#include "models/strategies/cutpoint/BetweenCenters.hpp"
 
 #include "models/strategies/stop/StopRule.hpp"
 #include "models/strategies/stop/PureNode.hpp"

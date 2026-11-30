@@ -2,6 +2,7 @@
 
 #include "test/ThrowsWith.hpp"
 #include "utils/JsonReader.hpp"
+#include "utils/NameTable.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -65,6 +66,35 @@ TEST(JsonReader, RequireEnumWrongType) {
   json const j = {{"mode", 1}};
   JsonReader const r(j, "config");
   EXPECT_TRUE(throws_with([&] { r.require_enum("mode", {"a", "b"}); }, "config.mode: expected string"));
+}
+
+namespace {
+  enum class Shape { Circle, Square };
+
+  constexpr auto shape_names = utils::name_table<Shape>({
+      {Shape::Circle, "circle"},
+      {Shape::Square, "square"},
+  });
+}
+
+TEST(JsonReader, RequireEnumFromTableReturnsValue) {
+  json const j = {{"shape", "square"}};
+  JsonReader const r(j, "config");
+  EXPECT_EQ(r.require_enum("shape", shape_names), Shape::Square);
+}
+
+TEST(JsonReader, RequireEnumFromTableInvalidListsNames) {
+  json const j = {{"shape", "triangle"}};
+  JsonReader const r(j, "config");
+  EXPECT_TRUE(throws_with(
+      [&] { r.require_enum("shape", shape_names); }, "config.shape: must be one of [circle, square] (got 'triangle')"
+  ));
+}
+
+TEST(JsonReader, RequireEnumFromTableWrongType) {
+  json const j = {{"shape", 1}};
+  JsonReader const r(j, "config");
+  EXPECT_TRUE(throws_with([&] { r.require_enum("shape", shape_names); }, "config.shape: expected string"));
 }
 
 TEST(JsonReader, RequireIntRangeOk) {

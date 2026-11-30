@@ -4,7 +4,9 @@
       "name": "largest_gap"
     },
     "cutpoint": {
-      "name": "mean_of_means"
+      "center": "mean",
+      "name": "between_centers",
+      "weight": "none"
     },
     "dataset": "wine",
     "grouping": {

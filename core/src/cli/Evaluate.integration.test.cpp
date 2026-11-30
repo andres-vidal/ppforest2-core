@@ -187,7 +187,7 @@ TEST(CLIEvaluate, EvaluateWithStrategyFlags) {
 
   auto result = run_ppforest2(
       "-q evaluate --simulate 50x3x2 -n 5 -r 0 -i 1 "
-      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint mean_of_means "
+      "--pp pda:lambda=0.3 --vars uniform:count=2 --cutpoint between_centers "
       "-e " +
       export_path
   );
@@ -199,7 +199,7 @@ TEST(CLIEvaluate, EvaluateWithStrategyFlags) {
   EXPECT_FLOAT_EQ(config["pp"]["lambda"].get<float>(), 0.3F);
   EXPECT_EQ(config["vars"]["name"], "uniform");
   EXPECT_EQ(config["vars"]["count"], 2);
-  EXPECT_EQ(config["cutpoint"]["name"], "mean_of_means");
+  EXPECT_EQ(config["cutpoint"]["name"], "between_centers");
 }
 
 /* Evaluate with --vars all succeeds (no variable subsampling). */
@@ -215,7 +215,7 @@ TEST(CLIEvaluate, ExportedConfigUsableForTraining) {
 
   auto eval_result = run_ppforest2(
       "-q evaluate --simulate 50x3x2 -n 5 -r 0 -l 0.3 -i 1 "
-      "--vars uniform:count=2 --cutpoint mean_of_means "
+      "--vars uniform:count=2 --cutpoint between_centers "
       "-e " +
       export_path
   );
@@ -234,5 +234,5 @@ TEST(CLIEvaluate, ExportedConfigUsableForTraining) {
   EXPECT_FLOAT_EQ(j["config"]["pp"]["lambda"].get<float>(), 0.3F);
   EXPECT_EQ(j["config"]["vars"]["name"], "uniform");
   EXPECT_EQ(j["config"]["vars"]["count"], 2);
-  EXPECT_EQ(j["config"]["cutpoint"]["name"], "mean_of_means");
+  EXPECT_EQ(j["config"]["cutpoint"]["name"], "between_centers");
 }

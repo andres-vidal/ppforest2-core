@@ -325,10 +325,10 @@ TEST_F(ServeHandlersClassificationTest, SummaryHtmlShowsStrategyDisplayNames) {
 
   // Display-name conversions, not the raw snake_case identifiers.
   EXPECT_NE(r.body.find("PDA"), std::string::npos);
-  EXPECT_NE(r.body.find("Mean of means"), std::string::npos);
+  EXPECT_NE(r.body.find("Between centers (center=mean, weight=none)"), std::string::npos);
   EXPECT_NE(r.body.find("Pure node"), std::string::npos);
   EXPECT_EQ(r.body.find(">pda<"), std::string::npos);
-  EXPECT_EQ(r.body.find("mean_of_means"), std::string::npos);
+  EXPECT_EQ(r.body.find("between_centers"), std::string::npos);
 
   // Lambda compacts trailing zeros, no 4-digit padding.
   EXPECT_NE(r.body.find("lambda=0.5"), std::string::npos);

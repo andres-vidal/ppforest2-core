@@ -238,7 +238,7 @@
  *       .seed(0)
  *       .pp(pp::pda(0.5))              // existing PDA strategy
  *       .vars(vars::uniform(4))        // uniform variable selection
- *       .cutpoint(cutpoint::mean_of_means())
+ *       .cutpoint(cutpoint::between_centers())
  *       .build();
  *
  *   // Train via the unified entry point:

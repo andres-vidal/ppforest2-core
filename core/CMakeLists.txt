@@ -223,7 +223,7 @@ if(NOT PPFOREST2_CORE_ONLY)
     src/models/strategies/vars/Uniform.test.cpp
     src/models/strategies/vars/All.test.cpp
     src/models/strategies/cutpoint/Cutpoint.test.cpp
-    src/models/strategies/cutpoint/MeanOfMeans.test.cpp
+    src/models/strategies/cutpoint/BetweenCenters.test.cpp
     src/models/strategies/stop/StopRule.test.cpp
     src/models/strategies/stop/PureNode.test.cpp
     src/models/strategies/stop/MinSize.test.cpp
@@ -253,6 +253,7 @@ if(NOT PPFOREST2_CORE_ONLY)
     src/utils/RangeVector.test.cpp
     src/utils/Invariant.test.cpp
     src/utils/JsonReader.test.cpp
+    src/utils/NameTable.test.cpp
     src/utils/System.test.cpp
     src/cli/CLIOptions.test.cpp
     src/cli/ModelParams.test.cpp
