@@ -33,7 +33,7 @@ var searchData=
   ['reproducibility_30',['Reproducibility',['../index.html#reproducibility',1,'']]],
   ['require_31',['require',['../classppforest2_1_1JsonReader.html#ae738580b8c59c8b2019d10677f078c6f',1,'ppforest2::JsonReader']]],
   ['require_5farray_32',['require_array',['../classppforest2_1_1JsonReader.html#ab76c795c2006f34e88c8f952ebc7da18',1,'ppforest2::JsonReader']]],
-  ['require_5fenum_33',['require_enum',['../classppforest2_1_1JsonReader.html#afc50c86b3ad538c2b5dcd0f6c96c1cca',1,'ppforest2::JsonReader']]],
+  ['require_5fenum_33',['require_enum',['../classppforest2_1_1JsonReader.html#afc50c86b3ad538c2b5dcd0f6c96c1cca',1,'ppforest2::JsonReader::require_enum(std::string const &amp;key, std::initializer_list&lt; char const * &gt; allowed) const'],['../classppforest2_1_1JsonReader.html#a6f447320b6f23bda808e283a3874d738',1,'ppforest2::JsonReader::require_enum(std::string const &amp;key, utils::NameTable&lt; Enum, N &gt; const &amp;names) const']]],
   ['require_5fint_34',['require_int',['../classppforest2_1_1JsonReader.html#a68d51c54e0002cc1ef80189a34e9d86e',1,'ppforest2::JsonReader']]],
   ['require_5fkeys_35',['require_keys',['../classppforest2_1_1JsonReader.html#a26532c43ad15c5c297a4bd02f2c72548',1,'ppforest2::JsonReader']]],
   ['require_5fnumber_36',['require_number',['../classppforest2_1_1JsonReader.html#a4ca8ceb94a51f5a4e0d857345b56248a',1,'ppforest2::JsonReader']]],

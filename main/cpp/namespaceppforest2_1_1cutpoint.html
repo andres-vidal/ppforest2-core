@@ -29,7 +29,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.1.5-dev</span>
+   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.2.0-dev</span>
    </div>
    <div id="projectbrief">Projection Pursuit Decision Trees and Random Forests</div>
   </td>
@@ -101,6 +101,7 @@ $(function(){initNavTree('namespaceppforest2_1_1cutpoint.html',''); initResizabl
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">ppforest2::cutpoint Namespace Reference</div></div>
 </div><!--header-->
@@ -108,36 +109,82 @@ $(function(){initNavTree('namespaceppforest2_1_1cutpoint.html',''); initResizabl
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classppforest2_1_1cutpoint_1_1BetweenCenters.html">BetweenCenters</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split cutpoint between the centers of the two projected groups.  <a href="classppforest2_1_1cutpoint_1_1BetweenCenters.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classppforest2_1_1cutpoint_1_1Cutpoint.html">Cutpoint</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract strategy for computing the split cutpoint.  <a href="classppforest2_1_1cutpoint_1_1Cutpoint.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classppforest2_1_1cutpoint_1_1MeanOfMeans.html">MeanOfMeans</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split cutpoint as the mean of two group means.  <a href="classppforest2_1_1cutpoint_1_1MeanOfMeans.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a69801aa8421254e27f7d4187bee86bd1" id="r_a69801aa8421254e27f7d4187bee86bd1"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69801aa8421254e27f7d4187bee86bd1">Weight</a> { <a class="el" href="#a69801aa8421254e27f7d4187bee86bd1a6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="#a69801aa8421254e27f7d4187bee86bd1a6f6cb72d544962fa333e2e34ce64f719">Size</a>
+, <a class="el" href="#a69801aa8421254e27f7d4187bee86bd1a180bc3b1c5619aaef40e803f49921012">Spread</a>
+, <a class="el" href="#a69801aa8421254e27f7d4187bee86bd1aaf16f5723a9c6b730ff6edcea01e40f8">StandardError</a>
+ }</td></tr>
+<tr class="memdesc:a69801aa8421254e27f7d4187bee86bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">What each center is weighted by in a <code>BetweenCenters</code> cutpoint.  <a href="#a69801aa8421254e27f7d4187bee86bd1">More...</a><br /></td></tr>
+<tr class="separator:a69801aa8421254e27f7d4187bee86bd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a87c2b7c4af0ba296ee6ad99c0fb20b6e" id="r_a87c2b7c4af0ba296ee6ad99c0fb20b6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classStrategy.html#a30c651b4431c97d3504039607df398c9">Cutpoint::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87c2b7c4af0ba296ee6ad99c0fb20b6e">mean_of_means</a> ()</td></tr>
-<tr class="memdesc:a87c2b7c4af0ba296ee6ad99c0fb20b6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Factory function for mean-of-means split cutpoint.  <br /></td></tr>
-<tr class="separator:a87c2b7c4af0ba296ee6ad99c0fb20b6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a608ddc4f3f857ae7be53855c6ba5ce9a" id="r_a608ddc4f3f857ae7be53855c6ba5ce9a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classStrategy.html#a30c651b4431c97d3504039607df398c9">Cutpoint::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a608ddc4f3f857ae7be53855c6ba5ce9a">between_centers</a> (<a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613">stats::Center</a> center=<a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613a3d6c9ac08ada31c184094bbc67afe00d">stats::Center::Mean</a>, <a class="el" href="#a69801aa8421254e27f7d4187bee86bd1">Weight</a> weight=<a class="el" href="#a69801aa8421254e27f7d4187bee86bd1a6adf97f83acf6453d4a6a4b1070f3754">Weight::None</a>)</td></tr>
+<tr class="memdesc:a608ddc4f3f857ae7be53855c6ba5ce9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Factory function for a cutpoint between two group centers.  <br /></td></tr>
+<tr class="separator:a608ddc4f3f857ae7be53855c6ba5ce9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a69801aa8421254e27f7d4187bee86bd1" name="a69801aa8421254e27f7d4187bee86bd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69801aa8421254e27f7d4187bee86bd1">&#9670;&#160;</a></span>Weight</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a69801aa8421254e27f7d4187bee86bd1">ppforest2::cutpoint::Weight</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What each center is weighted by in a <code><a class="el" href="classppforest2_1_1cutpoint_1_1BetweenCenters.html" title="Split cutpoint between the centers of the two projected groups.">BetweenCenters</a></code> cutpoint. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a69801aa8421254e27f7d4187bee86bd1a6adf97f83acf6453d4a6a4b1070f3754" name="a69801aa8421254e27f7d4187bee86bd1a6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a69801aa8421254e27f7d4187bee86bd1a6f6cb72d544962fa333e2e34ce64f719" name="a69801aa8421254e27f7d4187bee86bd1a6f6cb72d544962fa333e2e34ce64f719"></a>Size&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a69801aa8421254e27f7d4187bee86bd1a180bc3b1c5619aaef40e803f49921012" name="a69801aa8421254e27f7d4187bee86bd1a180bc3b1c5619aaef40e803f49921012"></a>Spread&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a69801aa8421254e27f7d4187bee86bd1aaf16f5723a9c6b730ff6edcea01e40f8" name="a69801aa8421254e27f7d4187bee86bd1aaf16f5723a9c6b730ff6edcea01e40f8"></a>StandardError&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a87c2b7c4af0ba296ee6ad99c0fb20b6e" name="a87c2b7c4af0ba296ee6ad99c0fb20b6e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a87c2b7c4af0ba296ee6ad99c0fb20b6e">&#9670;&#160;</a></span>mean_of_means()</h2>
+<a id="a608ddc4f3f857ae7be53855c6ba5ce9a" name="a608ddc4f3f857ae7be53855c6ba5ce9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a608ddc4f3f857ae7be53855c6ba5ce9a">&#9670;&#160;</a></span>between_centers()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classStrategy.html#a30c651b4431c97d3504039607df398c9">Cutpoint::Ptr</a> ppforest2::cutpoint::mean_of_means </td>
+          <td class="memname"><a class="el" href="classStrategy.html#a30c651b4431c97d3504039607df398c9">Cutpoint::Ptr</a> ppforest2::cutpoint::between_centers </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613">stats::Center</a></td>          <td class="paramname"><span class="paramname"><em>center</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613a3d6c9ac08ada31c184094bbc67afe00d">stats::Center::Mean</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="#a69801aa8421254e27f7d4187bee86bd1">Weight</a></td>          <td class="paramname"><span class="paramname"><em>weight</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a69801aa8421254e27f7d4187bee86bd1a6adf97f83acf6453d4a6a4b1070f3754">Weight::None</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Factory function for mean-of-means split cutpoint. </p>
+<p>Factory function for a cutpoint between two group centers. </p>
+<p>The defaults are the midpoint of the two means, the default cutpoint of a training spec. </p>
 
 </div>
 </div>

@@ -29,7 +29,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.1.5-dev</span>
+   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.2.0-dev</span>
    </div>
    <div id="projectbrief">Projection Pursuit Decision Trees and Random Forests</div>
   </td>
@@ -103,6 +103,7 @@ $(function(){initNavTree('namespaceppforest2_1_1stats.html',''); initResizable(t
 <a href="#namespaces">Namespaces</a> &#124;
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">ppforest2::stats Namespace Reference</div></div>
 </div><!--header-->
@@ -151,11 +152,22 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a8e3a1f81a376373936a72c8ba6061567" id="r_a8e3a1f81a376373936a72c8ba6061567"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e3a1f81a376373936a72c8ba6061567">RNG</a> = pcg32</td></tr>
 <tr class="separator:a8e3a1f81a376373936a72c8ba6061567"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:acd5b9c5f6400502fff795a550f587613" id="r_acd5b9c5f6400502fff795a550f587613"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd5b9c5f6400502fff795a550f587613">Center</a> { <a class="el" href="#acd5b9c5f6400502fff795a550f587613a3d6c9ac08ada31c184094bbc67afe00d">Mean</a>
+, <a class="el" href="#acd5b9c5f6400502fff795a550f587613a66851a3adec6655a7bd563743e4a55a2">Median</a>
+ }</td></tr>
+<tr class="memdesc:acd5b9c5f6400502fff795a550f587613"><td class="mdescLeft">&#160;</td><td class="mdescRight">A measure of the center of a sample.  <a href="#acd5b9c5f6400502fff795a550f587613">More...</a><br /></td></tr>
+<tr class="separator:acd5b9c5f6400502fff795a550f587613"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a5c00a51160bb78d3a9750e076bf16923" id="r_a5c00a51160bb78d3a9750e076bf16923"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c00a51160bb78d3a9750e076bf16923">accuracy</a> (<a class="el" href="namespaceppforest2_1_1types.html#a2432f13302eed47b33e7b5a73e57b020">types::OutcomeVector</a> const &amp;predictions, <a class="el" href="namespaceppforest2_1_1types.html#a33c49b62255a5648be912ccb40306a09">types::GroupIdVector</a> const &amp;actual)</td></tr>
 <tr class="memdesc:a5c00a51160bb78d3a9750e076bf16923"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fraction of predictions matching the ground-truth class label.  <br /></td></tr>
 <tr class="separator:a5c00a51160bb78d3a9750e076bf16923"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c3e97ee4dda8fde52aaf767f2f9b9d2" id="r_a7c3e97ee4dda8fde52aaf767f2f9b9d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c3e97ee4dda8fde52aaf767f2f9b9d2">center</a> (<a class="el" href="namespaceppforest2_1_1types.html#a409985f07e7a60fd352934db8849d25c">types::FeatureVector</a> const &amp;values, <a class="el" href="#acd5b9c5f6400502fff795a550f587613">Center</a> center)</td></tr>
+<tr class="memdesc:a7c3e97ee4dda8fde52aaf767f2f9b9d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The mean or the median of <code class="param">values</code>, at least one.  <br /></td></tr>
+<tr class="separator:a7c3e97ee4dda8fde52aaf767f2f9b9d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7a65f2b6ddf141a1888923cc3b5e52c0" id="r_a7a65f2b6ddf141a1888923cc3b5e52c0"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a65f2b6ddf141a1888923cc3b5e52c0">error_rate</a> (<a class="el" href="namespaceppforest2_1_1types.html#a2432f13302eed47b33e7b5a73e57b020">types::OutcomeVector</a> const &amp;predictions, <a class="el" href="namespaceppforest2_1_1types.html#a33c49b62255a5648be912ccb40306a09">types::GroupIdVector</a> const &amp;actual)</td></tr>
 <tr class="memdesc:a7a65f2b6ddf141a1888923cc3b5e52c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Misclassification rate — <code>1 - accuracy</code>.  <br /></td></tr>
 <tr class="separator:a7a65f2b6ddf141a1888923cc3b5e52c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,6 +195,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ae1ac18ab77f113b03bab9d3dadbfe341" id="r_ae1ac18ab77f113b03bab9d3dadbfe341"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1ac18ab77f113b03bab9d3dadbfe341">mse</a> (<a class="el" href="namespaceppforest2_1_1types.html#a2432f13302eed47b33e7b5a73e57b020">types::OutcomeVector</a> const &amp;predictions, <a class="el" href="namespaceppforest2_1_1types.html#a2432f13302eed47b33e7b5a73e57b020">types::OutcomeVector</a> const &amp;actual)</td></tr>
 <tr class="memdesc:ae1ac18ab77f113b03bab9d3dadbfe341"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mean squared error.  <br /></td></tr>
 <tr class="separator:ae1ac18ab77f113b03bab9d3dadbfe341"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79ec8a60598abacd798d6e568b04848b" id="r_a79ec8a60598abacd798d6e568b04848b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79ec8a60598abacd798d6e568b04848b">quantile</a> (std::vector&lt; <a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> &gt; const &amp;sorted, <a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> p)</td></tr>
+<tr class="memdesc:a79ec8a60598abacd798d6e568b04848b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample quantile of sorted values, by definition 7 of Hyndman and Fan (1996).  <br /></td></tr>
+<tr class="separator:a79ec8a60598abacd798d6e568b04848b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0cd86cc9ed1f4542f5039024f1fd27cf" id="r_a0cd86cc9ed1f4542f5039024f1fd27cf"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cd86cc9ed1f4542f5039024f1fd27cf">r_squared</a> (<a class="el" href="namespaceppforest2_1_1types.html#a2432f13302eed47b33e7b5a73e57b020">types::OutcomeVector</a> const &amp;predictions, <a class="el" href="namespaceppforest2_1_1types.html#a2432f13302eed47b33e7b5a73e57b020">types::OutcomeVector</a> const &amp;actual)</td></tr>
 <tr class="memdesc:a0cd86cc9ed1f4542f5039024f1fd27cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coefficient of determination (R²). Returns 0 when total variance is 0.  <br /></td></tr>
 <tr class="separator:a0cd86cc9ed1f4542f5039024f1fd27cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -206,6 +221,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a12ac1a24ba766a67b4e401b368f90bc7" id="r_a12ac1a24ba766a67b4e401b368f90bc7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structppforest2_1_1stats_1_1Split.html">Split</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12ac1a24ba766a67b4e401b368f90bc7">split</a> (<a class="el" href="structppforest2_1_1stats_1_1DataPacket.html">DataPacket</a> const &amp;data, float train_ratio, <a class="el" href="#a8e3a1f81a376373936a72c8ba6061567">RNG</a> &amp;rng)</td></tr>
 <tr class="memdesc:a12ac1a24ba766a67b4e401b368f90bc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform a stratified random train/test split on a <a class="el" href="structppforest2_1_1stats_1_1DataPacket.html" title="Bundled dataset: features, response, and group labels.">DataPacket</a>.  <br /></td></tr>
 <tr class="separator:a12ac1a24ba766a67b4e401b368f90bc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90b29ef8f246c3b89d9796fc437ae177" id="r_a90b29ef8f246c3b89d9796fc437ae177"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90b29ef8f246c3b89d9796fc437ae177">spread</a> (<a class="el" href="namespaceppforest2_1_1types.html#a409985f07e7a60fd352934db8849d25c">types::FeatureVector</a> const &amp;values, <a class="el" href="#acd5b9c5f6400502fff795a550f587613">Center</a> <a class="el" href="#a7c3e97ee4dda8fde52aaf767f2f9b9d2">center</a>)</td></tr>
+<tr class="memdesc:a90b29ef8f246c3b89d9796fc437ae177"><td class="mdescLeft">&#160;</td><td class="mdescRight">The spread of <code class="param">values</code> around their <code class="param">center</code>, at least one value.  <br /></td></tr>
+<tr class="separator:a90b29ef8f246c3b89d9796fc437ae177"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68ea03f1f289c2237e6fe1cd4da5e6d6" id="r_a68ea03f1f289c2237e6fe1cd4da5e6d6"><td class="memItemLeft" align="right" valign="top">std::set&lt; <a class="el" href="namespaceppforest2_1_1types.html#a6d253918badca20f9bc5fcc7bb081c31">types::GroupId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68ea03f1f289c2237e6fe1cd4da5e6d6">unique</a> (<a class="el" href="namespaceppforest2_1_1types.html#a33c49b62255a5648be912ccb40306a09">types::GroupIdVector</a> const &amp;column)</td></tr>
 <tr class="memdesc:a68ea03f1f289c2237e6fe1cd4da5e6d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unique group labels in a response vector.  <br /></td></tr>
 <tr class="separator:a68ea03f1f289c2237e6fe1cd4da5e6d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -252,6 +270,35 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="acd5b9c5f6400502fff795a550f587613" name="acd5b9c5f6400502fff795a550f587613"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd5b9c5f6400502fff795a550f587613">&#9670;&#160;</a></span>Center</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#acd5b9c5f6400502fff795a550f587613">ppforest2::stats::Center</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A measure of the center of a sample. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="acd5b9c5f6400502fff795a550f587613a3d6c9ac08ada31c184094bbc67afe00d" name="acd5b9c5f6400502fff795a550f587613a3d6c9ac08ada31c184094bbc67afe00d"></a>Mean&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="acd5b9c5f6400502fff795a550f587613a66851a3adec6655a7bd563743e4a55a2" name="acd5b9c5f6400502fff795a550f587613a66851a3adec6655a7bd563743e4a55a2"></a>Median&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a5c00a51160bb78d3a9750e076bf16923" name="a5c00a51160bb78d3a9750e076bf16923"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5c00a51160bb78d3a9750e076bf16923">&#9670;&#160;</a></span>accuracy()</h2>
@@ -274,6 +321,30 @@ Functions</h2></td></tr>
 
 <p>Fraction of predictions matching the ground-truth class label. </p>
 <dl class="section return"><dt>Returns</dt><dd>Accuracy in [0, 1]. </dd></dl>
+
+</div>
+</div>
+<a id="a7c3e97ee4dda8fde52aaf767f2f9b9d2" name="a7c3e97ee4dda8fde52aaf767f2f9b9d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c3e97ee4dda8fde52aaf767f2f9b9d2">&#9670;&#160;</a></span>center()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> ppforest2::stats::center </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceppforest2_1_1types.html#a409985f07e7a60fd352934db8849d25c">types::FeatureVector</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#acd5b9c5f6400502fff795a550f587613">Center</a></td>          <td class="paramname"><span class="paramname"><em>center</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The mean or the median of <code class="param">values</code>, at least one. </p>
+<p>The median is <code>quantile(values, 0.5)</code>. </p>
 
 </div>
 </div>
@@ -494,6 +565,40 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a79ec8a60598abacd798d6e568b04848b" name="a79ec8a60598abacd798d6e568b04848b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79ec8a60598abacd798d6e568b04848b">&#9670;&#160;</a></span>quantile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> ppforest2::stats::quantile </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>sorted</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample quantile of sorted values, by definition 7 of Hyndman and Fan (1996). </p>
+<p>Hyndman and Fan compare nine definitions of the sample quantile, which differ in where they place the p-quantile among the order statistics. Definition 7 numbers the <code class="param">sorted</code> values from 0 to n - 1, places the p-quantile at position <code>h = (n - 1) * p</code> and interpolates linearly between the two values around it:</p>
+<div class="fragment"><div class="line">Q(p) = x[floor(h)] + (h - floor(h)) * (x[floor(h) + 1] - x[floor(h)])</div>
+</div><!-- fragment --><p>The minimum is then the 0-quantile and the maximum the 1-quantile. It is the default of R's <code><a class="el" href="#a79ec8a60598abacd798d6e568b04848b" title="Sample quantile of sorted values, by definition 7 of Hyndman and Fan (1996).">quantile()</a></code> (<code>type = 7</code>).</p>
+<p>Hyndman, R. J. and Fan, Y. (1996). Sample quantiles in statistical packages. The American Statistician, 50(4), 361-365. <a href="https://doi.org/10.1080/00031305.1996.10473566">https://doi.org/10.1080/00031305.1996.10473566</a></p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sorted</td><td>Values in ascending order, at least one. </td></tr>
+    <tr><td class="paramname">p</td><td>Probability in [0, 1]. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a0cd86cc9ed1f4542f5039024f1fd27cf" name="a0cd86cc9ed1f4542f5039024f1fd27cf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0cd86cc9ed1f4542f5039024f1fd27cf">&#9670;&#160;</a></span>r_squared()</h2>
 
@@ -691,6 +796,30 @@ template&lt;typename Y&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="structppforest2_1_1stats_1_1Split.html" title="Indices for a train/test split.">Split</a> containing train and test index vectors. </dd></dl>
+
+</div>
+</div>
+<a id="a90b29ef8f246c3b89d9796fc437ae177" name="a90b29ef8f246c3b89d9796fc437ae177"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90b29ef8f246c3b89d9796fc437ae177">&#9670;&#160;</a></span>spread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> ppforest2::stats::spread </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceppforest2_1_1types.html#a409985f07e7a60fd352934db8849d25c">types::FeatureVector</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#acd5b9c5f6400502fff795a550f587613">Center</a></td>          <td class="paramname"><span class="paramname"><em>center</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The spread of <code class="param">values</code> around their <code class="param">center</code>, at least one value. </p>
+<p>The sample standard deviation around the mean, and the interquartile range (<code>quantile</code> at 0.75 minus at 0.25) around the median. </p>
 
 </div>
 </div>

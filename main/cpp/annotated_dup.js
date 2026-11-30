@@ -38,8 +38,8 @@ var annotated_dup =
         [ "TrainResult", "structppforest2_1_1cli_1_1TrainResult.html", "structppforest2_1_1cli_1_1TrainResult" ]
       ] ],
       [ "cutpoint", "namespaceppforest2_1_1cutpoint.html", [
-        [ "Cutpoint", "classppforest2_1_1cutpoint_1_1Cutpoint.html", "classppforest2_1_1cutpoint_1_1Cutpoint" ],
-        [ "MeanOfMeans", "classppforest2_1_1cutpoint_1_1MeanOfMeans.html", "classppforest2_1_1cutpoint_1_1MeanOfMeans" ]
+        [ "BetweenCenters", "classppforest2_1_1cutpoint_1_1BetweenCenters.html", "classppforest2_1_1cutpoint_1_1BetweenCenters" ],
+        [ "Cutpoint", "classppforest2_1_1cutpoint_1_1Cutpoint.html", "classppforest2_1_1cutpoint_1_1Cutpoint" ]
       ] ],
       [ "grouping", "namespaceppforest2_1_1grouping.html", [
         [ "ByCutpoint", "classppforest2_1_1grouping_1_1ByCutpoint.html", "classppforest2_1_1grouping_1_1ByCutpoint" ],
@@ -102,6 +102,10 @@ var annotated_dup =
       [ "test", "namespaceppforest2_1_1test.html", [
         [ "MockStop", "classppforest2_1_1test_1_1MockStop.html", "classppforest2_1_1test_1_1MockStop" ],
         [ "NodeContextFixture", "structppforest2_1_1test_1_1NodeContextFixture.html", "structppforest2_1_1test_1_1NodeContextFixture" ]
+      ] ],
+      [ "utils", "namespaceppforest2_1_1utils.html", [
+        [ "NameEntry", "structppforest2_1_1utils_1_1NameEntry.html", "structppforest2_1_1utils_1_1NameEntry" ],
+        [ "NameTable", "classppforest2_1_1utils_1_1NameTable.html", "classppforest2_1_1utils_1_1NameTable" ]
       ] ],
       [ "vars", "namespaceppforest2_1_1vars.html", [
         [ "All", "classppforest2_1_1vars_1_1All.html", "classppforest2_1_1vars_1_1All" ],

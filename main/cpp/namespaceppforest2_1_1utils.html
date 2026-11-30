@@ -29,7 +29,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.1.5-dev</span>
+   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.2.0-dev</span>
    </div>
    <div id="projectbrief">Projection Pursuit Decision Trees and Random Forests</div>
   </td>
@@ -100,6 +100,7 @@ $(function(){initNavTree('namespaceppforest2_1_1utils.html',''); initResizable(t
 
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">ppforest2::utils Namespace Reference</div></div>
 </div><!--header-->
@@ -108,6 +109,15 @@ $(function(){initNavTree('namespaceppforest2_1_1utils.html',''); initResizable(t
 <p>Utility functions for std::map manipulation.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structppforest2_1_1utils_1_1NameEntry.html">NameEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One value of an enum and its name.  <a href="structppforest2_1_1utils_1_1NameEntry.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classppforest2_1_1utils_1_1NameTable.html">NameTable</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The names of an enum's values, looked up in both directions.  <a href="classppforest2_1_1utils_1_1NameTable.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3c439470b504a25c3367fc4f635c2032" id="r_a3c439470b504a25c3367fc4f635c2032"><td class="memTemplParams" colspan="2">template&lt;typename K, typename V&gt; </td></tr>
@@ -118,6 +128,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a7b1e8343a3ad21aa3afe10c7f5705fe1"><td class="memTemplItemLeft" align="right" valign="top">std::set&lt; K &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a7b1e8343a3ad21aa3afe10c7f5705fe1">keys</a> (std::map&lt; K, V &gt; const &amp;map)</td></tr>
 <tr class="memdesc:a7b1e8343a3ad21aa3afe10c7f5705fe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract all keys from a map as a set.  <br /></td></tr>
 <tr class="separator:a7b1e8343a3ad21aa3afe10c7f5705fe1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1af18b1f195d6bc289956abe587d896" id="r_ac1af18b1f195d6bc289956abe587d896"><td class="memTemplParams" colspan="2">template&lt;typename Enum, std::size_t N&gt; </td></tr>
+<tr class="memitem:ac1af18b1f195d6bc289956abe587d896"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="classppforest2_1_1utils_1_1NameTable.html">NameTable</a>&lt; Enum, N &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ac1af18b1f195d6bc289956abe587d896">name_table</a> (<a class="el" href="structppforest2_1_1utils_1_1NameEntry.html">NameEntry</a>&lt; Enum &gt; const (&amp;entries)[N])</td></tr>
+<tr class="memdesc:ac1af18b1f195d6bc289956abe587d896"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a <code><a class="el" href="classppforest2_1_1utils_1_1NameTable.html" title="The names of an enum&#39;s values, looked up in both directions.">NameTable</a></code> from a list of values and names.  <br /></td></tr>
+<tr class="separator:ac1af18b1f195d6bc289956abe587d896"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2b9a77f3a1edf0956c764172726a03de" id="r_a2b9a77f3a1edf0956c764172726a03de"><td class="memTemplParams" colspan="2">template&lt;typename Size&gt; </td></tr>
 <tr class="memitem:a2b9a77f3a1edf0956c764172726a03de"><td class="memTemplItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a2b9a77f3a1edf0956c764172726a03de">range_vector</a> (Size n)</td></tr>
 <tr class="memdesc:a2b9a77f3a1edf0956c764172726a03de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the sequence <code>[0, 1, ..., n - 1]</code> as <code>std::vector&lt;int&gt;</code>.  <br /></td></tr>
@@ -183,6 +197,36 @@ template&lt;typename K, typename V&gt; </div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Set of all keys. </dd></dl>
+
+</div>
+</div>
+<a id="ac1af18b1f195d6bc289956abe587d896" name="ac1af18b1f195d6bc289956abe587d896"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1af18b1f195d6bc289956abe587d896">&#9670;&#160;</a></span>name_table()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Enum, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classppforest2_1_1utils_1_1NameTable.html">NameTable</a>&lt; Enum, N &gt; ppforest2::utils::name_table </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structppforest2_1_1utils_1_1NameEntry.html">NameEntry</a>&lt; Enum &gt; const (&amp;)</td>          <td class="paramname"><span class="paramname"><em>entries</em></span>[N]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a <code><a class="el" href="classppforest2_1_1utils_1_1NameTable.html" title="The names of an enum&#39;s values, looked up in both directions.">NameTable</a></code> from a list of values and names. </p>
+<p>The table's size is deduced from the list, so only the enum is named. </p>
 
 </div>
 </div>

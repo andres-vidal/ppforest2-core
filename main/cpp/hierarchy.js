@@ -47,6 +47,8 @@ var hierarchy =
     ] ],
     [ "ppforest2::cli::ModelParams", "structppforest2_1_1cli_1_1ModelParams.html", null ],
     [ "ppforest2::io::ModelStats", "structppforest2_1_1io_1_1ModelStats.html", null ],
+    [ "ppforest2::utils::NameEntry< Enum >", "structppforest2_1_1utils_1_1NameEntry.html", null ],
+    [ "ppforest2::utils::NameTable< Enum, N >", "classppforest2_1_1utils_1_1NameTable.html", null ],
     [ "ppforest2::NodeContext", "structppforest2_1_1NodeContext.html", null ],
     [ "ppforest2::test::NodeContextFixture", "structppforest2_1_1test_1_1NodeContextFixture.html", null ],
     [ "ppforest2::viz::NodeData", "structppforest2_1_1viz_1_1NodeData.html", null ],
@@ -80,7 +82,7 @@ var hierarchy =
     ] ],
     [ "Strategy< Cutpoint >", "classStrategy.html", [
       [ "ppforest2::cutpoint::Cutpoint", "classppforest2_1_1cutpoint_1_1Cutpoint.html", [
-        [ "ppforest2::cutpoint::MeanOfMeans", "classppforest2_1_1cutpoint_1_1MeanOfMeans.html", null ]
+        [ "ppforest2::cutpoint::BetweenCenters", "classppforest2_1_1cutpoint_1_1BetweenCenters.html", null ]
       ] ]
     ] ],
     [ "Strategy< Grouping >", "classStrategy.html", [

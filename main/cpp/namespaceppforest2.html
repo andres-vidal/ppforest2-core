@@ -29,7 +29,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.1.5-dev</span>
+   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.2.0-dev</span>
    </div>
    <div id="projectbrief">Projection Pursuit Decision Trees and Random Forests</div>
   </td>
@@ -339,7 +339,7 @@ Functions</h2></td></tr>
 <p>Grouping strategies that manage group partitions throughout training.</p>
 <p>Cutpoint strategies for computing decision cutpoints.</p>
 <p>When a node has more than 2 groups, a binarization strategy reduces it to a binary problem. The built-in LargestGap finds the largest gap between sorted projected group means. Future strategies (e.g. closest-pair from da Silva Extension I) can be plugged in.</p>
-<p>Contains the abstract Cutpoint interface and concrete implementations that determine the split cutpoint in projected space. The built-in MeanOfMeans uses the midpoint of the two group means.</p>
+<p>Contains the abstract Cutpoint interface and concrete implementations that determine the split cutpoint in projected space. The built-in BetweenCenters places it between the two projected group centers.</p>
 <p>The Grouping strategy owns the full lifecycle of GroupPartitions: initial construction from training labels (<code>init</code>) and per-node child splitting (<code>split</code>).</p>
 <p>For classification, ByLabel constructs from sorted labels and routes groups to children via the binary mapping. For regression (future), ByCutpoint quantile-slices the continuous response and re-clusters children at each node.</p>
 <p>Contains the abstract ProjectionPursuit interface and concrete implementations (e.g. PDA) that define how to evaluate and optimise a projection index for separating groups.</p>

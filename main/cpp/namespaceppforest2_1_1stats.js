@@ -11,7 +11,12 @@ var namespaceppforest2_1_1stats =
     [ "Uniform", "classppforest2_1_1stats_1_1Uniform.html", "classppforest2_1_1stats_1_1Uniform" ],
     [ "Metrics", "namespaceppforest2_1_1stats.html#a400001293548f4ee072898d84f869104", null ],
     [ "RNG", "namespaceppforest2_1_1stats.html#a8e3a1f81a376373936a72c8ba6061567", null ],
+    [ "Center", "namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613", [
+      [ "Mean", "namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613a3d6c9ac08ada31c184094bbc67afe00d", null ],
+      [ "Median", "namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613a66851a3adec6655a7bd563743e4a55a2", null ]
+    ] ],
     [ "accuracy", "namespaceppforest2_1_1stats.html#a5c00a51160bb78d3a9750e076bf16923", null ],
+    [ "center", "namespaceppforest2_1_1stats.html#a7c3e97ee4dda8fde52aaf767f2f9b9d2", null ],
     [ "error_rate", "namespaceppforest2_1_1stats.html#a7a65f2b6ddf141a1888923cc3b5e52c0", null ],
     [ "error_rate", "namespaceppforest2_1_1stats.html#a595e644d7dee128f05fd09b07ed874d9", null ],
     [ "get_labels_map", "namespaceppforest2_1_1stats.html#a78f2af8acac2a655edbe58905c022290", null ],
@@ -21,6 +26,7 @@ var namespaceppforest2_1_1stats =
     [ "mean", "namespaceppforest2_1_1stats.html#ae5bbbe27d52190328fcdb5a88c1e16a7", null ],
     [ "metrics_from_outcomes", "namespaceppforest2_1_1stats.html#a72afa434969c699638a805f4c43f25ab", null ],
     [ "mse", "namespaceppforest2_1_1stats.html#ae1ac18ab77f113b03bab9d3dadbfe341", null ],
+    [ "quantile", "namespaceppforest2_1_1stats.html#a79ec8a60598abacd798d6e568b04848b", null ],
     [ "r_squared", "namespaceppforest2_1_1stats.html#a0cd86cc9ed1f4542f5039024f1fd27cf", null ],
     [ "sd", "namespaceppforest2_1_1stats.html#a5a1e816c8f6bb4dbba44d12a20199ad2", null ],
     [ "sd", "namespaceppforest2_1_1stats.html#acae7cd1b6168c96ba1c850b1c27a70fc", null ],
@@ -28,6 +34,7 @@ var namespaceppforest2_1_1stats =
     [ "simulate", "namespaceppforest2_1_1stats.html#a5e1f9048593c8d9ae254237b600f31b0", null ],
     [ "sort", "namespaceppforest2_1_1stats.html#a3eb44ede118ca7c7a40ebc84e90d841f", null ],
     [ "split", "namespaceppforest2_1_1stats.html#a12ac1a24ba766a67b4e401b368f90bc7", null ],
+    [ "spread", "namespaceppforest2_1_1stats.html#a90b29ef8f246c3b89d9796fc437ae177", null ],
     [ "unique", "namespaceppforest2_1_1stats.html#a68ea03f1f289c2237e6fe1cd4da5e6d6", null ],
     [ "var", "namespaceppforest2_1_1stats.html#a42939f5d76943c055d0a06dfaa4d2788", null ],
     [ "var", "namespaceppforest2_1_1stats.html#a081702fbab6c2d8b2fe775949c144776", null ]

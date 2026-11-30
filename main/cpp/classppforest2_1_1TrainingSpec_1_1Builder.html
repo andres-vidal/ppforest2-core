@@ -29,7 +29,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.1.5-dev</span>
+   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.2.0-dev</span>
    </div>
    <div id="projectbrief">Projection Pursuit Decision Trees and Random Forests</div>
   </td>
@@ -217,7 +217,7 @@ Public Attributes</h2></td></tr>
 <p>Defaults by mode:</p><ul>
 <li><code>pp</code>: <code><a class="el" href="namespaceppforest2_1_1pp.html#ad889f49649e03dcd6388514a675eebb7" title="Factory function for a PDA projection pursuit strategy.">pp::pda</a>(0.0)</code> (both modes)</li>
 <li><code>vars</code>: <code><a class="el" href="namespaceppforest2_1_1vars.html#a614863a07b853f618cc2da854f98f28b" title="Factory function: select all variables (no selection).">vars::all()</a></code> (both modes)</li>
-<li><code>cutpoint</code>: <code><a class="el" href="namespaceppforest2_1_1cutpoint.html#a87c2b7c4af0ba296ee6ad99c0fb20b6e" title="Factory function for mean-of-means split cutpoint.">cutpoint::mean_of_means()</a></code> (both modes)</li>
+<li><code>cutpoint</code>: <code><a class="el" href="namespaceppforest2_1_1cutpoint.html#a608ddc4f3f857ae7be53855c6ba5ce9a" title="Factory function for a cutpoint between two group centers.">cutpoint::between_centers()</a></code> (both modes)</li>
 <li><code>stop</code>: <code><a class="el" href="namespaceppforest2_1_1stop.html#afa5a9adfdd8f61e9ee548181f9c0bdf2" title="Factory function for pure-node stop rule.">stop::pure_node()</a></code> for classification; <code><a class="el" href="namespaceppforest2_1_1stop.html#a5ce994204d8df0b3be215f2d9a5c2c2b" title="Factory function for composite stop rule (logical OR).">stop::any</a>({min_size(5), min_variance(0.01)})</code> for regression</li>
 <li><code>binarize</code>: <code><a class="el" href="namespaceppforest2_1_1binarize.html#acf6d5a2ecad7f9e25f08d6570c321eb1" title="Factory function for largest-gap binarization.">binarize::largest_gap()</a></code> for classification; <code><a class="el" href="namespaceppforest2_1_1binarize.html#a4b1f33ab9f46db6b89010f77d9240352" title="Factory function for the Disabled (placeholder) binarizer.">binarize::disabled()</a></code> for regression (regression's <code>by_cutpoint</code> grouping always yields 2 groups, so binarize is a no-op)</li>
 <li><code>grouping</code>: <code><a class="el" href="namespaceppforest2_1_1grouping.html#ab6a2f18f347ada2594652ec3f1382a4d" title="Factory function for label-based grouping.">grouping::by_label()</a></code> for classification; <code><a class="el" href="namespaceppforest2_1_1grouping.html#ac4c5c70963d9524f4b0a84be77f3c73d" title="Factory function for cutpoint-based grouping (regression).">grouping::by_cutpoint()</a></code> for regression</li>

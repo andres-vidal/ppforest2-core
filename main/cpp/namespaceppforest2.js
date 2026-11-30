@@ -46,12 +46,7 @@ var namespaceppforest2 =
       [ "mode_from_string", "namespaceppforest2_1_1types.html#a4bac89cf6bd78e726f49f1cc18495075", null ],
       [ "to_string", "namespaceppforest2_1_1types.html#a202ca5f7cb4230d1460602ebe112a322", null ]
     ] ],
-    [ "utils", "namespaceppforest2_1_1utils.html", [
-      [ "invert", "namespaceppforest2_1_1utils.html#a3c439470b504a25c3367fc4f635c2032", null ],
-      [ "keys", "namespaceppforest2_1_1utils.html#a7b1e8343a3ad21aa3afe10c7f5705fe1", null ],
-      [ "range_vector", "namespaceppforest2_1_1utils.html#a2b9a77f3a1edf0956c764172726a03de", null ],
-      [ "values", "namespaceppforest2_1_1utils.html#a80f6e2d651187dda1b6565ebb75c8158", null ]
-    ] ],
+    [ "utils", "namespaceppforest2_1_1utils.html", "namespaceppforest2_1_1utils" ],
     [ "vars", "namespaceppforest2_1_1vars.html", "namespaceppforest2_1_1vars" ],
     [ "viz", "namespaceppforest2_1_1viz.html", "namespaceppforest2_1_1viz" ],
     [ "Bagged", "structppforest2_1_1Bagged.html", "structppforest2_1_1Bagged" ],

@@ -29,7 +29,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.1.5-dev</span>
+   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.2.0-dev</span>
    </div>
    <div id="projectbrief">Projection Pursuit Decision Trees and Random Forests</div>
   </td>
@@ -147,6 +147,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afc50c86b3ad538c2b5dcd0f6c96c1cca" id="r_afc50c86b3ad538c2b5dcd0f6c96c1cca"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc50c86b3ad538c2b5dcd0f6c96c1cca">require_enum</a> (std::string const &amp;key, std::initializer_list&lt; char const * &gt; allowed) const</td></tr>
 <tr class="memdesc:afc50c86b3ad538c2b5dcd0f6c96c1cca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract a required string constrained to <code class="param">allowed</code> values.  <br /></td></tr>
 <tr class="separator:afc50c86b3ad538c2b5dcd0f6c96c1cca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f447320b6f23bda808e283a3874d738" id="r_a6f447320b6f23bda808e283a3874d738"><td class="memTemplParams" colspan="2">template&lt;typename Enum, std::size_t N&gt; </td></tr>
+<tr class="memitem:a6f447320b6f23bda808e283a3874d738"><td class="memTemplItemLeft" align="right" valign="top">Enum&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#a6f447320b6f23bda808e283a3874d738">require_enum</a> (std::string const &amp;key, <a class="el" href="classppforest2_1_1utils_1_1NameTable.html">utils::NameTable</a>&lt; Enum, N &gt; const &amp;names) const</td></tr>
+<tr class="memdesc:a6f447320b6f23bda808e283a3874d738"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract a required string named in <code class="param">names</code>, as its enum value.  <br /></td></tr>
+<tr class="separator:a6f447320b6f23bda808e283a3874d738"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68d51c54e0002cc1ef80189a34e9d86e" id="r_a68d51c54e0002cc1ef80189a34e9d86e"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68d51c54e0002cc1ef80189a34e9d86e">require_int</a> (std::string const &amp;key, long long min=std::numeric_limits&lt; long long &gt;::min(), long long max=std::numeric_limits&lt; long long &gt;::max()) const</td></tr>
 <tr class="memdesc:a68d51c54e0002cc1ef80189a34e9d86e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract a required integer value, optionally constrained.  <br /></td></tr>
 <tr class="separator:a68d51c54e0002cc1ef80189a34e9d86e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -578,7 +582,7 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <a id="afc50c86b3ad538c2b5dcd0f6c96c1cca" name="afc50c86b3ad538c2b5dcd0f6c96c1cca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afc50c86b3ad538c2b5dcd0f6c96c1cca">&#9670;&#160;</a></span>require_enum()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afc50c86b3ad538c2b5dcd0f6c96c1cca">&#9670;&#160;</a></span>require_enum() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -600,6 +604,45 @@ template&lt;typename T&gt; </div>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">std::runtime_error</td><td>if the key is missing, not a string, or the value is not in the allowed set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6f447320b6f23bda808e283a3874d738" name="a6f447320b6f23bda808e283a3874d738"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f447320b6f23bda808e283a3874d738">&#9670;&#160;</a></span>require_enum() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Enum, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Enum ppforest2::JsonReader::require_enum </td>
+          <td>(</td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classppforest2_1_1utils_1_1NameTable.html">utils::NameTable</a>&lt; Enum, N &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>names</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Extract a required string named in <code class="param">names</code>, as its enum value. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the key is missing, not a string, or not a name in <code class="param">names</code>. </td></tr>
   </table>
   </dd>
 </dl>

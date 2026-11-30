@@ -29,7 +29,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.1.5-dev</span>
+   <div id="projectname">ppforest2<span id="projectnumber">&#160;v0.2.0-dev</span>
    </div>
    <div id="projectbrief">Projection Pursuit Decision Trees and Random Forests</div>
   </td>
@@ -102,6 +102,7 @@ $(function(){initNavTree('Stats_8hpp.html',''); initResizable(true); });
   <div class="summary">
 <a href="#namespaces">Namespaces</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">Stats.hpp File Reference</div></div>
 </div><!--header-->
@@ -133,8 +134,19 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a8e3a1f81a376373936a72c8ba6061567" id="r_a8e3a1f81a376373936a72c8ba6061567"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#a8e3a1f81a376373936a72c8ba6061567">ppforest2::stats::RNG</a> = pcg32</td></tr>
 <tr class="separator:a8e3a1f81a376373936a72c8ba6061567"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:acd5b9c5f6400502fff795a550f587613" id="r_acd5b9c5f6400502fff795a550f587613"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613">ppforest2::stats::Center</a> { <a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613a3d6c9ac08ada31c184094bbc67afe00d">ppforest2::stats::Mean</a>
+, <a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613a66851a3adec6655a7bd563743e4a55a2">ppforest2::stats::Median</a>
+ }</td></tr>
+<tr class="memdesc:acd5b9c5f6400502fff795a550f587613"><td class="mdescLeft">&#160;</td><td class="mdescRight">A measure of the center of a sample.  <a href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613">More...</a><br /></td></tr>
+<tr class="separator:acd5b9c5f6400502fff795a550f587613"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a7c3e97ee4dda8fde52aaf767f2f9b9d2" id="r_a7c3e97ee4dda8fde52aaf767f2f9b9d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#a7c3e97ee4dda8fde52aaf767f2f9b9d2">ppforest2::stats::center</a> (<a class="el" href="namespaceppforest2_1_1types.html#a409985f07e7a60fd352934db8849d25c">types::FeatureVector</a> const &amp;values, <a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613">Center</a> center)</td></tr>
+<tr class="memdesc:a7c3e97ee4dda8fde52aaf767f2f9b9d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The mean or the median of <code class="param">values</code>, at least one.  <br /></td></tr>
+<tr class="separator:a7c3e97ee4dda8fde52aaf767f2f9b9d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adcf38be8ed069d3e434e1ada7c688950" id="r_adcf38be8ed069d3e434e1ada7c688950"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="namespaceppforest2_1_1types.html#a6d253918badca20f9bc5fcc7bb081c31">types::GroupId</a>, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#adcf38be8ed069d3e434e1ada7c688950">ppforest2::stats::group_indices</a> (std::set&lt; <a class="el" href="namespaceppforest2_1_1types.html#a6d253918badca20f9bc5fcc7bb081c31">types::GroupId</a> &gt; const &amp;groups)</td></tr>
 <tr class="memdesc:adcf38be8ed069d3e434e1ada7c688950"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map each label in <code class="param">groups</code> to its index in iteration order.  <br /></td></tr>
 <tr class="separator:adcf38be8ed069d3e434e1ada7c688950"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -144,6 +156,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ae5bbbe27d52190328fcdb5a88c1e16a7" id="r_ae5bbbe27d52190328fcdb5a88c1e16a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#a65b9b5ffdb51754c6f84a62904d1bd7b">types::Outcome</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#ae5bbbe27d52190328fcdb5a88c1e16a7">ppforest2::stats::mean</a> (std::vector&lt; <a class="el" href="namespaceppforest2_1_1types.html#a65b9b5ffdb51754c6f84a62904d1bd7b">types::Outcome</a> &gt; const &amp;preds)</td></tr>
 <tr class="memdesc:ae5bbbe27d52190328fcdb5a88c1e16a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arithmetic mean of a sequence of outcome values.  <br /></td></tr>
 <tr class="separator:ae5bbbe27d52190328fcdb5a88c1e16a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79ec8a60598abacd798d6e568b04848b" id="r_a79ec8a60598abacd798d6e568b04848b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#a79ec8a60598abacd798d6e568b04848b">ppforest2::stats::quantile</a> (std::vector&lt; <a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> &gt; const &amp;sorted, <a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a> p)</td></tr>
+<tr class="memdesc:a79ec8a60598abacd798d6e568b04848b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample quantile of sorted values, by definition 7 of Hyndman and Fan (1996).  <br /></td></tr>
+<tr class="separator:a79ec8a60598abacd798d6e568b04848b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5a1e816c8f6bb4dbba44d12a20199ad2" id="r_a5a1e816c8f6bb4dbba44d12a20199ad2"><td class="memTemplParams" colspan="2">template&lt;typename Derived&gt; </td></tr>
 <tr class="memitem:a5a1e816c8f6bb4dbba44d12a20199ad2"><td class="memTemplItemLeft" align="right" valign="top">double&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#a5a1e816c8f6bb4dbba44d12a20199ad2">ppforest2::stats::sd</a> (Eigen::MatrixBase&lt; Derived &gt; const &amp;data)</td></tr>
 <tr class="memdesc:a5a1e816c8f6bb4dbba44d12a20199ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample standard deviation of a vector — <code>sqrt(var(data))</code>.  <br /></td></tr>
@@ -155,6 +170,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a3eb44ede118ca7c7a40ebc84e90d841f"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#a3eb44ede118ca7c7a40ebc84e90d841f">ppforest2::stats::sort</a> (<a class="el" href="namespaceppforest2_1_1types.html#a20733a55a09432e8f9f924eb11fb5b0d">types::FeatureMatrix</a> &amp;x, Y &amp;y)</td></tr>
 <tr class="memdesc:a3eb44ede118ca7c7a40ebc84e90d841f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort a feature matrix and a response vector by the response values.  <br /></td></tr>
 <tr class="separator:a3eb44ede118ca7c7a40ebc84e90d841f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90b29ef8f246c3b89d9796fc437ae177" id="r_a90b29ef8f246c3b89d9796fc437ae177"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#adeb8ffeb8e3c9fe860715ace6693b04c">types::Feature</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#a90b29ef8f246c3b89d9796fc437ae177">ppforest2::stats::spread</a> (<a class="el" href="namespaceppforest2_1_1types.html#a409985f07e7a60fd352934db8849d25c">types::FeatureVector</a> const &amp;values, <a class="el" href="namespaceppforest2_1_1stats.html#acd5b9c5f6400502fff795a550f587613">Center</a> <a class="el" href="namespaceppforest2_1_1stats.html#a7c3e97ee4dda8fde52aaf767f2f9b9d2">center</a>)</td></tr>
+<tr class="memdesc:a90b29ef8f246c3b89d9796fc437ae177"><td class="mdescLeft">&#160;</td><td class="mdescRight">The spread of <code class="param">values</code> around their <code class="param">center</code>, at least one value.  <br /></td></tr>
+<tr class="separator:a90b29ef8f246c3b89d9796fc437ae177"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a68ea03f1f289c2237e6fe1cd4da5e6d6" id="r_a68ea03f1f289c2237e6fe1cd4da5e6d6"><td class="memItemLeft" align="right" valign="top">std::set&lt; <a class="el" href="namespaceppforest2_1_1types.html#a6d253918badca20f9bc5fcc7bb081c31">types::GroupId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceppforest2_1_1stats.html#a68ea03f1f289c2237e6fe1cd4da5e6d6">ppforest2::stats::unique</a> (<a class="el" href="namespaceppforest2_1_1types.html#a33c49b62255a5648be912ccb40306a09">types::GroupIdVector</a> const &amp;column)</td></tr>
 <tr class="memdesc:a68ea03f1f289c2237e6fe1cd4da5e6d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unique group labels in a response vector.  <br /></td></tr>
 <tr class="separator:a68ea03f1f289c2237e6fe1cd4da5e6d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
