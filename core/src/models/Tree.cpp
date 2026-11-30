@@ -99,7 +99,7 @@ namespace ppforest2 {
 
       spec.find_projection(ctx, rng);
       if (step.y.groups.size() > 2) {
-        spec.regroup(ctx, rng);
+        spec.make_binary(ctx, rng);
         spec.find_projection(ctx, rng);
       }
       spec.find_cutpoint(ctx, rng);

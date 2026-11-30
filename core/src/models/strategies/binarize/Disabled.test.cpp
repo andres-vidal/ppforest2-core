@@ -56,10 +56,10 @@ TEST(DisabledBinarize, DisplayName) {
 }
 
 TEST(DisabledBinarize, RegroupFiresInvariant) {
-  // Disabled::regroup unconditionally raises an invariant — it is a
+  // Disabled::make_binary unconditionally raises an invariant — it is a
   // placeholder that must never actually be invoked in correct configs.
   NodeContextFixture f(MAT(Feature, rows(2), 1.0, 2.0, 3.0, 4.0), VEC(GroupId, 0, 1));
 
   Disabled const d;
-  EXPECT_THROW(d.regroup(f.ctx, f.rng), std::exception);
+  EXPECT_THROW(d.make_binary(f.ctx, f.rng), std::exception);
 }

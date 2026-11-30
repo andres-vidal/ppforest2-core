@@ -13,7 +13,7 @@ namespace ppforest2::binarize {
    * well-typed, mode-compatible binarizer without introducing a
    * nullable binarize field.
    *
-   * Contract: `regroup` is never called in correct configurations. If
+   * Contract: `make_binary` is never called in correct configurations. If
    * it IS called (i.e. an upstream grouping strategy produced a >2-group
    * partition while `Disabled` is configured), the call raises an
    * invariant with a clear diagnostic rather than silently passing

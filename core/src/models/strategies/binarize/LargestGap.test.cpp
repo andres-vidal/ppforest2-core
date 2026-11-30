@@ -61,7 +61,7 @@ TEST(LargestGapBinarize, ThreeGroupsSplitByLargestGap) {
   NodeContextFixture f(x, y);
   f.ctx.projector = VEC(Feature, 1, 0);
 
-  LargestGap().regroup(f.ctx, f.rng);
+  LargestGap().make_binary(f.ctx, f.rng);
 
   auto const& result = f.ctx.y_bin.value();
 
@@ -93,7 +93,7 @@ TEST(LargestGapBinarize, ThreeGroupsPreservesAllObservations) {
   NodeContextFixture f(x, y);
   f.ctx.projector = VEC(Feature, 1, 0);
 
-  LargestGap().regroup(f.ctx, f.rng);
+  LargestGap().make_binary(f.ctx, f.rng);
   auto const& result = f.ctx.y_bin.value();
 
   auto const data = result.data(x).eval();
@@ -110,7 +110,7 @@ TEST(LargestGapBinarize, FourGroupsSplitCorrectly) {
   NodeContextFixture f(x, y);
   f.ctx.projector = VEC(Feature, 1, 0);
 
-  LargestGap().regroup(f.ctx, f.rng);
+  LargestGap().make_binary(f.ctx, f.rng);
   auto const& result = f.ctx.y_bin.value();
 
   EXPECT_EQ(result.groups.size(), 2U);
@@ -145,7 +145,7 @@ TEST(LargestGapBinarize, EqualMeansDoesNotCrash) {
   NodeContextFixture f(x, y);
   f.ctx.projector = VEC(Feature, 1, 0);
 
-  LargestGap().regroup(f.ctx, f.rng);
+  LargestGap().make_binary(f.ctx, f.rng);
 
   ASSERT_EQ(f.ctx.y_bin.value().groups.size(), 2U);
 }
@@ -159,7 +159,7 @@ TEST(LargestGapBinarize, NodeContextInterface) {
   f.ctx.projector = VEC(Feature, 1, 0);
 
   LargestGap const lg;
-  lg.regroup(f.ctx, f.rng);
+  lg.make_binary(f.ctx, f.rng);
 
   ASSERT_TRUE(f.ctx.y_bin.has_value());
   EXPECT_EQ(f.ctx.y_bin->groups.size(), 2U); // NOLINT(bugprone-unchecked-optional-access)
