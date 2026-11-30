@@ -31,6 +31,16 @@ namespace ppforest2::binarize {
      */
     void make_binary(NodeContext& ctx, stats::RNG& rng) const;
 
+    /**
+     * @brief Whether this strategy reduces the node's groups to two.
+     *
+     * The tree makes a node with more than two groups binary, and optimizes
+     * its projection again on the two that result, only when it does. Otherwise
+     * the node keeps all its groups, which needs a cutpoint and a grouping
+     * that accept more than two; `TrainingSpec` checks that they do.
+     */
+    virtual bool binarizes() const { return true; }
+
   protected:
     /** @brief Subclass implementation of binarization. */
     virtual void compute(NodeContext& ctx, stats::RNG& rng) const = 0;
@@ -41,4 +51,7 @@ namespace ppforest2::binarize {
 
   /** @brief Factory function for the Disabled (placeholder) binarizer. */
   Binarization::Ptr disabled();
+
+  /** @brief Factory function for no binarization: the node keeps all its groups. */
+  Binarization::Ptr none();
 }
