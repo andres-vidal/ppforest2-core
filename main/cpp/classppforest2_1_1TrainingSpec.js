@@ -12,7 +12,7 @@ var classppforest2_1_1TrainingSpec =
     [ "init_groups", "classppforest2_1_1TrainingSpec.html#af12d90c9f3b0c6c7ea8102bfc645a06e", null ],
     [ "is_forest", "classppforest2_1_1TrainingSpec.html#a6b13c28d4494a8eb8f29f79d4e60699a", null ],
     [ "make", "classppforest2_1_1TrainingSpec.html#a1cfee8a69adbf97a0fe6c051de57d060", null ],
-    [ "regroup", "classppforest2_1_1TrainingSpec.html#ab976e4dd567b056e1c4181dd71a19dcf", null ],
+    [ "make_binary", "classppforest2_1_1TrainingSpec.html#a096cf87c4b81cd988d8ef39ce9fa2a9b", null ],
     [ "resolve_threads", "classppforest2_1_1TrainingSpec.html#a3ac0655308fe6c450d1a58abd4457f44", null ],
     [ "select_vars", "classppforest2_1_1TrainingSpec.html#acd697db20005cc62de4fd2c165999209", null ],
     [ "should_stop", "classppforest2_1_1TrainingSpec.html#aa9f5dc71138d63f21d7de276fa92e3fd", null ],

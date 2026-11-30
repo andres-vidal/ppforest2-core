@@ -157,7 +157,7 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a2aaed014adb00a38d1d9cfea5da9a48c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Original G-group partition for this node.  <br /></td></tr>
 <tr class="separator:a2aaed014adb00a38d1d9cfea5da9a48c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a73f130a07b1d0948765478272ddd8ea8" id="r_a73f130a07b1d0948765478272ddd8ea8"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classppforest2_1_1stats_1_1GroupPartition.html">stats::GroupPartition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73f130a07b1d0948765478272ddd8ea8">y_bin</a></td></tr>
-<tr class="memdesc:a73f130a07b1d0948765478272ddd8ea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set by regroup (multiclass → binary): 2-group binarized partition.  <br /></td></tr>
+<tr class="memdesc:a73f130a07b1d0948765478272ddd8ea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set by make_binary (multiclass → binary): 2-group binarized partition.  <br /></td></tr>
 <tr class="separator:a73f130a07b1d0948765478272ddd8ea8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8408a3081a9444989ac8c04dac03f3af" id="r_a8408a3081a9444989ac8c04dac03f3af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceppforest2_1_1types.html#a2432f13302eed47b33e7b5a73e57b020">types::OutcomeVector</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8408a3081a9444989ac8c04dac03f3af">y_vec</a></td></tr>
 <tr class="memdesc:a8408a3081a9444989ac8c04dac03f3af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw response vector whose row order matches <code>x</code>.  <br /></td></tr>
@@ -439,7 +439,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Set by regroup (multiclass → binary): 2-group binarized partition. </p>
+<p>Set by make_binary (multiclass → binary): 2-group binarized partition. </p>
 <p><code>std::nullopt</code> on binary nodes (no binarization needed). Consumers should read via <code><a class="el" href="#a14c158cc35863d7e67e3413ebd82907c" title="Return the active group partition.">active_partition()</a></code>, which falls back to <code>y</code>. </p>
 
 </div>

@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"classppforest2_1_1TrainingSpec.html#a9bb9a1243e4c7e3bb467254be9b80aeb":[3,0,2,28,18],
+"classppforest2_1_1TrainingSpec.html#a9bb9a1243e4c7e3bb467254be9b80aeb":[4,0,1,24,18],
 "classppforest2_1_1TrainingSpec.html#aa1cd2d12f894a298043fd9a3f35f32ed":[3,0,2,28,26],
 "classppforest2_1_1TrainingSpec.html#aa1cd2d12f894a298043fd9a3f35f32ed":[4,0,1,24,26],
 "classppforest2_1_1TrainingSpec.html#aa9f5dc71138d63f21d7de276fa92e3fd":[3,0,2,28,15],
@@ -10,8 +12,6 @@ var NAVTREEINDEX2 =
 "classppforest2_1_1TrainingSpec.html#ab6fb11ecdf0a78bc9616be495dc7cde2":[4,0,1,24,21],
 "classppforest2_1_1TrainingSpec.html#ab7e8306e9d47d02baccbf003b801f7e3":[3,0,2,28,25],
 "classppforest2_1_1TrainingSpec.html#ab7e8306e9d47d02baccbf003b801f7e3":[4,0,1,24,25],
-"classppforest2_1_1TrainingSpec.html#ab976e4dd567b056e1c4181dd71a19dcf":[3,0,2,28,12],
-"classppforest2_1_1TrainingSpec.html#ab976e4dd567b056e1c4181dd71a19dcf":[4,0,1,24,12],
 "classppforest2_1_1TrainingSpec.html#acb6f0c06b217e019bd7bc1466a8b7ec2":[3,0,2,28,24],
 "classppforest2_1_1TrainingSpec.html#acb6f0c06b217e019bd7bc1466a8b7ec2":[4,0,1,24,24],
 "classppforest2_1_1TrainingSpec.html#acd697db20005cc62de4fd2c165999209":[3,0,2,28,14],
@@ -186,8 +186,8 @@ var NAVTREEINDEX2 =
 "classppforest2_1_1VIVisitor.html#af9b2ea7aba5603c55669be94213a74e2":[4,0,1,31,0],
 "classppforest2_1_1binarize_1_1Binarization.html":[3,0,2,0,0],
 "classppforest2_1_1binarize_1_1Binarization.html":[4,0,1,0,0],
-"classppforest2_1_1binarize_1_1Binarization.html#a31fcfe2f0549348b28bdaf57031a938b":[3,0,2,0,0,1],
-"classppforest2_1_1binarize_1_1Binarization.html#a31fcfe2f0549348b28bdaf57031a938b":[4,0,1,0,0,1],
+"classppforest2_1_1binarize_1_1Binarization.html#a36026553a77336ab1d886ffa3ebe812c":[3,0,2,0,0,1],
+"classppforest2_1_1binarize_1_1Binarization.html#a36026553a77336ab1d886ffa3ebe812c":[4,0,1,0,0,1],
 "classppforest2_1_1binarize_1_1Binarization.html#a78d1c702377830491246e929e23cfe41":[3,0,2,0,0,0],
 "classppforest2_1_1binarize_1_1Binarization.html#a78d1c702377830491246e929e23cfe41":[4,0,1,0,0,0],
 "classppforest2_1_1binarize_1_1Disabled.html":[3,0,2,0,1],

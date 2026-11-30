@@ -97,7 +97,7 @@ var NAVTREEINDEX =
 [
 "All_8hpp.html",
 "classppforest2_1_1ClassificationForest.html#a7780170ff0b988b332b6c1ec307716b0",
-"classppforest2_1_1TrainingSpec.html#aa1cd2d12f894a298043fd9a3f35f32ed",
+"classppforest2_1_1TrainingSpec.html#a9bb9a1243e4c7e3bb467254be9b80aeb",
 "classppforest2_1_1cutpoint_1_1Cutpoint.html#ae84a384912b1250c286354af78a7b72e",
 "classppforest2_1_1stop_1_1MaxDepth.html#aed79be9e7bddbcf85f02be75f7631bfc",
 "functions_i.html",

@@ -222,6 +222,8 @@ var NAVTREEINDEX1 =
 "classppforest2_1_1TrainingSpec.html":[4,0,1,24],
 "classppforest2_1_1TrainingSpec.html#a0220b34857cc5014d360a79513d01c42":[3,0,2,28,4],
 "classppforest2_1_1TrainingSpec.html#a0220b34857cc5014d360a79513d01c42":[4,0,1,24,4],
+"classppforest2_1_1TrainingSpec.html#a096cf87c4b81cd988d8ef39ce9fa2a9b":[3,0,2,28,12],
+"classppforest2_1_1TrainingSpec.html#a096cf87c4b81cd988d8ef39ce9fa2a9b":[4,0,1,24,12],
 "classppforest2_1_1TrainingSpec.html#a0c0eb5896c6abb496831df496253b380":[3,0,2,28,19],
 "classppforest2_1_1TrainingSpec.html#a0c0eb5896c6abb496831df496253b380":[4,0,1,24,19],
 "classppforest2_1_1TrainingSpec.html#a0d15223b3753409f955e66bc0ed92cc9":[3,0,2,28,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "classppforest2_1_1TrainingSpec.html#a664d94eb4e95f926dd77be129781de5f":[3,0,2,28,5],
 "classppforest2_1_1TrainingSpec.html#a664d94eb4e95f926dd77be129781de5f":[4,0,1,24,5],
 "classppforest2_1_1TrainingSpec.html#a6b13c28d4494a8eb8f29f79d4e60699a":[3,0,2,28,10],
-"classppforest2_1_1TrainingSpec.html#a6b13c28d4494a8eb8f29f79d4e60699a":[4,0,1,24,10],
-"classppforest2_1_1TrainingSpec.html#a9bb9a1243e4c7e3bb467254be9b80aeb":[3,0,2,28,18],
-"classppforest2_1_1TrainingSpec.html#a9bb9a1243e4c7e3bb467254be9b80aeb":[4,0,1,24,18]
+"classppforest2_1_1TrainingSpec.html#a6b13c28d4494a8eb8f29f79d4e60699a":[4,0,1,24,10]
 };

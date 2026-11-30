@@ -149,9 +149,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6b13c28d4494a8eb8f29f79d4e60699a" id="r_a6b13c28d4494a8eb8f29f79d4e60699a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b13c28d4494a8eb8f29f79d4e60699a">is_forest</a> () const</td></tr>
 <tr class="memdesc:a6b13c28d4494a8eb8f29f79d4e60699a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this specification describes a forest (size &gt; 0).  <br /></td></tr>
 <tr class="separator:a6b13c28d4494a8eb8f29f79d4e60699a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab976e4dd567b056e1c4181dd71a19dcf" id="r_ab976e4dd567b056e1c4181dd71a19dcf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab976e4dd567b056e1c4181dd71a19dcf">regroup</a> (<a class="el" href="structppforest2_1_1NodeContext.html">NodeContext</a> &amp;ctx, <a class="el" href="namespaceppforest2_1_1stats.html#a8e3a1f81a376373936a72c8ba6061567">stats::RNG</a> &amp;rng) const</td></tr>
-<tr class="memdesc:ab976e4dd567b056e1c4181dd71a19dcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduce multiclass partition to binary. Asserts postcondition: <code>ctx.y_bin</code> is set.  <br /></td></tr>
-<tr class="separator:ab976e4dd567b056e1c4181dd71a19dcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a096cf87c4b81cd988d8ef39ce9fa2a9b" id="r_a096cf87c4b81cd988d8ef39ce9fa2a9b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a096cf87c4b81cd988d8ef39ce9fa2a9b">make_binary</a> (<a class="el" href="structppforest2_1_1NodeContext.html">NodeContext</a> &amp;ctx, <a class="el" href="namespaceppforest2_1_1stats.html#a8e3a1f81a376373936a72c8ba6061567">stats::RNG</a> &amp;rng) const</td></tr>
+<tr class="memdesc:a096cf87c4b81cd988d8ef39ce9fa2a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduce multiclass partition to binary. Asserts postcondition: <code>ctx.y_bin</code> is set.  <br /></td></tr>
+<tr class="separator:a096cf87c4b81cd988d8ef39ce9fa2a9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3ac0655308fe6c450d1a58abd4457f44" id="r_a3ac0655308fe6c450d1a58abd4457f44"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ac0655308fe6c450d1a58abd4457f44">resolve_threads</a> () const</td></tr>
 <tr class="memdesc:a3ac0655308fe6c450d1a58abd4457f44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of threads to use for training.  <br /></td></tr>
 <tr class="separator:a3ac0655308fe6c450d1a58abd4457f44"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -585,14 +585,14 @@ template&lt;typename... Args&gt; </div>
 
 </div>
 </div>
-<a id="ab976e4dd567b056e1c4181dd71a19dcf" name="ab976e4dd567b056e1c4181dd71a19dcf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab976e4dd567b056e1c4181dd71a19dcf">&#9670;&#160;</a></span>regroup()</h2>
+<a id="a096cf87c4b81cd988d8ef39ce9fa2a9b" name="a096cf87c4b81cd988d8ef39ce9fa2a9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a096cf87c4b81cd988d8ef39ce9fa2a9b">&#9670;&#160;</a></span>make_binary()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ppforest2::TrainingSpec::regroup </td>
+          <td class="memname">void ppforest2::TrainingSpec::make_binary </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structppforest2_1_1NodeContext.html">NodeContext</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ctx</em></span>, </td>
         </tr>
