@@ -29,7 +29,7 @@ namespace ppforest2::binarize {
      * Public NVI entry point: skips if `ctx.aborted` is set, otherwise
      * delegates to the subclass-provided `compute`.
      */
-    void regroup(NodeContext& ctx, stats::RNG& rng) const;
+    void make_binary(NodeContext& ctx, stats::RNG& rng) const;
 
   protected:
     /** @brief Subclass implementation of binarization. */

@@ -4,7 +4,7 @@
 #include "utils/Invariant.hpp"
 
 namespace ppforest2::binarize {
-  void Binarization::regroup(NodeContext& ctx, stats::RNG& rng) const {
+  void Binarization::make_binary(NodeContext& ctx, stats::RNG& rng) const {
     if (ctx.aborted) {
       return;
     }

@@ -43,7 +43,7 @@
  * - The **public entry point** on the base class (e.g. `optimize()` on
  *   `ProjectionPursuit`, `select()` on `VariableSelection`,
  *   `cutpoint()` on `Cutpoint`, `should_stop()` on `StopRule`,
- *   `regroup()` on `Binarization`, `split()` on `Grouping`,
+ *   `make_binary()` on `Binarization`, `split()` on `Grouping`,
  *   `create_leaf()` on `LeafStrategy`) is a non-virtual method on the
  *   base class. It is the single public way to invoke the strategy and
  *   handles shared concerns such as skipping work when `ctx.aborted` is

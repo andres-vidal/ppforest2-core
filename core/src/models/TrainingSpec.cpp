@@ -230,8 +230,8 @@ namespace ppforest2 {
     cutpoint->locate(ctx, rng);
   }
 
-  void TrainingSpec::regroup(NodeContext& ctx, stats::RNG& rng) const {
-    binarization->regroup(ctx, rng);
+  void TrainingSpec::make_binary(NodeContext& ctx, stats::RNG& rng) const {
+    binarization->make_binary(ctx, rng);
   }
 
   void TrainingSpec::group(NodeContext& ctx, stats::RNG& rng) const {

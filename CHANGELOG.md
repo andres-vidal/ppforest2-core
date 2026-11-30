@@ -3,6 +3,7 @@
 ## Breaking changes
 
 - Core: the `mean_of_means` cutpoint strategy is removed. `between_centers` with its defaults (`center=mean`, `weight=none`) computes the same midpoint of the two groups' projected means and replaces it as the default cutpoint. A saved model or configuration file that names `mean_of_means` no longer loads; use `between_centers` instead.
+- Core: `Binarization::regroup()` and `TrainingSpec::regroup()` are renamed to `make_binary()`, which names what the step does: it reduces the groups of a node to two. Code that calls `regroup()` no longer compiles; call `make_binary()` instead.
 
 ## New features
 

@@ -63,7 +63,7 @@ namespace ppforest2 {
     std::optional<types::Feature> pp_index_value;
 
     /**
-     * @brief Set by regroup (multiclass → binary): 2-group binarized partition.
+     * @brief Set by make_binary (multiclass → binary): 2-group binarized partition.
      *
      * `std::nullopt` on binary nodes (no binarization needed). Consumers
      * should read via `active_partition()`, which falls back to `y`.

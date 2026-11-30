@@ -278,7 +278,7 @@ namespace ppforest2 {
     bool should_stop(NodeContext const& ctx, stats::RNG& rng) const;
 
     /** @brief Reduce multiclass partition to binary. Asserts postcondition: `ctx.y_bin` is set. */
-    void regroup(NodeContext& ctx, stats::RNG& rng) const;
+    void make_binary(NodeContext& ctx, stats::RNG& rng) const;
 
     /**
      * @brief Split observations into two child partitions.

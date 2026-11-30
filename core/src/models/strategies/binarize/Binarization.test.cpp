@@ -57,7 +57,7 @@ TEST(BinarizationNVI, SkipsComputeWhenAlreadyAborted) {
   f.ctx.aborted = true;
 
   MockBinarize strategy;
-  strategy.regroup(f.ctx, f.rng);
+  strategy.make_binary(f.ctx, f.rng);
 
   EXPECT_EQ(strategy.compute_calls, 0);
 }
@@ -67,7 +67,7 @@ TEST(BinarizationNVI, ThrowsIfYBinNotSet) {
 
   MockBinarize strategy([](NodeContext&, RNG&) {});
 
-  EXPECT_THROW(strategy.regroup(f.ctx, f.rng), std::runtime_error);
+  EXPECT_THROW(strategy.make_binary(f.ctx, f.rng), std::runtime_error);
 }
 
 TEST(BinarizationNVI, AbortsIfBinaryCollapsedToOneGroup) {
@@ -79,7 +79,7 @@ TEST(BinarizationNVI, AbortsIfBinaryCollapsedToOneGroup) {
     ctx.y_bin.emplace(ctx.y.remap(mapping));
   });
 
-  strategy.regroup(f.ctx, f.rng);
+  strategy.make_binary(f.ctx, f.rng);
 
   EXPECT_TRUE(f.ctx.aborted);
   ASSERT_TRUE(f.ctx.y_bin.has_value());
@@ -91,7 +91,7 @@ TEST(BinarizationNVI, ComputeAbortSkipsInvariant) {
 
   MockBinarize strategy([](NodeContext& ctx, RNG&) { ctx.aborted = true; });
 
-  EXPECT_NO_THROW(strategy.regroup(f.ctx, f.rng));
+  EXPECT_NO_THROW(strategy.make_binary(f.ctx, f.rng));
   EXPECT_FALSE(f.ctx.y_bin.has_value());
 }
 
@@ -102,7 +102,7 @@ TEST(BinarizationNVI, HappyPathSetsBinaryPartitionAndDoesNotAbort) {
     std::map<int, int> mapping = {{0, 0}, {1, 0}, {2, 1}};
     ctx.y_bin.emplace(ctx.y.remap(mapping));
   });
-  strategy.regroup(f.ctx, f.rng);
+  strategy.make_binary(f.ctx, f.rng);
 
   EXPECT_FALSE(f.ctx.aborted);
   ASSERT_TRUE(f.ctx.y_bin.has_value());
