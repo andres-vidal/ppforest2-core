@@ -165,6 +165,10 @@ TEST(LargestGapBinarize, NodeContextInterface) {
   EXPECT_EQ(f.ctx.y_bin->groups.size(), 2U); // NOLINT(bugprone-unchecked-optional-access)
 }
 
+TEST(LargestGapBinarize, Binarizes) {
+  EXPECT_TRUE(LargestGap().binarizes());
+}
+
 TEST(LargestGapBinarize, DisplayName) {
   LargestGap const lg;
   EXPECT_EQ(lg.display_name(), "Largest gap");
