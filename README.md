@@ -384,19 +384,17 @@ The `--cutpoint` flag controls where each node splits the projected data. `betwe
 
 ### Splitting a Group More Than Once
 
-By default a classification tree sends every observation of a group to the same child (`--grouping by_label`), so it has one leaf per group and at most G - 1 splits. It cannot follow a boundary where a group lies on both sides of another. The `by_observation` grouping sends each observation to the child on its own side of the cutpoint, so a group can be divided and end up in several leaves. This is the second extension of the PPtree algorithm in [PPtreeExt](https://github.com/natydasilva/PPtreeExt) (da Silva, Cook and Lee, 2026), which combines:
+By default a classification tree sends every observation of a group to the same child (`--grouping by_label`), so it has one leaf per group and at most G - 1 splits. It cannot follow a boundary where a group lies on both sides of another. The `by_observation` grouping sends each observation to the child on its own side of the cutpoint, so a group can be divided and end up in several leaves. It works with any cutpoint; `min_entropy` suits it, because it looks for the purest two sides instead of placing the cutpoint between the centers of two groups.
 
-- `--binarize none`: the projection is optimized once over all the groups in the node, without reducing them to two;
-- `--cutpoint min_entropy`: the cutpoint is the one that leaves the purest two sides;
-- `--grouping by_observation`: each observation follows its own projection.
+The second extension of the PPtree algorithm in [PPtreeExt](https://github.com/natydasilva/PPtreeExt) (da Silva, Cook and Lee, 2026) uses both, and `--binarize none`: the projection is optimized once over all the groups in the node, without reducing them to two. With its stop rules, described below, it is:
 
 ```bash
 ppforest2 train -d data.csv -n 0 --binarize none --cutpoint min_entropy --grouping by_observation --stop pure_node --stop min_entropy:0.5 --stop min_proportion:0.05
 ```
 
-`--binarize none` requires a cutpoint and a grouping that accept more than two groups, which are these two. Both also work after a binarization.
+`--binarize none` requires a cutpoint and a grouping that accept more than two groups, which are `min_entropy` and `by_observation`. Both also work after a binarization.
 
-Such a tree is not bounded by the number of groups, so it needs stop rules besides `pure_node`. `min_entropy:<threshold>` stops at a node whose groups have entropy below the threshold (`-sum(p * log(p))` over the group shares: 0 for a pure node, `log(G)` for G groups of equal size), and `min_proportion:<proportion>` at a node that holds at most that share of the training observations. PPtreeExt uses `0.5` and `0.05`.
+A tree that splits a group more than once is not bounded by the number of groups, so it needs stop rules besides `pure_node`. `min_entropy:<threshold>` stops at a node whose groups have entropy below the threshold (`-sum(p * log(p))` over the group shares: 0 for a pure node, `log(G)` for G groups of equal size), and `min_proportion:<proportion>` at a node that holds at most that share of the training observations. PPtreeExt uses `0.5` and `0.05`.
 
 ## Architecture
 

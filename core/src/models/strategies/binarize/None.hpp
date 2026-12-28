@@ -8,9 +8,10 @@ namespace ppforest2::binarize {
    * @brief No binarization: the node keeps all its groups.
    *
    * The projection is optimized once, over every group in the node, and
-   * the cutpoint and the grouping work on that multiclass projection. It
-   * is the binarization of trees that may split a group more than once
-   * (`cutpoint::MinEntropy` with `grouping::ByObservation`).
+   * the cutpoint and the grouping work on that multiclass projection, so
+   * both must accept more than two groups. With `cutpoint::MinEntropy` and
+   * `grouping::ByObservation` it is the scheme of PPtreeExt
+   * (da Silva, Cook and Lee, 2026).
    *
    * Unlike `Disabled`, which fails when a node has more than two groups,
    * this strategy is meant to run on such nodes and leave them as they are.
