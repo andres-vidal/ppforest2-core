@@ -27,8 +27,8 @@ namespace ppforest2 {
       return Forest::train(spec, x, y);
     }
 
-    // Tree training may reorder the rows of its inputs (regression's
-    // ByCutpoint sorts them in place), so it works on copies.
+    // Tree training may reorder the rows of its inputs (the ByCutpoint and
+    // ByObservation groupings do it in place), so it works on copies.
     types::FeatureMatrix x_copy = x;
     types::OutcomeVector y_copy = y;
     return Tree::train(spec, x_copy, y_copy);
