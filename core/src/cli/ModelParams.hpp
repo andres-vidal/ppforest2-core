@@ -31,10 +31,14 @@ namespace ppforest2::cli {
      * grouping, and, unless a stop rule is given, to
      * `any(pure_node, min_entropy, min_proportion)` with `min_entropy` and
      * `min_proportion` below. It cannot be combined with an explicit
-     * cutpoint or grouping. The binarization stays as given, the default
-     * one unless set.
+     * cutpoint or grouping, unless the next two fields allow it. The
+     * binarization stays as given, the default one unless set.
      */
     bool multiple_splits = false;
+    /** @brief The explicit cutpoint replaces the shortcut's: it is on the command line and the shortcut in the config file. */
+    bool cutpoint_overrides_shortcut = false;
+    /** @brief The explicit grouping replaces the shortcut's, as above. */
+    bool grouping_overrides_shortcut = false;
     /** @brief Entropy threshold of the shortcut's stop rule (default 0.5). */
     std::optional<float> min_entropy;
     /** @brief Node proportion of the shortcut's stop rule (default 0.05). */

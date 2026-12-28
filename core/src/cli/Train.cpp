@@ -38,9 +38,10 @@ namespace ppforest2::cli {
     // The command line overrides the config file. A config file can set keys
     // that conflict with the multiple splits flags, and those keys yield to
     // the flags: --stop replaces the config's thresholds, --min-entropy and
-    // --min-proportion replace its stop rule, and --multiple-splits replaces
-    // its cutpoint and grouping strategies. Conflicts within the
-    // command line, or within the config file, are still errors.
+    // --min-proportion replace its stop rule, --multiple-splits replaces its
+    // cutpoint and grouping strategies, and --cutpoint and --grouping replace
+    // the strategy its multiple_splits sets. Conflicts within the command
+    // line, or within the config file, are still errors.
     void prefer_command_line_over_config(CLI::App const& sub, ModelParams& model) {
       bool const stop_given       = sub.count("--stop") > 0;
       bool const thresholds_given = sub.count("--min-entropy") > 0 || sub.count("--min-proportion") > 0;
@@ -57,6 +58,9 @@ namespace ppforest2::cli {
       if (sub.count("--multiple-splits") > 0) {
         drop_config_strategy(sub, "--cutpoint", model.cutpoint_config, model.cutpoint_input);
         drop_config_strategy(sub, "--grouping", model.grouping_config, model.grouping_input);
+      } else {
+        model.cutpoint_overrides_shortcut = sub.count("--cutpoint") > 0;
+        model.grouping_overrides_shortcut = sub.count("--grouping") > 0;
       }
     }
   }

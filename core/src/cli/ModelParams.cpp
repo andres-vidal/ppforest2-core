@@ -128,7 +128,8 @@ namespace ppforest2::cli {
 
     user_error(mode_input != "regression", "multiple_splits is for classification only.");
     user_error(
-        cutpoint_config.is_null() && grouping_config.is_null(),
+        (cutpoint_config.is_null() || cutpoint_overrides_shortcut) &&
+            (grouping_config.is_null() || grouping_overrides_shortcut),
         "multiple_splits sets the cutpoint and grouping strategies; it cannot be combined with them."
     );
     user_error(
@@ -136,8 +137,13 @@ namespace ppforest2::cli {
         "min_entropy and min_proportion set the stop rule; they cannot be combined with an explicit stop rule."
     );
 
-    cutpoint_config = {{"name", "min_entropy"}};
-    grouping_config = {{"name", "by_observation"}};
+    if (cutpoint_config.is_null()) {
+      cutpoint_config = {{"name", "min_entropy"}};
+    }
+
+    if (grouping_config.is_null()) {
+      grouping_config = {{"name", "by_observation"}};
+    }
 
     if (stop_config.is_null()) {
       stop_config = {

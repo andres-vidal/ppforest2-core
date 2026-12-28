@@ -404,7 +404,7 @@ ppforest2 train -d data.csv -n 0 --multiple-splits                  # binarizes,
 ppforest2 train -d data.csv -n 0 --multiple-splits --binarize none  # as PPtreeExt
 ```
 
-`--min-entropy` and `--min-proportion` change the two thresholds (`--multiple-splits --min-entropy 0.3`), and an explicit `--stop` replaces the stop rules altogether. In a config file the shortcut is `"multiple_splits": true`, with `"min_entropy"` and `"min_proportion"`. The command line overrides the config file: `--stop` replaces its thresholds, `--min-entropy` and `--min-proportion` its stop rule, and `--multiple-splits` its cutpoint and grouping strategies.
+`--min-entropy` and `--min-proportion` change the two thresholds (`--multiple-splits --min-entropy 0.3`), and an explicit `--stop` replaces the stop rules altogether. In a config file the shortcut is `"multiple_splits": true`, with `"min_entropy"` and `"min_proportion"`. The command line overrides the config file: `--stop` replaces its thresholds, `--min-entropy` and `--min-proportion` its stop rule, `--multiple-splits` its cutpoint and grouping strategies, and `--cutpoint` and `--grouping` the ones its `multiple_splits` sets.
 
 A tree that splits a group more than once is not bounded by the number of groups, so it needs stop rules besides `pure_node`. `min_entropy:<threshold>` stops at a node whose groups have entropy below the threshold (`-sum(p * log(p))` over the group shares: 0 for a pure node, `log(G)` for G groups of equal size), and `min_proportion:<proportion>` at a node that holds at most that share of the training observations. PPtreeExt uses `0.5` and `0.05`. Both rules follow its code; the paper describes a minimum number of observations and a minimum reduction in entropy instead.
 

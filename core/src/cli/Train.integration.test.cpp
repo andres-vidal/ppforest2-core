@@ -877,6 +877,30 @@ TEST(CLITrain, MultipleSplitsFlagOverridesConfigStrategies) {
   EXPECT_EQ(config_out["grouping"], json({{"name", "by_observation"}}));
 }
 
+/* --cutpoint and --grouping on the command line replace only their part of a config file's multiple_splits. */
+TEST(CLITrain, StrategyFlagsOverrideConfigMultipleSplits) {
+  TempFile const config;
+  write_iris_tree_config(config, R"(, "multiple_splits": true)");
+
+  auto const with_cutpoint = train_config_with_flags(config, "--cutpoint between_centers");
+  EXPECT_EQ(with_cutpoint["cutpoint"]["name"], "between_centers");
+  EXPECT_EQ(with_cutpoint["grouping"]["name"], "by_observation");
+
+  auto const with_grouping = train_config_with_flags(config, "--grouping by_label");
+  EXPECT_EQ(with_grouping["cutpoint"]["name"], "min_entropy");
+  EXPECT_EQ(with_grouping["grouping"]["name"], "by_label");
+}
+
+/* A config file that sets both multiple_splits and a cutpoint contradicts itself. */
+TEST(CLITrain, MultipleSplitsAndCutpointInConfigAreRejected) {
+  TempFile const config;
+  write_iris_tree_config(config, R"(, "multiple_splits": true, "cutpoint": {"name": "between_centers"})");
+
+  auto const result = run_ppforest2("-q train --config " + config.path() + " --no-save");
+  EXPECT_NE(result.exit_code, 0);
+  EXPECT_NE(result.stderr_output.find("cannot be combined"), std::string::npos) << result.stderr_output;
+}
+
 /* The thresholds are checked with the other parameters, from either source. */
 TEST(CLITrain, StopThresholdsOutOfRangeAreRejected) {
   auto const from_flag =
