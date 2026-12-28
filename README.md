@@ -182,7 +182,7 @@ ppforest2 train -d data.csv --no-metrics         # skip variable importance
 | `-d, --data <file>`      | *(required)*     | CSV training data                                                  |
 | `-m, --mode <mode>`      | *(auto-detect)*  | `classification` or `regression`                                   |
 | `-n, --size <N>`         | `100`            | Number of trees (`0` for a single tree)                            |
-| `-l, --lambda <X>`       | `0.0`            | PDA penalty; `0` = LDA, `(0,1]` = PDA; excludes `--pp`             |
+| `-l, --lambda <X>`       | `0.5`            | PDA penalty; `0` = LDA, `(0,1]` = PDA; excludes `--pp`             |
 | `-r, --seed <N>`         | *(random)*       | Random seed for reproducibility                                    |
 | `--n-vars <N>`           | —                | Features per split (integer count); excludes `--p-vars`/`--vars`   |
 | `--p-vars <X>`           | `0.5`            | Features per split (proportion, see [Variable selection](#variable-selection)) |
