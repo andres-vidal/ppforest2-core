@@ -842,7 +842,8 @@ TEST(TreeEdgeCase, ConstantFeatureColumn) {
   stats::RNG rng(0);
   auto const tree = Tree::train(TrainingSpec::builder(types::Mode::Classification).build(), x, y, rng);
 
-  ASSERT_EQ_DATA(tree->predict(x), VEC(Outcome, 0, 0, 0, 0, 0, 0));
+  EXPECT_FALSE(tree->degenerate);
+  ASSERT_EQ_DATA(tree->predict(x), y);
 }
 
 TEST(TreeEdgeCase, SingleObservationPerGroup) {

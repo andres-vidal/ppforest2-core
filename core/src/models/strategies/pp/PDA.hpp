@@ -11,6 +11,10 @@ namespace ppforest2::pp {
    * Optimizes a linear discriminant projection using a penalized
    * between-group / within-group variance ratio. The @c lambda
    * parameter controls the penalty strength in the LDA index.
+   *
+   * Features that are constant among the node's rows are left out of the
+   * optimization and get a zero coefficient. The node is aborted when every
+   * selected feature is constant.
    */
   class PDA : public ProjectionPursuit {
   public:
