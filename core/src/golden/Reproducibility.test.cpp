@@ -2,20 +2,21 @@
  * @file Reproducibility.test.cpp
  * @brief Tests that compare freshly-trained models against committed golden files.
  *
- * Each test loads a golden JSON file, trains the same model configuration,
- * and compares model structure, predictions, error rates, confusion matrix,
+ * For each case in GoldenCases.hpp, loads its golden JSON file, trains the
+ * model, and compares model structure, predictions, error rates, confusion matrix,
  * and (for forests) OOB error and variable importance.
  */
 #include <gtest/gtest.h>
 
+#include "golden/GoldenCases.hpp"
 #include "utils/Types.hpp"
 #include "stats/DataPacket.hpp"
 #include "stats/Metrics.hpp"
 #include "stats/Stats.hpp"
 #include "stats/ConfusionMatrix.hpp"
 #include "models/Model.hpp"
-#include "models/ClassificationForest.hpp"
 #include "models/Forest.hpp"
+#include "models/Tree.hpp"
 #include "models/Evaluation.hpp"
 #include "models/TrainingSpec.hpp"
 #include "serialization/Json.hpp"
@@ -24,14 +25,18 @@
 
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
+#include <cctype>
 #include <filesystem>
 #include <fstream>
+#include <ostream>
 #include <string>
 #include <vector>
 
 using namespace ppforest2;
 using namespace ppforest2::types;
 using namespace ppforest2::stats;
+using namespace ppforest2::golden;
 using json = nlohmann::json;
 
 #ifndef PPFOREST2_DATA_DIR
@@ -240,124 +245,79 @@ namespace {
       }
     }
   }
+
+  /** @brief Standard deviation of each feature, 1 where it is zero. */
+  FeatureVector importance_scale(FeatureMatrix const& x) {
+    FeatureVector const scale = stats::sd(x);
+    return (scale.array() > Feature(0)).select(scale, Feature(1));
+  }
+
+  void compare_tree(json const& golden, Tree const& tree, DataPacket const& data) {
+    compare_model_structure(golden["model"], tree, data.group_names);
+
+    int const n_vars          = static_cast<int>(data.x.cols());
+    FeatureVector const scale = importance_scale(data.x);
+    compare_vi(golden["variable_importance"], "projections", vi_projections(tree, n_vars, &scale), 1e-3F);
+  }
+
+  void compare_forest(json const& golden, Forest const& forest, DataPacket const& data) {
+    compare_model_structure(golden["model"], forest, data.group_names);
+
+    auto const oob_err = oob_error(forest, data.x, data.y);
+    ASSERT_TRUE(oob_err.has_value());
+    EXPECT_NEAR(*oob_err, golden["oob_metrics"]["error_rate"].get<double>(), 1e-3);
+
+    int const n_vars          = static_cast<int>(data.x.cols());
+    int const seed            = forest.training_spec->seed;
+    FeatureVector const scale = importance_scale(data.x);
+    auto const& vi            = golden["variable_importance"];
+    compare_vi(vi, "permuted", vi_permuted(forest, data.x, data.y, seed), 1e-3F);
+    compare_vi(vi, "projections", vi_projections(forest, n_vars, &scale), 1e-3F);
+    compare_vi(vi, "weighted_projections", vi_weighted_projections(forest, data.x, data.y, &scale), 1e-3F);
+
+    compare_vote_proportions(golden["vote_proportions"], predict_proportions(forest, data.x), 1e-3F);
+  }
+
+  std::string test_name(testing::TestParamInfo<GoldenCase> const& info) {
+    std::string name = info.param.dataset + "_" + info.param.slug;
+    std::replace_if(name.begin(), name.end(), [](unsigned char c) { return std::isalnum(c) == 0; }, '_');
+    return name;
+  }
 } // anonymous namespace
 
-// ---------------------------------------------------------------------------
-// Macro to reduce boilerplate for each golden test
-// ---------------------------------------------------------------------------
-
-#define GOLDEN_TREE_TEST(TestName, dataset_name, slug_name, csv_file, lambda_val, seed_val)                        \
-  TEST(Reproducibility, TestName) {                                                                                \
-    auto path = resolve_golden_path(dataset_name, slug_name);                                                      \
-    invariant(std::filesystem::exists(path), "Golden file missing: " + path);                                      \
-                                                                                                                   \
-    auto golden      = load_golden(path);                                                                          \
-    auto group_names = golden["meta"]["groups"].get<std::vector<std::string>>();                                   \
-    auto data        = io::csv::read_sorted(DATA_DIR + "/" + csv_file);                                            \
-                                                                                                                   \
-    auto spec = TrainingSpec::builder(types::Mode::Classification).seed(seed_val).pp(pp::pda(lambda_val)).build(); \
-    auto tree = Tree::train(spec, data.x, data.y);                                                                 \
-                                                                                                                   \
-                                                                                                                   \
-    compare_model_structure(golden["model"], *tree, group_names);                                                  \
-    compare_config(golden, *tree->training_spec);                                                                  \
-                                                                                                                   \
-    auto predictions = tree->predict(data.x);                                                                      \
-    compare_predictions(golden["predictions"], predictions, group_names);                                          \
-                                                                                                                   \
-    GroupIdVector const y_int_tree = data.y.cast<GroupId>();                                                       \
-    ConfusionMatrix cm(predictions.cast<GroupId>(), y_int_tree);                                                   \
-    EXPECT_NEAR(cm.error(), golden["error_rate"].get<Feature>(), 1e-3F);                                           \
-    compare_confusion_matrix(golden["training_metrics"]["confusion_matrix"], cm, group_names);                     \
-                                                                                                                   \
-    if (golden.contains("variable_importance")) {                                                                  \
-      const int n_vars    = static_cast<int>(data.x.cols());                                                       \
-      FeatureVector scale = stats::sd(data.x);                                                                     \
-      scale               = (scale.array() > Feature(0)).select(scale, Feature(1));                                \
-      FeatureVector vi2   = vi_projections(tree, n_vars, &scale);                                                  \
-      compare_vi(golden["variable_importance"], "projections", vi2, 1e-3F);                                        \
-    }                                                                                                              \
+namespace ppforest2::golden {
+  static void PrintTo(GoldenCase const& golden_case, std::ostream* os) {
+    *os << golden_case.dataset << "/" << golden_case.slug;
   }
+}
 
-#define GOLDEN_FOREST_TEST(TestName, dataset_name, slug_name, csv_file, n_trees, lambda_val, n_vars_val, seed_val) \
-  TEST(Reproducibility, TestName) {                                                                                \
-    auto path = resolve_golden_path(dataset_name, slug_name);                                                      \
-    invariant(std::filesystem::exists(path), "Golden file missing: " + path);                                      \
-                                                                                                                   \
-    auto golden      = load_golden(path);                                                                          \
-    auto group_names = golden["meta"]["groups"].get<std::vector<std::string>>();                                   \
-    auto data        = io::csv::read_sorted(DATA_DIR + "/" + csv_file);                                            \
-                                                                                                                   \
-    auto forest = ClassificationForest::train(                                                                     \
-        TrainingSpec::builder(types::Mode::Classification)                                                         \
-            .size(n_trees)                                                                                         \
-            .seed(seed_val)                                                                                        \
-            .threads(1)                                                                                            \
-            .pp(pp::pda(lambda_val))                                                                               \
-            .vars(vars::uniform(n_vars_val))                                                                       \
-            .build(),                                                                                              \
-        data.x,                                                                                                    \
-        data.y                                                                                                     \
-    );                                                                                                             \
-                                                                                                                   \
-                                                                                                                   \
-    compare_model_structure(golden["model"], *forest, group_names);                                                \
-    compare_config(golden, *forest->training_spec);                                                                \
-                                                                                                                   \
-    auto predictions = forest->predict(data.x);                                                                    \
-    compare_predictions(golden["predictions"], predictions, group_names);                                          \
-                                                                                                                   \
-    GroupIdVector const y_int_forest = data.y.cast<GroupId>();                                                     \
-    ConfusionMatrix cm(predictions.cast<GroupId>(), y_int_forest);                                                 \
-    EXPECT_NEAR(cm.error(), golden["error_rate"].get<Feature>(), 1e-3F);                                           \
-    compare_confusion_matrix(golden["training_metrics"]["confusion_matrix"], cm, group_names);                     \
-                                                                                                                   \
-    if (golden.contains("oob_metrics") && !golden["oob_metrics"].is_null()) {                                      \
-      auto oob_err = oob_error(forest, data.x, data.y);                                                            \
-      ASSERT_TRUE(oob_err.has_value());                                                                            \
-      EXPECT_NEAR(*oob_err, golden["oob_metrics"]["error_rate"].get<double>(), 1e-3);                              \
-    }                                                                                                              \
-                                                                                                                   \
-    if (golden.contains("variable_importance")) {                                                                  \
-      const int n_v       = static_cast<int>(data.x.cols());                                                       \
-      FeatureVector scale = stats::sd(data.x);                                                                     \
-      scale               = (scale.array() > Feature(0)).select(scale, Feature(1));                                \
-                                                                                                                   \
-      FeatureVector vi1 = vi_permuted(forest, data.x, data.y, seed_val);                                           \
-      FeatureVector vi2 = vi_projections(forest, n_v, &scale);                                                     \
-      FeatureVector vi3 = vi_weighted_projections(forest, data.x, data.y, &scale);                                 \
-                                                                                                                   \
-      compare_vi(golden["variable_importance"], "permuted", vi1, 1e-3F);                                           \
-      compare_vi(golden["variable_importance"], "projections", vi2, 1e-3F);                                        \
-      compare_vi(golden["variable_importance"], "weighted_projections", vi3, 1e-3F);                               \
-    }                                                                                                              \
-                                                                                                                   \
-    if (golden.contains("vote_proportions")) {                                                                     \
-      FeatureMatrix vote_props = forest->predict(data.x, Proportions{});                                           \
-      compare_vote_proportions(golden["vote_proportions"], vote_props, 1e-3F);                                     \
-    }                                                                                                              \
+class Reproducibility : public testing::TestWithParam<GoldenCase> {};
+
+TEST_P(Reproducibility, MatchesGoldenFile) {
+  auto const& [dataset, slug, spec] = GetParam();
+
+  auto const path = resolve_golden_path(dataset, slug);
+  invariant(std::filesystem::exists(path), "Golden file missing: " + path);
+
+  auto const golden = load_golden(path);
+  auto const data   = io::csv::read_sorted(DATA_DIR + "/classification/" + dataset + ".csv");
+  auto const model  = Model::train(spec, data.x, data.y);
+
+  ASSERT_EQ(golden["meta"]["groups"].get<std::vector<std::string>>(), data.group_names);
+  compare_config(golden, *model->training_spec);
+
+  auto const predictions = model->predict(data.x);
+  compare_predictions(golden["predictions"], predictions, data.group_names);
+
+  ConfusionMatrix const cm(predictions.cast<GroupId>(), data.y.cast<GroupId>());
+  EXPECT_NEAR(cm.error(), golden["error_rate"].get<Feature>(), 1e-3F);
+  compare_confusion_matrix(golden["training_metrics"]["confusion_matrix"], cm, data.group_names);
+
+  if (spec.is_forest()) {
+    compare_forest(golden, dynamic_cast<Forest const&>(*model), data);
+  } else {
+    compare_tree(golden, dynamic_cast<Tree const&>(*model), data);
   }
+}
 
-// ---------------------------------------------------------------------------
-// Tree tests
-// ---------------------------------------------------------------------------
-
-GOLDEN_TREE_TEST(IrisTreePDA, "iris", "tree-pda-s0", "classification/iris.csv", 0.0f, 0)
-GOLDEN_TREE_TEST(CrabTreePDA, "crab", "tree-pda-s0", "classification/crab.csv", 0.0f, 0)
-
-// No regression goldens: regression is experimental in v0.1.0 (see
-// CHANGELOG). Pinning numerics would freeze the implementation at a
-// stage we explicitly marked as "API and defaults may change." Non-
-// golden regression tests (see `Regression.test.cpp`, `test-regression.R`,
-// and the CLI integration tests) cover correctness; add golden
-// reproducibility coverage when the regression pipeline stabilises.
-
-// ---------------------------------------------------------------------------
-// Forest tests
-// ---------------------------------------------------------------------------
-
-GOLDEN_FOREST_TEST(IrisForestPDAL0, "iris", "forest-pda-n5-s0", "classification/iris.csv", 5, 0.0F, 2, 0)
-GOLDEN_FOREST_TEST(IrisForestPDAL05, "iris", "forest-pda-l05-n5-s0", "classification/iris.csv", 5, 0.5F, 2, 0)
-GOLDEN_FOREST_TEST(CrabForestPDA, "crab", "forest-pda-n10-s0", "classification/crab.csv", 10, 0.0F, 3, 0)
-GOLDEN_FOREST_TEST(WineForestPDA, "wine", "forest-pda-n10-s0", "classification/wine.csv", 10, 0.0F, 4, 0)
-GOLDEN_FOREST_TEST(GlassForestPDA, "glass", "forest-pda-n10-s0", "classification/glass.csv", 10, 0.0F, 3, 0)
+INSTANTIATE_TEST_SUITE_P(Golden, Reproducibility, testing::ValuesIn(golden_cases()), test_name);
