@@ -515,20 +515,52 @@ TEST(Projector, PDAOptimumProjectorLambdaOneHalfTwoGroups) {
   ASSERT_GT(index, 0.0F) << "PDA optimal projector has positive index";
 }
 
-TEST(Projector, PDAOptimumProjectorZeroColumn) {
+TEST(Projector, PDALeavesOutConstantFeature) {
+  // The data of PDAOptimumProjectorLambdaOneHalfTwoGroups with a constant
+  // column in the middle: same projection, zero at the constant feature.
   FeatureMatrix x =
-      MAT(Feature, rows(4), 1, 0, 1, 1, 1, 4, 0, 2, 1, 0, 0, 0, 4, 0, 3, 0, 1, 1, 1, 1, 0, 4, 0, 1, 2, 2, 1, 0);
+      MAT(Feature, rows(4), 1, 0, 1, 7, 1, 1, 4, 2, 1, 0, 7, 0, 0, 4, 3, 0, 1, 7, 1, 1, 1, 4, 0, 1, 7, 2, 2, 1);
+  FeatureMatrix const x_varying = x(Eigen::indexing::all, std::vector<int>{0, 1, 2, 4, 5, 6});
 
   GroupIdVector const y = VEC(GroupId, 0, 0, 1, 1);
 
   PDAFixture f(x, y);
-  PDA(0.1).optimize(f.ctx, f.rng);
+  PDA(0.5).optimize(f.ctx, f.rng);
 
+  PDAFixture f_varying(x_varying, y);
+  PDA(0.5).optimize(f_varying.ctx, f_varying.rng);
+
+  ASSERT_FALSE(f.ctx.aborted);
   auto const& actual = f.ctx.projector.value();
-  auto const index   = f.ctx.pp_index_value.value();
 
-  ASSERT_TRUE(actual.hasNaN()) << "Zero column with tiny sample produces degenerate (NaN) projector";
-  ASSERT_TRUE(std::isnan(index)) << "Degenerate projector has NaN index";
+  ASSERT_EQ(actual.size(), 7);
+  EXPECT_EQ(actual(3), 0.0F);
+  ASSERT_EQ_DATA(FeatureVector(actual(std::vector<int>{0, 1, 2, 4, 5, 6})), f_varying.ctx.projector.value());
+  EXPECT_EQ(f.ctx.pp_index_value.value(), f_varying.ctx.pp_index_value.value());
+}
+
+TEST(Projector, PDALeavesOutFeatureConstantAmongTheRowsOfTheNode) {
+  // Column 0 varies in the full matrix, but not in groups 0 and 1.
+  FeatureMatrix x       = MAT(Feature, rows(8), 5, 1, 5, 2, 5, 3, 5, 7, 5, 8, 5, 9, 1, 4, 2, 5);
+  GroupIdVector const y = VEC(GroupId, 0, 0, 0, 1, 1, 1, 2, 2);
+
+  PDAFixture f(x, y);
+  GroupPartition const node = f.y_part.subset({0, 1});
+  NodeContext ctx(f.x, node, f.y_vec, 1);
+  ctx.var_selection = f.ctx.var_selection;
+
+  PDA(0.5).optimize(ctx, f.rng);
+
+  ASSERT_FALSE(ctx.aborted);
+  EXPECT_EQ(ctx.projector.value()(0), 0.0F);
+  EXPECT_NE(ctx.projector.value()(1), 0.0F);
+}
+
+TEST(Projector, PDAAbortsWhenEveryFeatureIsConstant) {
+  PDAFixture f(MAT(Feature, rows(4), 5, 2, 5, 2, 5, 2, 5, 2), VEC(GroupId, 0, 0, 1, 1));
+  PDA(0.5).optimize(f.ctx, f.rng);
+
+  EXPECT_TRUE(f.ctx.aborted);
 }
 
 TEST(Projector, PDALambdaOneBoundary) {

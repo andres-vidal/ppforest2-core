@@ -4,8 +4,11 @@
 #include "utils/Invariant.hpp"
 #include "utils/JsonReader.hpp"
 
+#include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <limits>
+#include <vector>
 #include <Eigen/Dense>
 #include <nlohmann/json.hpp>
 
@@ -18,6 +21,37 @@ namespace ppforest2::pp {
       auto const projector   = FeatureVector::Constant(x.cols(), std::numeric_limits<Feature>::quiet_NaN());
       auto const index_value = std::numeric_limits<Feature>::quiet_NaN();
       return ProjectionPursuit::Result{projector, index_value};
+    }
+
+    /** @brief Whether a feature takes more than one value among the partition's rows. */
+    bool varies(FeatureMatrix const& x, int col, GroupPartition const& y_part) {
+      Feature const first = x(y_part.group_start(y_part.supergroups.begin()->first), col);
+
+      for (auto const& [group, supergroup] : y_part.supergroups) {
+        for (int row = y_part.group_start(group); row <= y_part.group_end(group); ++row) {
+          if (x(row, col) != first) {
+            return true;
+          }
+        }
+      }
+
+      return false;
+    }
+
+    /**
+     * @brief The columns of @p cols that vary among the partition's rows.
+     *
+     * A constant feature has no between- or within-group variance: it cannot
+     * separate groups, and its zero row and column make W + B singular.
+     */
+    std::vector<int>
+    varying_columns(FeatureMatrix const& x, std::vector<int> const& cols, GroupPartition const& y_part) {
+      std::vector<int> varying;
+      std::copy_if(cols.begin(), cols.end(), std::back_inserter(varying), [&](int col) {
+        return varies(x, col, y_part);
+      });
+
+      return varying;
     }
 
     ProjectionPursuit::Result optimize_pda(Feature lambda, FeatureMatrix const& x, GroupPartition const& y_part) {
@@ -59,10 +93,20 @@ namespace ppforest2::pp {
 
   void PDA::compute(NodeContext& ctx, stats::RNG& /*rng*/) const {
     invariant(ctx.var_selection.has_value(), "PDA requires var_selection on NodeContext");
-    auto const& partition         = ctx.active_partition();
-    FeatureMatrix const reduced_x = ctx.x(Eigen::indexing::all, ctx.var_selection->selected_cols);
+    auto const& partition = ctx.active_partition();
+
+    vars::VariableSelection::Result const varying(
+        varying_columns(ctx.x, ctx.var_selection->selected_cols, partition), ctx.var_selection->original_size
+    );
+
+    if (varying.selected_cols.empty()) {
+      ctx.aborted = true;
+      return;
+    }
+
+    FeatureMatrix const reduced_x = ctx.x(Eigen::indexing::all, varying.selected_cols);
     auto result                   = optimize_pda(lambda, reduced_x, partition);
-    ctx.projector                 = ctx.var_selection->expand(result.projector);
+    ctx.projector                 = varying.expand(result.projector);
     ctx.pp_index_value            = result.index_value;
   }
 
