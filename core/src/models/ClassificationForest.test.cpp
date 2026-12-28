@@ -847,6 +847,41 @@ TEST(ForestEdgeCase, ExtremeImbalance) {
   EXPECT_TRUE((predictions.array() >= 0).all() && (predictions.array() <= 1).all());
 }
 
+/* Group 0 lies on both sides of group 1, which a tree with one split per group cannot separate. */
+TEST(ClassificationForest, MultipleSplitsSeparateASurroundedGroup) {
+  int const n = 60;
+  FeatureMatrix x(n, 2);
+  OutcomeVector y(n);
+
+  for (int i = 0; i < n; ++i) {
+    bool const surrounded = i >= n / 2;
+    float const center    = surrounded ? 10.0F : (i % 2 == 0 ? 0.0F : 20.0F);
+    x(i, 0)               = center + (0.1F * static_cast<float>(i % 10));
+    x(i, 1)               = static_cast<float>((i * 7) % 11);
+    y(i)                  = surrounded ? 1.0F : 0.0F;
+  }
+
+  auto const builder = [] {
+    return TrainingSpec::builder(types::Mode::Classification).size(20).seed(0).vars(vars::all());
+  };
+  auto const multiple_splits = [&](int threads) {
+    return builder()
+        .threads(threads)
+        .cutpoint(cutpoint::min_entropy())
+        .grouping(grouping::by_observation())
+        .stop(stop::any({stop::pure_node(), stop::min_entropy(0.5F), stop::min_proportion(0.05F)}))
+        .build();
+  };
+
+  auto const one_split = ClassificationForest::train(builder().threads(1).build(), x, y);
+  auto const forest    = ClassificationForest::train(multiple_splits(1), x, y);
+  auto const threaded  = ClassificationForest::train(multiple_splits(4), x, y);
+
+  EXPECT_NE(one_split->predict(x), y);
+  EXPECT_EQ(forest->predict(x), y);
+  EXPECT_EQ(threaded->predict(x, Proportions{}), forest->predict(x, Proportions{}));
+}
+
 TEST(ClassificationForest, PredictRejectsWrongFeatureCount) {
   ClassificationForest const forest = build_three_group_forest();
   FeatureMatrix const x             = FeatureMatrix::Zero(3, 4);

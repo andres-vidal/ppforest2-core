@@ -57,6 +57,19 @@ TEST(JsonRoundTrip, Forest) {
   ASSERT_EQ(golden["model"], j) << "Forest JSON should be identical after round-trip";
 }
 
+/* The same group is on several leaves, and the config names the strategies that allow it. */
+TEST(JsonRoundTrip, MultipleSplitsForest) {
+  auto golden = load_golden(GOLDEN_DIR + "/crab/forest-pda-l05-n10-multiple-splits-no-binarize-s0.json");
+  auto e      = golden.get<Export<Model::Ptr>>();
+
+  json j = e.to_json();
+
+  EXPECT_EQ(golden["model"], j["model"]);
+  for (std::string const key : {"cutpoint", "stop", "binarize", "grouping"}) {
+    EXPECT_EQ(golden["config"][key], j["config"][key]) << key;
+  }
+}
+
 TEST(JsonRoundTrip, ModelDispatchTree) {
   auto golden = load_golden(GOLDEN_DIR + "/iris/tree-pda-s0.json");
 
