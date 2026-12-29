@@ -2,10 +2,11 @@
  * @file GoldenGen.cpp
  * @brief Generates golden reference files for reproducibility testing.
  *
- * For each configuration (dataset × model params), trains a model with a
- * fixed seed, computes predictions, metrics, and variable importance, then
- * writes the results as a JSON golden file.
+ * For each case in GoldenCases.hpp, trains the model, computes predictions,
+ * metrics, and variable importance, then writes the results as a JSON golden
+ * file.
  */
+#include "golden/GoldenCases.hpp"
 #include "utils/Types.hpp"
 #include "stats/DataPacket.hpp"
 #include "stats/ConfusionMatrix.hpp"
@@ -18,16 +19,15 @@
 #include <nlohmann/json.hpp>
 #include <fmt/format.h>
 
-#include <algorithm>
 #include <filesystem>
 #include <string>
-#include <vector>
 
 using namespace ppforest2;
 using namespace ppforest2::types;
 using namespace ppforest2::stats;
 using namespace ppforest2::io::style;
 using namespace ppforest2::serialization;
+using namespace ppforest2::golden;
 using json = nlohmann::json;
 
 #ifndef PPFOREST2_DATA_DIR
@@ -46,66 +46,24 @@ static const std::string DATA_DIR   = PPFOREST2_DATA_DIR;
 static std::string const GOLDEN_DIR = PPFOREST2_GOLDEN_DIR;
 static std::string const PLATFORM   = PPFOREST2_PLATFORM;
 
-struct GoldenConfig {
-  std::string csv_path;
-  int size; // 0 = single tree
-  Feature lambda;
-  int n_vars; // ignored for single tree
-  int seed;
-
-  std::string dataset() const { return std::filesystem::path(csv_path).stem().string(); }
-
-  std::string slug() const {
-    std::string s;
-
-    if (size > 0) {
-      s = "forest-pda";
-
-      if (lambda > 0) {
-        std::string l = fmt::format("{:g}", lambda);
-        l.erase(std::remove(l.begin(), l.end(), '.'), l.end());
-        s += fmt::format("-l{}", l);
-      }
-
-      s += fmt::format("-n{}", size);
-    } else {
-      s = "tree-pda";
-    }
-
-    s += fmt::format("-s{}", seed);
-    return s;
-  }
-};
-
 /**
- * @brief Generate a golden file for a given configuration.
+ * @brief Generate the golden file of a case.
  *
- * Trains a model with the given configuration, computes predictions, metrics,
- * and variable importance, then writes the results as a JSON golden file .
+ * Trains the model, computes predictions, metrics, and variable importance,
+ * then writes the results as a JSON golden file.
  *
- * @param config The configuration to generate a golden file for.
+ * @param golden_case The case to generate a golden file for.
  */
 namespace {
-  void generate_golden(GoldenConfig const& config) {
-    std::string const dir  = GOLDEN_DIR + "/" + config.dataset();
-    std::string const path = dir + "/" + config.slug() + ".json";
+  void generate_golden(GoldenCase const& golden_case) {
+    std::string const dir  = GOLDEN_DIR + "/" + golden_case.dataset;
+    std::string const path = dir + "/" + golden_case.slug + ".json";
 
     std::filesystem::create_directories(dir);
 
-    DataPacket data = io::csv::read_sorted(config.csv_path);
+    DataPacket data = io::csv::read_sorted(DATA_DIR + "/classification/" + golden_case.dataset + ".csv");
 
-    // Train
-    auto vars = (config.size > 0) ? vars::uniform(config.n_vars) : vars::all();
-
-    TrainingSpec const spec = TrainingSpec::builder(Mode::Classification)
-                                  .size(config.size)
-                                  .seed(config.seed)
-                                  .threads(1)
-                                  .pp(pp::pda(config.lambda))
-                                  .vars(std::move(vars))
-                                  .build();
-
-    auto model = Model::train(spec, data.x, data.y);
+    auto model = Model::train(golden_case.spec, data.x, data.y);
 
     // Serialize model + meta + config + metrics
     serialization::Export<Model::Ptr> model_export{
@@ -121,7 +79,7 @@ namespace {
 
     json result                  = model_export.to_json();
     result["config"]["platform"] = PLATFORM;
-    result["config"]["dataset"]  = config.dataset();
+    result["config"]["dataset"]  = golden_case.dataset;
 
     OutcomeVector const predictions     = model_export.model->predict(data.x);
     result["predictions"]               = serialization::to_json(predictions, data.group_names);
@@ -133,7 +91,7 @@ namespace {
     result["error_rate"] = cm.error();
 
     io::json::write_file(result, path);
-    fmt::print("  {} -> {}\n", config.slug(), path);
+    fmt::print("  {} -> {}\n", golden_case.slug, path);
   }
 }
 
@@ -143,21 +101,13 @@ int main(int argc, char* argv[]) try {
   fmt::print("Generating golden files in: {}\n", output_dir);
   fmt::print("Platform: {}\n\n", PLATFORM);
 
-  std::vector<GoldenConfig> const configs = {
-      {DATA_DIR + "/classification/iris.csv", 0, 0.0F, 0, 0},
-      {DATA_DIR + "/classification/iris.csv", 5, 0.0F, 2, 0},
-      {DATA_DIR + "/classification/iris.csv", 5, 0.5F, 2, 0},
-      {DATA_DIR + "/classification/crab.csv", 0, 0.0F, 0, 0},
-      {DATA_DIR + "/classification/crab.csv", 10, 0.0F, 3, 0},
-      {DATA_DIR + "/classification/wine.csv", 10, 0.0F, 4, 0},
-      {DATA_DIR + "/classification/glass.csv", 10, 0.0F, 3, 0},
-  };
+  auto const cases = golden_cases();
 
-  for (auto const& config : configs) {
-    generate_golden(config);
+  for (auto const& golden_case : cases) {
+    generate_golden(golden_case);
   }
 
-  fmt::print("\n{}\n", success("Done. " + emphasis(std::to_string(configs.size())) + " golden files generated."));
+  fmt::print("\n{}\n", success("Done. " + emphasis(std::to_string(cases.size())) + " golden files generated."));
   return 0;
 } catch (std::exception const& e) {
   fmt::print(stderr, "Error: {}\n", e.what());

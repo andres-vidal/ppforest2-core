@@ -447,7 +447,7 @@ make tidy               # Run static analysis (clang-tidy)
 make golden-regen       # Regenerate golden reference files from current code
 ```
 
-Golden files in `golden/` are pre-computed reference outputs verified on every platform in CI. If a code change intentionally alters model output, regenerate them and commit the updated files. See [Reproducibility Break Protocol](#reproducibility-break-protocol) for the full procedure.
+Golden files in `golden/` are pre-computed reference outputs verified on every platform in CI. The models they pin are listed in `core/src/golden/GoldenCases.hpp`; to add one, add its dataset, file name and training spec to the list and run `make golden-regen`. If a code change intentionally alters model output, regenerate them and commit the updated files. See [Reproducibility Break Protocol](#reproducibility-break-protocol) for the full procedure.
 
 ### Documentation
 
