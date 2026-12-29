@@ -41,6 +41,9 @@ var annotated_dup =
         [ "BetweenCenters", "classppforest2_1_1cutpoint_1_1BetweenCenters.html", "classppforest2_1_1cutpoint_1_1BetweenCenters" ],
         [ "Cutpoint", "classppforest2_1_1cutpoint_1_1Cutpoint.html", "classppforest2_1_1cutpoint_1_1Cutpoint" ]
       ] ],
+      [ "golden", "namespaceppforest2_1_1golden.html", [
+        [ "GoldenCase", "structppforest2_1_1golden_1_1GoldenCase.html", "structppforest2_1_1golden_1_1GoldenCase" ]
+      ] ],
       [ "grouping", "namespaceppforest2_1_1grouping.html", [
         [ "ByCutpoint", "classppforest2_1_1grouping_1_1ByCutpoint.html", "classppforest2_1_1grouping_1_1ByCutpoint" ],
         [ "ByLabel", "classppforest2_1_1grouping_1_1ByLabel.html", "classppforest2_1_1grouping_1_1ByLabel" ],

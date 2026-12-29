@@ -3,6 +3,7 @@ var namespaceppforest2 =
     [ "binarize", "namespaceppforest2_1_1binarize.html", "namespaceppforest2_1_1binarize" ],
     [ "cli", "namespaceppforest2_1_1cli.html", "namespaceppforest2_1_1cli" ],
     [ "cutpoint", "namespaceppforest2_1_1cutpoint.html", "namespaceppforest2_1_1cutpoint" ],
+    [ "golden", "namespaceppforest2_1_1golden.html", "namespaceppforest2_1_1golden" ],
     [ "grouping", "namespaceppforest2_1_1grouping.html", "namespaceppforest2_1_1grouping" ],
     [ "io", "namespaceppforest2_1_1io.html", "namespaceppforest2_1_1io" ],
     [ "leaf", "namespaceppforest2_1_1leaf.html", "namespaceppforest2_1_1leaf" ],

@@ -28,6 +28,7 @@ var hierarchy =
       [ "ppforest2::cli::ScenarioResult", "structppforest2_1_1cli_1_1ScenarioResult.html", null ]
     ] ],
     [ "ppforest2::serialization::Export< T >", "structppforest2_1_1serialization_1_1Export.html", null ],
+    [ "ppforest2::golden::GoldenCase", "structppforest2_1_1golden_1_1GoldenCase.html", null ],
     [ "ppforest2::stats::GroupPartition", "classppforest2_1_1stats_1_1GroupPartition.html", null ],
     [ "ppforest2::viz::HalfSpace", "structppforest2_1_1viz_1_1HalfSpace.html", null ],
     [ "ppforest2::JsonReader", "classppforest2_1_1JsonReader.html", null ],

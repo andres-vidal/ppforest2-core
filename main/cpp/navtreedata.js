@@ -96,16 +96,16 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "All_8hpp.html",
-"classppforest2_1_1ClassificationForest.html#a7780170ff0b988b332b6c1ec307716b0",
-"classppforest2_1_1TrainingSpec.html#a9bb9a1243e4c7e3bb467254be9b80aeb",
-"classppforest2_1_1cutpoint_1_1Cutpoint.html#ae84a384912b1250c286354af78a7b72e",
-"classppforest2_1_1stop_1_1MaxDepth.html#aed79be9e7bddbcf85f02be75f7631bfc",
-"functions_i.html",
-"namespaceppforest2_1_1io_1_1layout.html#a202373cd0e1895b30a78c5c5fbc48b06a811882fecd5c7618d7099ebbd39ea254",
-"structppforest2_1_1NodeContext.html#a7d4795bd5ce8f849b8c6146823001fea",
-"structppforest2_1_1cli_1_1Params.html#a1b3a400b4a7157ee67328138f2559d8f",
-"structppforest2_1_1io_1_1Output.html#ab34e6a707aa1d473f3d07407e6f02664",
-"structppforest2_1_1viz_1_1NodeData.html#a55dac264b4dda8e0bec8a4ad51bd4e52"
+"classppforest2_1_1ClassificationForest.html#a69ce7df3565c8734702a7b0fc584ff26",
+"classppforest2_1_1TrainingSpec.html#a6b13c28d4494a8eb8f29f79d4e60699a",
+"classppforest2_1_1cutpoint_1_1Cutpoint.html#a287cd649d1f2a8d8b586b7f968a45117",
+"classppforest2_1_1stop_1_1MaxDepth.html#aea95453ec5844ea50d3e417fb5150022",
+"functions_func_~.html",
+"namespaceppforest2_1_1io_1_1json.html#ae4c294e34ceb3fbf6b874bcc1816d3de",
+"structppforest2_1_1NodeContext.html#a59c4ec7f209caba0a6d5a0cc4fbe9b92",
+"structppforest2_1_1cli_1_1Params.html",
+"structppforest2_1_1io_1_1Output.html#a50de1293a5494f9168e2f67d1c933606",
+"structppforest2_1_1viz_1_1LayoutParams.html#a0be71b6b84d1206d0803812eb281c3a8"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
