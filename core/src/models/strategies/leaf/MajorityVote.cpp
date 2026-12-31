@@ -6,6 +6,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include <utility>
+
 using namespace ppforest2::types;
 using namespace ppforest2::stats;
 
@@ -17,9 +19,11 @@ namespace ppforest2::leaf {
   TreeNode::Ptr MajorityVote::compute(NodeContext const& ctx, RNG& /*rng*/) const {
     GroupId majority  = ctx.y.first_group();
     int majority_size = 0;
+    TreeLeaf::GroupCounts group_counts;
 
     for (auto const& g : ctx.y.groups) {
-      int const sz = ctx.y.group_size(g);
+      int const sz    = ctx.y.group_size(g);
+      group_counts[g] = sz;
 
       if (sz > majority_size) {
         majority_size = sz;
@@ -27,7 +31,7 @@ namespace ppforest2::leaf {
       }
     }
 
-    return TreeLeaf::make(majority);
+    return TreeLeaf::make(static_cast<Outcome>(majority), std::move(group_counts));
   }
 
   LeafStrategy::Ptr majority_vote() {

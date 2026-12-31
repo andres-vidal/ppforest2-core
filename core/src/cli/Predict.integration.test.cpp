@@ -142,7 +142,7 @@ TEST_F(PredictTest, PredictNoProportionsFlag) {
 // Predict subcommand — standalone tests
 // ---------------------------------------------------------------------------
 
-/* Single-tree output includes one-hot proportions. */
+/* Single-tree output includes group proportions. */
 TEST(CLIPredict, PredictTreeModelIncludesProportions) {
   TempFile model;
   model.clear();
@@ -158,12 +158,12 @@ TEST(CLIPredict, PredictTreeModelIncludesProportions) {
   EXPECT_TRUE(j.contains("predictions"));
   EXPECT_TRUE(j.contains("proportions"));
 
-  // 150 observations, each row is one-hot
+  // 150 observations, one column per group
   auto& props = j["proportions"];
   EXPECT_EQ(props.size(), 150u);
   EXPECT_EQ(props[0].size(), 3u);
 
-  // Each row sums to 1.0 (one-hot for trees)
+  // Each row sums to 1.0
   for (auto const& row : props) {
     double sum = 0;
     for (auto const& val : row) {

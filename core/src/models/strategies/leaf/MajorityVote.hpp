@@ -8,7 +8,8 @@ namespace ppforest2::leaf {
    * @brief Leaf creation by majority vote.
    *
    * Returns a TreeLeaf whose label is the most frequent class
-   * in the node's group partition. When there is only one group,
+   * in the node's group partition, with the number of observations of
+   * each group. When there is only one group,
    * it is returned directly. On ties, the numerically smallest
    * group label wins (deterministic).
    */

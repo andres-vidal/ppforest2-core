@@ -9,6 +9,7 @@
 
 #include "serialization/Json.hpp"
 #include "models/Bagged.hpp"
+#include "models/TreeLeaf.hpp"
 #include "utils/Invariant.hpp"
 
 #include <fstream>
@@ -156,6 +157,18 @@ TEST(JsonLabeled, IntegerFormatOmitsGroupNames) {
     node = &(*node)["lower"];
 
   ASSERT_TRUE((*node)["value"].is_number());
+}
+
+TEST(JsonLabeled, LeafGroupCountsAreKeyedByGroup) {
+  auto const leaf = TreeLeaf::make(1, {{0, 2}, {1, 3}});
+
+  EXPECT_EQ(to_json(*leaf, {"a", "b"})["group_counts"], (json{{"a", 2}, {"b", 3}}));
+  EXPECT_EQ(to_json(*leaf)["group_counts"], (json{{"0", 2}, {"1", 3}}));
+}
+
+/* A leaf without counts, as in regression, does not write them. */
+TEST(JsonLabeled, LeafWithoutGroupCountsOmitsThem) {
+  EXPECT_FALSE(to_json(*TreeLeaf::make(1.5F)).contains("group_counts"));
 }
 
 TEST(JsonLabeled, ConfusionMatrixLabelsAreStrings) {

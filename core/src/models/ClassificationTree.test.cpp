@@ -738,6 +738,21 @@ TEST(Tree, PredictProportionsTwoGroups) {
   EXPECT_FLOAT_EQ(result(1, 1), 1.0);
 }
 
+TEST(Tree, PredictProportionsOfMixedLeaf) {
+  ClassificationTree const tree(
+      TreeBranch::make(
+          as_projector({1.0}), 1.5, TreeLeaf::make(0, {{0, 3}, {2, 1}}), TreeLeaf::make(1, {{1, 5}}), {0, 1, 2}
+      ),
+      test::classification_spec(),
+      ClassificationTree::Groups{0, 1, 2}
+  );
+
+  FeatureMatrix const input    = MAT(Feature, rows(2), 1.0, 2.0);
+  FeatureMatrix const expected = MAT(Feature, rows(2), 0.75, 0.0, 0.25, 0.0, 1.0, 0.0);
+
+  EXPECT_EQ(tree.predict(input, Proportions{}), expected);
+}
+
 TEST(Tree, PredictProportionsThreeGroups) {
   ClassificationTree const tree(
       TreeBranch::make(
@@ -758,7 +773,7 @@ TEST(Tree, PredictProportionsThreeGroups) {
   ASSERT_EQ(result.rows(), 3);
   ASSERT_EQ(result.cols(), 3);
 
-  // Each row is one-hot for the predicted group
+  // Leaves without counts give the whole weight to their group
   EXPECT_FLOAT_EQ(result(0, 0), 1.0);
   EXPECT_FLOAT_EQ(result(0, 1), 0.0);
   EXPECT_FLOAT_EQ(result(0, 2), 0.0);

@@ -14,11 +14,11 @@ namespace ppforest2 {
   class RegressionForest;
 
   /**
-   * @brief Tag type for requesting vote-proportion predictions.
+   * @brief Tag type for requesting group-proportion predictions.
    *
    * Classification-only. `ClassificationTree::predict(data, Proportions{})`
-   * returns a per-row one-hot of the predicted group; `ClassificationForest`
-   * returns the per-tree vote proportions.
+   * returns the share of each group in the leaf each row reaches;
+   * `ClassificationForest` returns the mean of its trees' proportions.
    */
   struct Proportions {};
 
@@ -123,7 +123,7 @@ namespace ppforest2 {
   };
 
   /**
-   * @brief Compute vote proportions for a classification model.
+   * @brief Compute group proportions for a classification model.
    *
    * Routes through `Model::Visitor` to `ClassificationTree::predict(x, Proportions{})`
    * or `ClassificationForest::predict(x, Proportions{})`. Throws `UserError`
@@ -133,7 +133,7 @@ namespace ppforest2 {
    */
   types::FeatureMatrix predict_proportions(Model const& model, types::FeatureMatrix const& x);
 
-  /** @brief Single-row vote proportions for a classification model. */
+  /** @brief Single-row group proportions for a classification model. */
   types::FeatureVector predict_proportions(Model const& model, types::FeatureVector const& x);
 
   /**

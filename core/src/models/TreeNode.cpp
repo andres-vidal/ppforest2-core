@@ -3,6 +3,10 @@
 #include "models/TreeLeaf.hpp"
 
 namespace ppforest2 {
+  types::Outcome TreeNode::predict(types::FeatureVector const& x) const {
+    return find_leaf(x).value;
+  }
+
   bool TreeNode::operator==(TreeNode const& other) const {
     return this->equals(other);
   }

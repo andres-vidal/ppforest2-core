@@ -10,8 +10,9 @@ namespace ppforest2 {
    * @brief A projection pursuit decision tree for classification.
    *
    * Leaves hold integer group labels produced by the configured leaf
-   * strategy (default `MajorityVote`). The `predict(data, Proportions)`
-   * overload returns a one-hot encoding of the predicted group.
+   * strategy (default `MajorityVote`) and the number of training
+   * observations of each group. The `predict(data, Proportions)` overload
+   * returns the share of each group in the leaf an observation reaches.
    */
   class ClassificationTree : public Tree {
   public:
@@ -64,30 +65,30 @@ namespace ppforest2 {
     static Ptr train(TrainingSpec const& s, FeatureMatrix& x, OutcomeVector& y, GroupPartition const& y_part, RNG& rng);
 
     /**
-     * @brief One-hot encoding of the predicted group for one observation,
-     *        with columns laid out by `groups()`.
+     * @brief Group proportions of the leaf one observation reaches, with
+     *        columns laid out by `groups`.
      */
     types::FeatureVector predict(types::FeatureVector const& x, Proportions) const;
 
     /**
-     * @brief One-hot encoding for one observation, with an explicit column
+     * @brief Group proportions for one observation, with an explicit column
      *        layout passed as a precomputed `{group → column}` map.
      *
-     * **Base primitive.** `indices` must contain every label this tree can
-     * predict (otherwise `at()` throws). The matrix overload, and
+     * **Base primitive.** `indices` must contain every group in the tree's
+     * leaves (otherwise `at()` throws). The matrix overload, and
      * `ClassificationForest`, both build the indices once at entry and
      * call this overload per row so the map is never rebuilt in a loop.
      */
     FeatureVector predict(FeatureVector const& x, Proportions, GroupIndices const& indices) const;
 
     /**
-     * @brief One-hot encoding of the predicted group per row, columns
-     *        laid out by `groups()`.
+     * @brief Group proportions of the leaf each row reaches, columns laid
+     *        out by `groups`.
      */
     FeatureMatrix predict(FeatureMatrix const& x, Proportions) const;
 
     /**
-     * @brief One-hot encoding per row, with an explicit column layout.
+     * @brief Group proportions per row, with an explicit column layout.
      *
      * Iterates rows calling the single-row `predict(..., indices)` overload.
      * `ClassificationForest::predict(..., Proportions)` reuses this so

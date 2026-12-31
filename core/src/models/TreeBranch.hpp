@@ -50,9 +50,9 @@ namespace ppforest2 {
      * cutpoint, and delegates to the appropriate child node.
      *
      * @param x  Feature vector (p).
-     * @return   Predicted group label from the reached leaf.
+     * @return   The leaf reached.
      */
-    types::Outcome predict(types::FeatureVector const& x) const override;
+    TreeLeaf const& find_leaf(types::FeatureVector const& x) const override;
 
     bool equals(TreeNode const& other) const override;
 

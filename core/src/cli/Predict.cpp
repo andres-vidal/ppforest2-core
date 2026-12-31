@@ -31,7 +31,7 @@ namespace ppforest2::cli {
     sub->add_option("-d,--data", params.data_path, "CSV data to predict on, with or without a response column");
     sub->add_option("-o,--output", params.output_path, "Save prediction results to JSON file");
     sub->add_flag("--no-metrics", params.no_metrics, "Don't read the response column; omit metrics from output");
-    sub->add_flag("--no-proportions", params.no_proportions, "Omit vote proportions from output");
+    sub->add_flag("--no-proportions", params.no_proportions, "Omit group proportions from output");
 
     // Same matching rules as `serve` (io::csv::read_prediction_data).
     sub->footer("The CSV has a header row. Columns are matched to the model's features by\n"

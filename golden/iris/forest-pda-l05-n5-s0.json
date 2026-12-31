@@ -64,6 +64,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "setosa": 50
+            },
             "value": "setosa"
           },
           "pp_index_value": 0.8640034198760986,
@@ -82,6 +85,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "virginica": 50
+              },
               "value": "virginica"
             },
             "pp_index_value": 0.6929118633270264,
@@ -93,6 +99,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "versicolor": 50
+              },
               "value": "versicolor"
             }
           }
@@ -262,6 +271,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "setosa": 50
+            },
             "value": "setosa"
           },
           "pp_index_value": 0.8792299032211304,
@@ -280,6 +292,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "versicolor": 50
+              },
               "value": "versicolor"
             },
             "pp_index_value": 0.7380959391593933,
@@ -291,6 +306,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "virginica": 50
+              },
               "value": "virginica"
             }
           }
@@ -467,6 +485,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "versicolor": 50
+              },
               "value": "versicolor"
             },
             "pp_index_value": 0.6120784282684326,
@@ -478,6 +499,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "virginica": 50
+              },
               "value": "virginica"
             }
           },
@@ -490,6 +514,9 @@
           ],
           "upper": {
             "degenerate": false,
+            "group_counts": {
+              "setosa": 50
+            },
             "value": "setosa"
           }
         },
@@ -658,6 +685,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "setosa": 50
+            },
             "value": "setosa"
           },
           "pp_index_value": 0.8302436470985413,
@@ -676,6 +706,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "versicolor": 50
+              },
               "value": "versicolor"
             },
             "pp_index_value": 0.7065370678901672,
@@ -687,6 +720,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "virginica": 50
+              },
               "value": "virginica"
             }
           }
@@ -856,6 +892,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "setosa": 50
+            },
             "value": "setosa"
           },
           "pp_index_value": 0.863766610622406,
@@ -874,6 +913,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "versicolor": 50
+              },
               "value": "versicolor"
             },
             "pp_index_value": 0.6558354496955872,
@@ -885,6 +927,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "virginica": 50
+              },
               "value": "virginica"
             }
           }

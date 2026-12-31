@@ -70,6 +70,9 @@
         ],
         "lower": {
           "degenerate": false,
+          "group_counts": {
+            "BlueMale": 50
+          },
           "value": "BlueMale"
         },
         "pp_index_value": 0.7117377519607544,
@@ -82,6 +85,9 @@
         ],
         "upper": {
           "degenerate": false,
+          "group_counts": {
+            "BlueFemale": 50
+          },
           "value": "BlueFemale"
         }
       },
@@ -102,6 +108,9 @@
         ],
         "lower": {
           "degenerate": false,
+          "group_counts": {
+            "OrangeMale": 50
+          },
           "value": "OrangeMale"
         },
         "pp_index_value": 0.8201932907104492,
@@ -114,6 +123,9 @@
         ],
         "upper": {
           "degenerate": false,
+          "group_counts": {
+            "OrangeFemale": 50
+          },
           "value": "OrangeFemale"
         }
       }
