@@ -1,5 +1,6 @@
 #include "models/ClassificationTree.hpp"
 
+#include "models/TreeLeaf.hpp"
 #include "utils/Invariant.hpp"
 
 using namespace ppforest2::types;
@@ -24,10 +25,13 @@ namespace ppforest2 {
   }
 
   FeatureVector ClassificationTree::predict(FeatureVector const& x, Proportions, GroupIndices const& indices) const {
-    int const G                                         = static_cast<int>(indices.size());
-    Outcome const pred                                  = Tree::predict(x);
-    FeatureVector proportions                           = FeatureVector::Zero(G);
-    proportions(indices.at(static_cast<GroupId>(pred))) = Feature(1);
+    int const G               = static_cast<int>(indices.size());
+    FeatureVector proportions = FeatureVector::Zero(G);
+
+    for (auto const& [group, proportion] : root->find_leaf(x).proportions()) {
+      proportions(indices.at(group)) = proportion;
+    }
+
     return proportions;
   }
 

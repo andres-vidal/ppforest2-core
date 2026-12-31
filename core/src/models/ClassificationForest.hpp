@@ -13,7 +13,7 @@ namespace ppforest2 {
    * Aggregates per-tree predictions by majority vote. Use the free
    * functions in `Metrics.hpp` for OOB diagnostics and variable
    * importance, and `predict_proportions` (in `Model.hpp`) for
-   * per-group vote proportions.
+   * the mean of its trees' group proportions.
    */
   class ClassificationForest : public Forest {
   public:
@@ -54,11 +54,11 @@ namespace ppforest2 {
 
     types::Outcome predict(FeatureVector const& x) const override;
 
-    /** @brief Vote proportions for one observation, columns laid out by `groups`. */
+    /** @brief Group proportions for one observation, columns laid out by `groups`. */
     FeatureVector predict(FeatureVector const& x, Proportions) const;
 
     /**
-     * @brief Vote proportions for one observation, with an explicit
+     * @brief Group proportions for one observation, with an explicit
      *        column layout passed as a precomputed `{group → column}` map.
      *
      * **Base primitive.** The matrix overload calls this once per row
@@ -67,11 +67,11 @@ namespace ppforest2 {
      */
     FeatureVector predict(FeatureVector const& x, Proportions, GroupIndices const& indices) const;
 
-    /** @brief Vote proportions per row, columns laid out by `groups`. */
+    /** @brief Group proportions per row, columns laid out by `groups`. */
     FeatureMatrix predict(FeatureMatrix const& x, Proportions) const;
 
     /**
-     * @brief Vote proportions per row, with an explicit column layout.
+     * @brief Group proportions per row, with an explicit column layout.
      *
      * Iterates rows and calls the single-row `predict(..., indices)`
      * overload — `indices` is built zero times here.

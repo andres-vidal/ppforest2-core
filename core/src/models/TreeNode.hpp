@@ -13,7 +13,7 @@ namespace ppforest2 {
    *
    * A tree is a recursive structure of nodes: internal split nodes
    * (TreeBranch) that project and split, and leaf nodes
-   * (TreeLeaf) that hold a group label.
+   * (TreeLeaf) that hold a prediction.
    */
   class TreeNode {
   public:
@@ -44,12 +44,18 @@ namespace ppforest2 {
     virtual void accept(Visitor& visitor) const = 0;
 
     /**
-     * @brief Predict the group label for a single observation.
+     * @brief The leaf a single observation ends up in.
      *
      * @param x  Feature vector (p).
-     * @return   Predicted group label.
      */
-    virtual types::Outcome predict(types::FeatureVector const& x) const = 0;
+    virtual TreeLeaf const& find_leaf(types::FeatureVector const& x) const = 0;
+
+    /**
+     * @brief Predict a single observation: the value of its leaf.
+     *
+     * @param x  Feature vector (p).
+     */
+    types::Outcome predict(types::FeatureVector const& x) const;
 
     /** @brief Structural equality comparison (value-based). */
     virtual bool equals(TreeNode const& other) const = 0;

@@ -96,6 +96,15 @@ TEST(MajorityVoteLeaf, ThreeGroupsMajorityWins) {
   EXPECT_EQ(leaf_value(leaf), 1);
 }
 
+TEST(MajorityVoteLeaf, KeepsTheCountOfEachGroup) {
+  NodeContextFixture f(MAT(Feature, rows(6), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12), VEC(GroupId, 0, 1, 1, 1, 2, 2));
+
+  MajorityVote const mv;
+  auto leaf = mv.create_leaf(f.ctx, f.rng);
+
+  EXPECT_EQ(static_cast<TreeLeaf const&>(*leaf).group_counts, (TreeLeaf::GroupCounts{{0, 1}, {1, 3}, {2, 2}}));
+}
+
 TEST(MajorityVoteLeaf, DisplayName) {
   MajorityVote const mv;
   EXPECT_EQ(mv.display_name(), "Majority vote");

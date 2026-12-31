@@ -86,7 +86,7 @@
  *   // no observation has any OOB tree (e.g. all-in-bag degenerate forest).
  *   std::optional<double> oob = oob_error(*forest, x, y);
  *
- *   // Vote proportions — (n x G) matrix, rows sum to 1. Classification only.
+ *   // Group proportions — (n x G) matrix, rows sum to 1. Classification only.
  *   types::FeatureMatrix probs = predict_proportions(*forest, x_test);
  *
  *   // Variable importance — free functions (see models/Evaluation.hpp).

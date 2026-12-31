@@ -80,9 +80,31 @@ namespace ppforest2::serialization {
       return !names.empty() ? to_group_id(from_label(j.get<std::string>(), names)) : j.get<GroupId>();
     }
 
+    /** @brief Leaf counts as a `{group: count}` object, keyed by label or by id. */
+    json label_counts(TreeLeaf::GroupCounts const& counts, Names const& names) {
+      json result = json::object();
+
+      for (auto const& [group, count] : counts) {
+        result[names.empty() ? std::to_string(group) : to_label(group, names)] = count;
+      }
+
+      return result;
+    }
+
+    TreeLeaf::GroupCounts decode_counts(json const& j, Names const& names) {
+      TreeLeaf::GroupCounts counts;
+
+      for (auto const& [key, count] : j.items()) {
+        counts[to_group_id(from_label(key, names))] = count.get<int>();
+      }
+
+      return counts;
+    }
+
     TreeNode::Ptr node_from_json(json const& j, Names const& names) {
       if (j.contains("value")) {
-        auto leaf        = TreeLeaf::make(decode_leaf(j["value"], names));
+        auto counts      = decode_counts(j.value("group_counts", json::object()), names);
+        auto leaf        = TreeLeaf::make(decode_leaf(j["value"], names), std::move(counts));
         leaf->degenerate = j.value("degenerate", false);
         return leaf;
       }
@@ -166,6 +188,10 @@ namespace ppforest2::serialization {
         {"value", label_value(node.value, group_names)},
         {"degenerate", node.degenerate},
     };
+
+    if (!node.group_counts.empty()) {
+      result["group_counts"] = label_counts(node.group_counts, group_names);
+    }
   }
 
   void JsonModelVisitor::visit(Tree const& tree) {

@@ -29,7 +29,7 @@ namespace ppforest2 {
     visitor.visit(*this);
   }
 
-  Outcome TreeBranch::predict(FeatureVector const& x) const {
+  TreeLeaf const& TreeBranch::find_leaf(FeatureVector const& x) const {
     // The dot product does not check sizes when Eigen's assertions are off, so
     // an observation with the wrong number of features would read out of
     // bounds. This runs once per node for every row predicted, so the message
@@ -42,10 +42,10 @@ namespace ppforest2 {
     Feature const projected = x.dot(projector);
 
     if (projected < cutpoint) {
-      return lower->predict(x);
+      return lower->find_leaf(x);
     }
 
-    return upper->predict(x);
+    return upper->find_leaf(x);
   }
 
   bool TreeBranch::equals(TreeNode const& other) const {

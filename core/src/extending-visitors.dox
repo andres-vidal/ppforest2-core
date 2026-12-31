@@ -56,7 +56,8 @@
  * - `training_spec` — the TrainingSpec used to build this subtree
  *
  * **TreeLeaf** (leaf node) provides:
- * - `value` — the predicted group label
+ * - `value` — the prediction: a group label, or a mean response for regression
+ * - `group_counts` — training observations of each group (classification)
  *
  * @subsection vis_treenode_traversal Traversal pattern
  *

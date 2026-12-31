@@ -67,6 +67,9 @@
         ],
         "lower": {
           "degenerate": false,
+          "group_counts": {
+            "virginica": 50
+          },
           "value": "virginica"
         },
         "pp_index_value": 0.7838900089263916,
@@ -78,6 +81,9 @@
         ],
         "upper": {
           "degenerate": false,
+          "group_counts": {
+            "versicolor": 50
+          },
           "value": "versicolor"
         }
       },
@@ -90,6 +96,9 @@
       ],
       "upper": {
         "degenerate": false,
+        "group_counts": {
+          "setosa": 50
+        },
         "value": "setosa"
       }
     }

@@ -74,6 +74,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "BlueMale": 50
+              },
               "value": "BlueMale"
             },
             "pp_index_value": 0.6914731860160828,
@@ -86,6 +89,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "BlueFemale": 50
+              },
               "value": "BlueFemale"
             }
           },
@@ -106,6 +112,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeFemale": 50
+              },
               "value": "OrangeFemale"
             },
             "pp_index_value": 0.4337754249572754,
@@ -118,6 +127,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             }
           }
@@ -338,6 +350,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "OrangeFemale": 50
+            },
             "value": "OrangeFemale"
           },
           "pp_index_value": 0.6858821511268616,
@@ -358,6 +373,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             },
             "pp_index_value": 0.8455527424812317,
@@ -377,6 +395,9 @@
               ],
               "lower": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueMale": 50
+                },
                 "value": "BlueMale"
               },
               "pp_index_value": 0.21192367374897003,
@@ -389,6 +410,9 @@
               ],
               "upper": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueFemale": 50
+                },
                 "value": "BlueFemale"
               }
             }
@@ -625,6 +649,9 @@
               ],
               "lower": {
                 "degenerate": false,
+                "group_counts": {
+                  "OrangeFemale": 50
+                },
                 "value": "OrangeFemale"
               },
               "pp_index_value": 0.6617895364761353,
@@ -637,6 +664,9 @@
               ],
               "upper": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueFemale": 50
+                },
                 "value": "BlueFemale"
               }
             },
@@ -650,6 +680,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             }
           },
@@ -663,6 +696,9 @@
           ],
           "upper": {
             "degenerate": false,
+            "group_counts": {
+              "BlueMale": 50
+            },
             "value": "BlueMale"
           }
         },
@@ -882,6 +918,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "BlueMale": 50
+            },
             "value": "BlueMale"
           },
           "pp_index_value": 0.5859692692756653,
@@ -909,6 +948,9 @@
               ],
               "lower": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueFemale": 50
+                },
                 "value": "BlueFemale"
               },
               "pp_index_value": 0.5659448504447937,
@@ -921,6 +963,9 @@
               ],
               "upper": {
                 "degenerate": false,
+                "group_counts": {
+                  "OrangeFemale": 50
+                },
                 "value": "OrangeFemale"
               }
             },
@@ -934,6 +979,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             }
           }
@@ -1154,6 +1202,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "OrangeFemale": 50
+            },
             "value": "OrangeFemale"
           },
           "pp_index_value": 0.6557618975639343,
@@ -1181,6 +1232,9 @@
               ],
               "lower": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueMale": 50
+                },
                 "value": "BlueMale"
               },
               "pp_index_value": 0.7617287635803223,
@@ -1193,6 +1247,9 @@
               ],
               "upper": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueFemale": 50
+                },
                 "value": "BlueFemale"
               }
             },
@@ -1206,6 +1263,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             }
           }
@@ -1433,6 +1493,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "BlueMale": 50
+              },
               "value": "BlueMale"
             },
             "pp_index_value": 0.7082467675209045,
@@ -1445,6 +1508,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "BlueFemale": 50
+              },
               "value": "BlueFemale"
             }
           },
@@ -1465,6 +1531,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             },
             "pp_index_value": 0.8286163806915283,
@@ -1477,6 +1546,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeFemale": 50
+              },
               "value": "OrangeFemale"
             }
           }
@@ -1704,6 +1776,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             },
             "pp_index_value": 0.4247038662433624,
@@ -1716,6 +1791,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "BlueMale": 50
+              },
               "value": "BlueMale"
             }
           },
@@ -1736,6 +1814,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeFemale": 50
+              },
               "value": "OrangeFemale"
             },
             "pp_index_value": 0.6118524074554443,
@@ -1748,6 +1829,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "BlueFemale": 50
+              },
               "value": "BlueFemale"
             }
           }
@@ -1975,6 +2059,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             },
             "pp_index_value": 0.8142468333244324,
@@ -1987,6 +2074,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeFemale": 50
+              },
               "value": "OrangeFemale"
             }
           },
@@ -2007,6 +2097,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "BlueMale": 50
+              },
               "value": "BlueMale"
             },
             "pp_index_value": 0.649719774723053,
@@ -2019,6 +2112,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "BlueFemale": 50
+              },
               "value": "BlueFemale"
             }
           }
@@ -2239,6 +2335,9 @@
           ],
           "lower": {
             "degenerate": false,
+            "group_counts": {
+              "OrangeFemale": 50
+            },
             "value": "OrangeFemale"
           },
           "pp_index_value": 0.5693876147270203,
@@ -2259,6 +2358,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             },
             "pp_index_value": 0.7598423957824707,
@@ -2278,6 +2380,9 @@
               ],
               "lower": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueFemale": 50
+                },
                 "value": "BlueFemale"
               },
               "pp_index_value": 0.654934823513031,
@@ -2290,6 +2395,9 @@
               ],
               "upper": {
                 "degenerate": false,
+                "group_counts": {
+                  "BlueMale": 50
+                },
                 "value": "BlueMale"
               }
             }
@@ -2518,6 +2626,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "BlueFemale": 50
+              },
               "value": "BlueFemale"
             },
             "pp_index_value": 0.5489704608917236,
@@ -2530,6 +2641,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeFemale": 50
+              },
               "value": "OrangeFemale"
             }
           },
@@ -2550,6 +2664,9 @@
             ],
             "lower": {
               "degenerate": false,
+              "group_counts": {
+                "BlueMale": 50
+              },
               "value": "BlueMale"
             },
             "pp_index_value": 0.8481835722923279,
@@ -2562,6 +2679,9 @@
             ],
             "upper": {
               "degenerate": false,
+              "group_counts": {
+                "OrangeMale": 50
+              },
               "value": "OrangeMale"
             }
           }
