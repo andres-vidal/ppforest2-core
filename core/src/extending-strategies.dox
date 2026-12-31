@@ -225,6 +225,54 @@
  *   };
  * @endcode
  *
+ * @section strat_custom Strategies from a function
+ *
+ * A strategy can also be a plain function, without a new class or a
+ * rebuild of ppforest2. The function receives a custom::Node, a copy of
+ * the node's data that depends only on Eigen and the standard library, and
+ * returns a plain value. It is defined under an id, and the `custom`
+ * strategy of its family calls it:
+ *
+ * @code
+ *   #include "models/strategies/custom/Node.hpp"
+ *
+ *   using namespace ppforest2;
+ *
+ *   custom::Projection first_variable(custom::Node const& node) {
+ *     return {Eigen::VectorXf::Unit(node.x.cols(), 0), 1};
+ *   }
+ *
+ *   custom::CustomProjectionPursuit::define("first_variable", first_variable);
+ *
+ *   auto pp = pp::ProjectionPursuit::from_json({{"name", "custom"}, {"id", "first_variable"}});
+ * @endcode
+ *
+ * | Class                             | The function returns                        |
+ * |-----------------------------------|---------------------------------------------|
+ * | custom::CustomVariableSelection   | the columns to use                          |
+ * | custom::CustomProjectionPursuit   | the coefficients and the index value        |
+ * | custom::CustomBinarization        | the side of each group                      |
+ * | custom::CustomCutpoint            | the cutpoint                                |
+ * | custom::CustomGrouping            | the side of each observation                |
+ * | custom::CustomStopRule            | whether the node is a leaf                  |
+ * | custom::CustomLeaf                | one of the leaf's groups, or a value        |
+ *
+ * - `params`, an object of numbers in the JSON, reaches the function in
+ *   `Node::params`.
+ * - `mode` (grouping and leaf) is `classification` by default.
+ * - `two_groups` (cutpoint and grouping) is `true` by default; `false`
+ *   declares that the function accepts any number of groups, which
+ *   `binarize::None` needs.
+ * - The function runs in the threads that train the forest, so it must be
+ *   thread-safe. Random numbers come from `Node::uniform`, which keeps
+ *   training reproducible.
+ * - An exception derived from `std::exception`, or a value that does not fit
+ *   the node, ends the training with an error that names the strategy. A
+ *   projection that is zero or not finite means that there is none, and
+ *   makes the node a degenerate leaf.
+ * - A saved model names its custom strategies but does not hold their
+ *   functions. It loads and predicts without them; training needs them.
+ *
  * @section strat_compose Composing strategies
  *
  * Once you have a new strategy, compose it into a TrainingSpec via the

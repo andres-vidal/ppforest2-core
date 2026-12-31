@@ -1,37 +1,41 @@
 #include "models/strategies/leaf/MajorityVote.hpp"
-#include "models/TreeLeaf.hpp"
 #include "models/strategies/NodeContext.hpp"
 
 #include "utils/JsonReader.hpp"
 
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
 #include <utility>
 
 using namespace ppforest2::types;
 using namespace ppforest2::stats;
 
 namespace ppforest2::leaf {
+  TreeLeaf::GroupCounts count_groups(GroupPartition const& y) {
+    TreeLeaf::GroupCounts counts;
+
+    for (auto const& group : y.groups) {
+      counts[group] = y.group_size(group);
+    }
+
+    return counts;
+  }
+
   nlohmann::json MajorityVote::to_json() const {
     return {{"name", "majority_vote"}};
   }
 
   TreeNode::Ptr MajorityVote::compute(NodeContext const& ctx, RNG& /*rng*/) const {
-    GroupId majority  = ctx.y.first_group();
-    int majority_size = 0;
-    TreeLeaf::GroupCounts group_counts;
+    TreeLeaf::GroupCounts group_counts = count_groups(ctx.y);
 
-    for (auto const& g : ctx.y.groups) {
-      int const sz    = ctx.y.group_size(g);
-      group_counts[g] = sz;
+    // The first of the largest: on ties, the smallest label.
+    auto const majority = std::max_element(group_counts.begin(), group_counts.end(), [](auto const& a, auto const& b) {
+      return a.second < b.second;
+    });
+    auto const value    = static_cast<Outcome>(majority->first);
 
-      if (sz > majority_size) {
-        majority_size = sz;
-        majority      = g;
-      }
-    }
-
-    return TreeLeaf::make(static_cast<Outcome>(majority), std::move(group_counts));
+    return TreeLeaf::make(value, std::move(group_counts));
   }
 
   LeafStrategy::Ptr majority_vote() {
