@@ -7,6 +7,8 @@
 
 #include <fmt/format.h>
 
+#include <algorithm>
+
 namespace ppforest2::cli {
   namespace {
     std::string format_rss(std::optional<double> mb) {
@@ -59,7 +61,7 @@ namespace ppforest2::cli {
 
   // --- BenchmarkReport ---
 
-  std::vector<ppforest2::io::layout::Column> BenchmarkReport::make_columns(bool has_baseline) {
+  std::vector<ppforest2::io::layout::Column> BenchmarkReport::make_columns(bool has_baseline, bool has_balanced_error) {
     using namespace ppforest2::io::layout;
 
     return {
@@ -79,6 +81,8 @@ namespace ppforest2::cli {
         {"Δ Train", 8, Align::right, has_baseline},
         {"Test Err", 8, Align::right},
         {"Δ Test", 8, Align::right, has_baseline},
+        {"Bal. Err", 8, Align::right, has_balanced_error},
+        {"Δ Bal.", 8, Align::right, has_baseline && has_balanced_error},
     };
   }
 
@@ -112,6 +116,10 @@ namespace ppforest2::cli {
       d.te_err = delta_pct(r.mean_te_error, b.mean_te_error);
     }
 
+    if (r.mean_te_balanced_error && b.mean_te_balanced_error && *b.mean_te_balanced_error > 0) {
+      d.te_balanced_err = delta_pct(*r.mean_te_balanced_error, *b.mean_te_balanced_error);
+    }
+
     return d;
   }
 
@@ -140,6 +148,9 @@ namespace ppforest2::cli {
             if (d.te_err) {
               rj["delta_test_error_pct"] = *d.te_err;
             }
+            if (d.te_balanced_err) {
+              rj["delta_test_balanced_error_pct"] = *d.te_balanced_err;
+            }
 
             break;
           }
@@ -156,17 +167,17 @@ namespace ppforest2::cli {
     std::string csv;
 
     csv += "scenario,n,p,g,trees,vars,train_ratio,runs,mean_time_ms,std_time_ms,"
-           "mean_train_error,mean_test_error,peak_rss_mb,scenario_time_ms";
+           "mean_train_error,mean_test_error,mean_test_balanced_error,peak_rss_mb,scenario_time_ms";
 
     if (has_baseline) {
-      csv += ",delta_time_pct,delta_rss_pct,delta_train_error_pct,delta_test_error_pct";
+      csv += ",delta_time_pct,delta_rss_pct,delta_train_error_pct,delta_test_error_pct,delta_test_balanced_error_pct";
     }
 
     csv += "\n";
 
     for (auto const& r : result.results) {
       csv += fmt::format(
-          "{},{},{},{},{},{:.2f},{:.2f},{},{:.2f},{:.2f},{:.4f},{:.4f},{:.1f},{:.0f}",
+          "{},{},{},{},{},{:.2f},{:.2f},{},{:.2f},{:.2f},{:.4f},{:.4f},{},{:.1f},{:.0f}",
           r.name,
           r.n,
           r.p,
@@ -179,6 +190,7 @@ namespace ppforest2::cli {
           r.std_time_ms,
           r.mean_tr_error,
           r.mean_te_error,
+          r.mean_te_balanced_error ? fmt::format("{:.4f}", *r.mean_te_balanced_error) : "",
           r.peak_rss_mb.value_or(-1.0),
           r.scenario_time_ms
       );
@@ -186,11 +198,12 @@ namespace ppforest2::cli {
       if (has_baseline) {
         auto d = compute_deltas(r, *baseline);
         csv += fmt::format(
-            ",{},{},{},{}",
+            ",{},{},{},{},{}",
             format_opt_delta(d.time),
             format_opt_delta(d.rss),
             format_opt_delta(d.tr_err),
-            format_opt_delta(d.te_err)
+            format_opt_delta(d.te_err),
+            format_opt_delta(d.te_balanced_err)
         );
       }
 
@@ -216,7 +229,11 @@ namespace ppforest2::cli {
     out.newline();
 
     // Table
-    auto columns = make_columns(has_baseline);
+    bool const has_balanced_error = std::any_of(result.results.begin(), result.results.end(), [](auto const& r) {
+      return r.mean_te_balanced_error.has_value();
+    });
+
+    auto columns = make_columns(has_baseline, has_balanced_error);
     out.println("{}", style.format_header(columns));
 
     auto decorate = [&](std::optional<double> const& val) -> std::string {
@@ -259,6 +276,8 @@ namespace ppforest2::cli {
           decorate(d.tr_err),
           format_err(r.mean_te_error, r.mode),
           decorate(d.te_err),
+          r.mean_te_balanced_error ? format_err(*r.mean_te_balanced_error, r.mode) : "",
+          decorate(d.te_balanced_err),
       };
 
       out.println("{}", style.format_row(columns, cells));

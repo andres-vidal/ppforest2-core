@@ -252,6 +252,8 @@ ppforest2 evaluate --simulate 1000x10x3 -n 50
 ppforest2 evaluate -d data.csv -n 50 -i 20
 ```
 
+For classification, the test error is reported in two ways: the error rate, and the balanced error (`Bal. Err`), the mean of the error rates of each group. Every group weighs the same in the balanced error, so it shows errors in small groups that the error rate hides. `benchmark` reports both too.
+
 **Data source** (mutually exclusive):
 
 | Flag                     | Description                                       |

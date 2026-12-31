@@ -51,4 +51,21 @@ namespace ppforest2::stats {
   float ConfusionMatrix::error() const {
     return 1.0F - static_cast<float>(values.trace()) / static_cast<float>(values.sum());
   }
+
+  float ConfusionMatrix::balanced_error() const {
+    Vector<float> const errors = group_errors();
+    Vector<int> const sizes    = values.rowwise().sum();
+
+    float total  = 0;
+    int n_groups = 0;
+
+    for (Eigen::Index i = 0; i < errors.size(); ++i) {
+      if (sizes(i) > 0) {
+        total += errors(i);
+        ++n_groups;
+      }
+    }
+
+    return total / static_cast<float>(n_groups);
+  }
 }

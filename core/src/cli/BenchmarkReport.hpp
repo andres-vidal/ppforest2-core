@@ -101,13 +101,14 @@ namespace ppforest2::cli {
     std::optional<Baseline> const& baseline;
 
     static double delta_pct(double current, double baseline);
-    static std::vector<ppforest2::io::layout::Column> make_columns(bool has_baseline);
+    static std::vector<ppforest2::io::layout::Column> make_columns(bool has_baseline, bool has_balanced_error);
 
     struct Deltas {
       std::optional<double> time;
       std::optional<double> rss;
       std::optional<double> tr_err;
       std::optional<double> te_err;
+      std::optional<double> te_balanced_err;
     };
 
     static Deltas compute_deltas(ScenarioResult const& r, Baseline const& baseline);

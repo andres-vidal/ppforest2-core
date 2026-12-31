@@ -172,3 +172,44 @@ TEST_F(BenchmarkReportTest, FormatMarkdownWithBaseline) {
   std::string const red = "🔴";
   EXPECT_TRUE(md.find(red) != std::string::npos);
 }
+
+TEST_F(BenchmarkReportTest, BalancedErrorIsShownAndCompared) {
+  auto current                              = make_sample_result();
+  current.results[0].mean_te_balanced_error = 0.12;
+
+  auto baseline                              = make_sample_result();
+  baseline.results[0].mean_te_balanced_error = 0.10;
+
+  auto const bl = std::optional<Baseline>(Baseline(std::move(baseline)));
+  BenchmarkReport const report{current, bl};
+
+  auto const j = report.to_json();
+  EXPECT_DOUBLE_EQ(j["results"][0]["mean_test_balanced_error"].get<double>(), 0.12);
+  EXPECT_NEAR(j["results"][0]["delta_test_balanced_error_pct"].get<double>(), 20.0, 1e-9);
+  EXPECT_FALSE(j["results"][1].contains("mean_test_balanced_error"));
+
+  auto const csv = report.to_csv();
+  EXPECT_NE(csv.find("mean_test_error,mean_test_balanced_error,"), std::string::npos);
+  EXPECT_NE(csv.find(",0.0500,0.1200,"), std::string::npos);
+
+  ppforest2::io::Output out(false);
+  testing::internal::CaptureStdout();
+  report.print(out, BenchmarkReport::Markdown{});
+  auto const md = testing::internal::GetCapturedStdout();
+
+  EXPECT_NE(md.find("| Bal. Err |"), std::string::npos);
+  EXPECT_NE(md.find("12.0%"), std::string::npos);
+  EXPECT_NE(md.find("+20.0%"), std::string::npos);
+}
+
+/* Regression results have no balanced error, so its column is left out. */
+TEST_F(BenchmarkReportTest, NoBalancedErrorColumnWithoutValues) {
+  auto const result = make_sample_result();
+  ppforest2::io::Output out(false);
+
+  testing::internal::CaptureStdout();
+  BenchmarkReport{result}.print(out, BenchmarkReport::Markdown{});
+  auto const md = testing::internal::GetCapturedStdout();
+
+  EXPECT_EQ(md.find("Bal. Err"), std::string::npos);
+}

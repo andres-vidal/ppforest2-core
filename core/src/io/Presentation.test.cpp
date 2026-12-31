@@ -141,6 +141,28 @@ TEST(ModelStats, ToJson) {
   EXPECT_FLOAT_EQ(j["iterations"][1]["test_error"].get<float>(), 0.4);
 }
 
+/* The balanced error is serialized as mean, standard deviation and per iteration. */
+TEST(ModelStats, ToJsonWithBalancedError) {
+  ModelStats stats;
+  stats.tr_times = Vector<long long>(2);
+  stats.tr_times << 10, 20;
+  stats.tr_error = Vector<double>(2);
+  stats.tr_error << 0.1, 0.3;
+  stats.te_error = Vector<double>(2);
+  stats.te_error << 0.2, 0.4;
+  stats.te_balanced_error = Vector<double>(2);
+  stats.te_balanced_error << 0.3, 0.5;
+
+  auto j = stats.to_json();
+
+  EXPECT_DOUBLE_EQ(j["mean_test_balanced_error"].get<double>(), 0.4);
+  EXPECT_GT(j["std_test_balanced_error"].get<double>(), 0);
+  EXPECT_DOUBLE_EQ(j["iterations"][0]["test_balanced_error"].get<double>(), 0.3);
+  EXPECT_DOUBLE_EQ(j["iterations"][1]["test_balanced_error"].get<double>(), 0.5);
+
+  EXPECT_DOUBLE_EQ(ppforest2::io::EvaluateResult(j).mean_te_balanced_error.value(), 0.4);
+}
+
 /* JSON includes peak_rss_bytes/mb when set; iterations lack peak_rss. */
 TEST(ModelStats, ToJsonWithRSS) {
   ModelStats stats;

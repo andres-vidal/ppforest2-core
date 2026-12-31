@@ -9,6 +9,7 @@
 
 - CLI: `predict --help` describes how the data's columns are matched to the model: by name, in any order, with the last column that is not a feature read as the response, or by position for a model saved without feature names.
 - Core: the `between_centers` cutpoint strategy places the split between the two groups' projected means or medians (`center`), optionally weighted by group size, spread or standard error (`weight`). Its eight combinations are the split rules of PPforest's `rule` argument, of which only rule 1 was available. `between_centers` without parameters is that rule and the default cutpoint. On the command line: `--cutpoint between_centers:center=median,weight=size`.
+- CLI: `evaluate` and `benchmark` report the balanced error of the test set for classification, the mean of the error rates of each group. Every group weighs the same, so it shows errors in small groups that the error rate hides. The JSON output has it as `mean_test_balanced_error`, `std_test_balanced_error` and, per iteration, `test_balanced_error`; the CSV of `benchmark` has a new `mean_test_balanced_error` column after `mean_test_error`.
 
 ## Bug fixes
 

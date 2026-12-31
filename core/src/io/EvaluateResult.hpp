@@ -37,6 +37,7 @@ namespace ppforest2::io {
     double std_time_ms   = 0;
     double mean_tr_error = 0;
     double mean_te_error = 0;
+    std::optional<double> mean_te_balanced_error; ///< Classification only.
     std::optional<long> peak_rss_bytes;
     std::optional<double> peak_rss_mb;
 
@@ -69,6 +70,7 @@ namespace ppforest2::io {
     types::Vector<long long> tr_times;
     types::Vector<double> tr_error;
     types::Vector<double> te_error;
+    types::Vector<double> te_balanced_error; ///< Empty for regression.
     long peak_rss_bytes = -1;
 
     double mean_time() const { return static_cast<double>(tr_times.mean()); }
@@ -76,6 +78,11 @@ namespace ppforest2::io {
     double mean_tr_error() const { return tr_error.mean(); }
 
     double mean_te_error() const { return te_error.mean(); }
+
+    /** @brief Mean balanced test error, or `nullopt` for regression. */
+    std::optional<double> mean_te_balanced_error() const {
+      return te_balanced_error.size() > 0 ? std::optional<double>(te_balanced_error.mean()) : std::nullopt;
+    }
 
     double std_time() const { return stats::sd(tr_times); }
 
