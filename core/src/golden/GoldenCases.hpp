@@ -79,6 +79,42 @@ namespace ppforest2::golden {
              .pp(pp::pda(0.0F))
              .vars(vars::uniform(3))
              .build()},
+        {"crab",
+         "tree-pda-multiple-splits-s0",
+         TrainingSpec::builder(Mode::Classification)
+             .size(0)
+             .seed(0)
+             .threads(1)
+             .pp(pp::pda(0.5F))
+             .cutpoint(cutpoint::min_entropy())
+             .grouping(grouping::by_observation())
+             .stop(stop::any({stop::pure_node(), stop::min_entropy(0.5F), stop::min_proportion(0.05F)}))
+             .build()},
+        {"crab",
+         "forest-pda-l05-n10-multiple-splits-s0",
+         TrainingSpec::builder(Mode::Classification)
+             .size(10)
+             .seed(0)
+             .threads(1)
+             .pp(pp::pda(0.5F))
+             .vars(vars::uniform(3))
+             .cutpoint(cutpoint::min_entropy())
+             .grouping(grouping::by_observation())
+             .stop(stop::any({stop::pure_node(), stop::min_entropy(0.5F), stop::min_proportion(0.05F)}))
+             .build()},
+        {"crab",
+         "forest-pda-l05-n10-multiple-splits-no-binarize-s0",
+         TrainingSpec::builder(Mode::Classification)
+             .size(10)
+             .seed(0)
+             .threads(1)
+             .pp(pp::pda(0.5F))
+             .vars(vars::uniform(3))
+             .cutpoint(cutpoint::min_entropy())
+             .binarization(binarize::none())
+             .grouping(grouping::by_observation())
+             .stop(stop::any({stop::pure_node(), stop::min_entropy(0.5F), stop::min_proportion(0.05F)}))
+             .build()},
     };
   }
 }

@@ -1,0 +1,6350 @@
+{
+  "config": {
+    "binarize": {
+      "name": "largest_gap"
+    },
+    "cutpoint": {
+      "name": "min_entropy"
+    },
+    "dataset": "crab",
+    "grouping": {
+      "name": "by_observation"
+    },
+    "leaf": {
+      "name": "majority_vote"
+    },
+    "max_retries": 3,
+    "mode": "classification",
+    "platform": "macos-clang",
+    "pp": {
+      "lambda": 0.5,
+      "name": "pda"
+    },
+    "seed": 0,
+    "size": 10,
+    "stop": {
+      "name": "any",
+      "rules": [
+        {
+          "name": "pure_node"
+        },
+        {
+          "name": "min_entropy",
+          "threshold": 0.5
+        },
+        {
+          "name": "min_proportion",
+          "proportion": 0.05000000074505806
+        }
+      ]
+    },
+    "threads": 1,
+    "vars": {
+      "count": 3,
+      "name": "uniform"
+    }
+  },
+  "error_rate": 0.04500001668930054,
+  "meta": {
+    "feature_names": [
+      "FL",
+      "RW",
+      "CL",
+      "CW",
+      "BD"
+    ],
+    "features": 5,
+    "groups": [
+      "BlueMale",
+      "BlueFemale",
+      "OrangeMale",
+      "OrangeFemale"
+    ],
+    "observations": 200
+  },
+  "model": {
+    "degenerate": false,
+    "trees": [
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": 0.39999920129776,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": 0.6886844635009766,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.18192662298679352,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 0.727445125579834,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -0.7606648206710815,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.5231846570968628,
+                  "projector": [
+                    -0.3227550983428955,
+                    0.42342573404312134,
+                    -0.054101720452308655,
+                    0.0,
+                    0.0
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  }
+                },
+                "pp_index_value": 0.43106570839881897,
+                "projector": [
+                  0.026452530175447464,
+                  0.022586578503251076,
+                  0.0,
+                  0.0,
+                  0.024638298898935318
+                ],
+                "upper": {
+                  "cutpoint": 0.29910314083099365,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.20406225323677063,
+                  "projector": [
+                    0.0,
+                    0.09136892855167389,
+                    0.019828805699944496,
+                    0.0,
+                    -0.0991007462143898
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  }
+                }
+              },
+              "pp_index_value": 0.19384197890758514,
+              "projector": [
+                0.0,
+                0.06241512671113014,
+                0.0,
+                -0.0050615547224879265,
+                -0.03182944655418396
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueFemale"
+              }
+            },
+            "pp_index_value": 0.2784261107444763,
+            "projector": [
+              0.020599273964762688,
+              0.033054206520318985,
+              0.0,
+              -0.002544976305216551,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": 4.581824779510498,
+              "degenerate": false,
+              "groups": [
+                "BlueFemale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              },
+              "pp_index_value": 0.7024951577186584,
+              "projector": [
+                -0.09732925891876221,
+                0.2816399037837982,
+                0.06108682230114937,
+                0.0,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueFemale"
+              }
+            }
+          },
+          "pp_index_value": 0.22345885634422302,
+          "projector": [
+            0.0,
+            0.0,
+            0.004002609755843878,
+            0.0016729685012251139,
+            0.012701006606221199
+          ],
+          "upper": {
+            "cutpoint": 0.7291014194488525,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": -1.1546000242233276,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              },
+              "pp_index_value": 0.5113444328308105,
+              "projector": [
+                0.0,
+                -0.19769933819770813,
+                0.0247700996696949,
+                0.019685784354805946,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueMale"
+              }
+            },
+            "pp_index_value": 0.40696921944618225,
+            "projector": [
+              0.05550942197442055,
+              0.0,
+              0.0,
+              -0.020917391404509544,
+              0.035914912819862366
+            ],
+            "upper": {
+              "cutpoint": -0.4055463373661041,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              },
+              "pp_index_value": 0.7280066013336182,
+              "projector": [
+                0.0,
+                -0.09135391563177109,
+                0.012593347579240799,
+                0.0,
+                0.026169562712311745
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "OrangeMale"
+              }
+            }
+          }
+        },
+        "sample_indices": [
+          3,
+          4,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          11,
+          13,
+          13,
+          14,
+          14,
+          16,
+          17,
+          18,
+          18,
+          18,
+          18,
+          19,
+          20,
+          20,
+          21,
+          21,
+          22,
+          22,
+          22,
+          24,
+          25,
+          25,
+          28,
+          28,
+          30,
+          31,
+          32,
+          35,
+          35,
+          36,
+          37,
+          38,
+          40,
+          41,
+          41,
+          42,
+          43,
+          44,
+          46,
+          47,
+          48,
+          49,
+          51,
+          52,
+          54,
+          54,
+          55,
+          55,
+          55,
+          55,
+          57,
+          58,
+          59,
+          60,
+          61,
+          61,
+          61,
+          62,
+          62,
+          64,
+          69,
+          70,
+          71,
+          72,
+          73,
+          73,
+          74,
+          75,
+          75,
+          76,
+          76,
+          78,
+          79,
+          79,
+          79,
+          81,
+          83,
+          84,
+          84,
+          84,
+          85,
+          85,
+          86,
+          87,
+          87,
+          89,
+          90,
+          91,
+          93,
+          94,
+          94,
+          99,
+          102,
+          102,
+          102,
+          102,
+          103,
+          103,
+          104,
+          104,
+          106,
+          106,
+          107,
+          112,
+          112,
+          114,
+          115,
+          116,
+          117,
+          118,
+          120,
+          121,
+          121,
+          122,
+          123,
+          124,
+          124,
+          124,
+          127,
+          128,
+          130,
+          130,
+          132,
+          132,
+          134,
+          134,
+          134,
+          134,
+          139,
+          140,
+          141,
+          141,
+          142,
+          142,
+          142,
+          143,
+          144,
+          145,
+          145,
+          146,
+          147,
+          148,
+          152,
+          153,
+          153,
+          156,
+          158,
+          159,
+          161,
+          162,
+          162,
+          163,
+          163,
+          164,
+          165,
+          165,
+          165,
+          166,
+          166,
+          166,
+          167,
+          170,
+          172,
+          172,
+          173,
+          175,
+          176,
+          179,
+          180,
+          180,
+          183,
+          183,
+          184,
+          184,
+          184,
+          184,
+          186,
+          188,
+          188,
+          188,
+          189,
+          190,
+          190,
+          190,
+          192,
+          192,
+          193,
+          193,
+          194,
+          194,
+          197,
+          197
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": -0.39772123098373413,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": 0.25341546535491943,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            },
+            "pp_index_value": 0.457308828830719,
+            "projector": [
+              0.026623519137501717,
+              -0.07176227122545242,
+              0.0,
+              0.0,
+              0.0440051294863224
+            ],
+            "upper": {
+              "cutpoint": -0.7944384813308716,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "BlueMale"
+              },
+              "pp_index_value": 0.5490853190422058,
+              "projector": [
+                0.1750248670578003,
+                0.0,
+                -0.02609683759510517,
+                -0.06602714210748672,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "OrangeMale"
+              }
+            }
+          },
+          "pp_index_value": 0.29260456562042236,
+          "projector": [
+            -0.0072754803113639355,
+            -0.02261056937277317,
+            0.001356429303996265,
+            0.0,
+            0.0
+          ],
+          "upper": {
+            "cutpoint": 0.5431932210922241,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.33553439378738403,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 0.3015725612640381,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "cutpoint": 1.2685140371322632,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "cutpoint": -1.9909417629241943,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueMale",
+                      "BlueFemale",
+                      "OrangeMale"
+                    ],
+                    "lower": {
+                      "degenerate": false,
+                      "value": "BlueMale"
+                    },
+                    "pp_index_value": 0.34490251541137695,
+                    "projector": [
+                      -0.24864761531352997,
+                      0.16412417590618134,
+                      0.0,
+                      0.0,
+                      -0.1207442432641983
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "BlueFemale"
+                    }
+                  },
+                  "pp_index_value": 0.4324723482131958,
+                  "projector": [
+                    0.0,
+                    0.026327084749937057,
+                    0.023953989148139954,
+                    0.0,
+                    0.04651184380054474
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  }
+                },
+                "pp_index_value": 0.15983960032463074,
+                "projector": [
+                  0.0,
+                  0.10266409069299698,
+                  -0.015728851780295372,
+                  0.0,
+                  -0.037434641271829605
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              },
+              "pp_index_value": 0.17063196003437042,
+              "projector": [
+                0.0,
+                0.0,
+                -0.00041361997136846185,
+                -0.009855546988546848,
+                0.056625932455062866
+              ],
+              "upper": {
+                "cutpoint": 1.4273749589920044,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -0.34420517086982727,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeFemale"
+                  },
+                  "pp_index_value": 0.3732089698314667,
+                  "projector": [
+                    0.0,
+                    -0.1462262123823166,
+                    0.019922763109207153,
+                    0.0,
+                    0.05806541442871094
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  }
+                },
+                "pp_index_value": 0.6063483357429504,
+                "projector": [
+                  0.0,
+                  0.04692745581269264,
+                  0.0,
+                  0.02360357902944088,
+                  -0.0037434345576912165
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              }
+            },
+            "pp_index_value": 0.15383847057819366,
+            "projector": [
+              0.020335068926215172,
+              0.0,
+              0.0052288067527115345,
+              0.0014212395763024688,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": 0.6679912209510803,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeMale"
+              },
+              "pp_index_value": 0.4841587543487549,
+              "projector": [
+                -0.09602279216051102,
+                0.0,
+                0.014605114236474037,
+                0.04282388836145401,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueMale"
+              }
+            }
+          }
+        },
+        "sample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          10,
+          10,
+          11,
+          12,
+          13,
+          13,
+          15,
+          16,
+          16,
+          17,
+          18,
+          20,
+          24,
+          27,
+          30,
+          30,
+          31,
+          31,
+          33,
+          33,
+          34,
+          35,
+          36,
+          38,
+          38,
+          39,
+          39,
+          40,
+          41,
+          42,
+          42,
+          45,
+          45,
+          46,
+          47,
+          47,
+          48,
+          49,
+          49,
+          49,
+          51,
+          52,
+          53,
+          53,
+          53,
+          54,
+          55,
+          56,
+          56,
+          57,
+          60,
+          61,
+          62,
+          63,
+          64,
+          64,
+          64,
+          65,
+          66,
+          66,
+          67,
+          67,
+          69,
+          71,
+          72,
+          73,
+          74,
+          75,
+          75,
+          76,
+          80,
+          81,
+          83,
+          83,
+          83,
+          83,
+          85,
+          85,
+          86,
+          86,
+          87,
+          87,
+          88,
+          90,
+          91,
+          95,
+          97,
+          98,
+          98,
+          98,
+          100,
+          102,
+          103,
+          104,
+          104,
+          105,
+          105,
+          106,
+          107,
+          107,
+          107,
+          108,
+          110,
+          110,
+          110,
+          110,
+          111,
+          111,
+          115,
+          115,
+          115,
+          120,
+          120,
+          121,
+          122,
+          123,
+          123,
+          124,
+          126,
+          127,
+          128,
+          129,
+          129,
+          131,
+          132,
+          133,
+          133,
+          134,
+          134,
+          135,
+          136,
+          137,
+          137,
+          137,
+          139,
+          140,
+          142,
+          145,
+          146,
+          148,
+          152,
+          152,
+          152,
+          155,
+          155,
+          155,
+          157,
+          158,
+          158,
+          158,
+          159,
+          163,
+          164,
+          165,
+          165,
+          169,
+          170,
+          170,
+          172,
+          173,
+          173,
+          173,
+          174,
+          175,
+          176,
+          176,
+          177,
+          178,
+          180,
+          180,
+          181,
+          182,
+          183,
+          186,
+          189,
+          190,
+          191,
+          191,
+          191,
+          191,
+          192,
+          192,
+          194,
+          194,
+          195,
+          197,
+          198,
+          198,
+          198,
+          199
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": -0.01748943328857422,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": 0.5066084861755371,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.805546760559082,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": -1.339170217514038,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                },
+                "pp_index_value": 0.19746458530426025,
+                "projector": [
+                  -0.09347479790449142,
+                  0.022478699684143066,
+                  -0.017536917701363564,
+                  0.0,
+                  0.0
+                ],
+                "upper": {
+                  "cutpoint": -0.8042172193527222,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeFemale"
+                  },
+                  "pp_index_value": 0.15447790920734406,
+                  "projector": [
+                    0.0,
+                    0.00252987421117723,
+                    0.0,
+                    0.029619546607136726,
+                    -0.16394725441932678
+                  ],
+                  "upper": {
+                    "cutpoint": 1.5142757892608643,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueMale",
+                      "BlueFemale"
+                    ],
+                    "lower": {
+                      "cutpoint": -1.0077102184295654,
+                      "degenerate": false,
+                      "groups": [
+                        "BlueMale",
+                        "BlueFemale"
+                      ],
+                      "lower": {
+                        "degenerate": false,
+                        "value": "BlueFemale"
+                      },
+                      "pp_index_value": 0.017892099916934967,
+                      "projector": [
+                        0.0,
+                        -0.21867132186889648,
+                        0.029834264889359474,
+                        0.0,
+                        0.02302333153784275
+                      ],
+                      "upper": {
+                        "degenerate": false,
+                        "value": "BlueMale"
+                      }
+                    },
+                    "pp_index_value": 0.017970815300941467,
+                    "projector": [
+                      0.0,
+                      -0.08495231717824936,
+                      0.0,
+                      0.02379613183438778,
+                      0.1697525829076767
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "BlueMale"
+                    }
+                  }
+                }
+              },
+              "pp_index_value": 0.12475882470607758,
+              "projector": [
+                0.011654983274638653,
+                0.036156073212623596,
+                0.0,
+                0.0,
+                0.02172813192009926
+              ],
+              "upper": {
+                "cutpoint": 0.07290732860565186,
+                "degenerate": false,
+                "groups": [
+                  "BlueFemale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "OrangeFemale"
+                },
+                "pp_index_value": 0.08548913896083832,
+                "projector": [
+                  0.0,
+                  -0.06106000766158104,
+                  0.08405478298664093,
+                  0.0,
+                  -0.12483730167150497
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              }
+            },
+            "pp_index_value": 0.37607651948928833,
+            "projector": [
+              0.01565246470272541,
+              0.006256022024899721,
+              0.0,
+              0.0,
+              0.012905359268188477
+            ],
+            "upper": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            }
+          },
+          "pp_index_value": 0.1886158287525177,
+          "projector": [
+            0.0,
+            -0.02936985157430172,
+            0.006143003236502409,
+            0.0,
+            0.011602815240621567
+          ],
+          "upper": {
+            "cutpoint": -0.946553111076355,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            },
+            "pp_index_value": 0.15455958247184753,
+            "projector": [
+              -0.014248242601752281,
+              -0.04232583940029144,
+              0.001588106737472117,
+              0.0,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": 0.2777109444141388,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale"
+              ],
+              "lower": {
+                "cutpoint": 1.4602292776107788,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                },
+                "pp_index_value": 0.36296647787094116,
+                "projector": [
+                  0.09755545854568481,
+                  0.03213267773389816,
+                  0.0,
+                  -0.0054765683598816395,
+                  0.0
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                }
+              },
+              "pp_index_value": 0.04430367797613144,
+              "projector": [
+                0.0,
+                -0.030301302671432495,
+                0.0020149468909949064,
+                0.016049742698669434,
+                0.0
+              ],
+              "upper": {
+                "cutpoint": -0.9700257778167725,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "cutpoint": 0.9177041053771973,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.27915674448013306,
+                  "projector": [
+                    -0.0643201470375061,
+                    0.0,
+                    0.01156903337687254,
+                    0.036515191197395325,
+                    0.0
+                  ],
+                  "upper": {
+                    "cutpoint": 2.2460336685180664,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueMale",
+                      "OrangeMale"
+                    ],
+                    "lower": {
+                      "degenerate": false,
+                      "value": "BlueMale"
+                    },
+                    "pp_index_value": 0.6650707125663757,
+                    "projector": [
+                      0.0,
+                      0.0,
+                      0.01045856811106205,
+                      -0.01612265035510063,
+                      0.12815529108047485
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "OrangeMale"
+                    }
+                  }
+                },
+                "pp_index_value": 0.37583187222480774,
+                "projector": [
+                  -0.03012380748987198,
+                  0.0,
+                  0.00516585074365139,
+                  0.0,
+                  -0.04119275137782097
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                }
+              }
+            }
+          }
+        },
+        "sample_indices": [
+          1,
+          1,
+          1,
+          4,
+          5,
+          5,
+          6,
+          7,
+          9,
+          14,
+          14,
+          16,
+          17,
+          17,
+          18,
+          20,
+          21,
+          21,
+          22,
+          23,
+          24,
+          25,
+          25,
+          25,
+          25,
+          27,
+          27,
+          28,
+          28,
+          29,
+          29,
+          29,
+          31,
+          32,
+          35,
+          36,
+          37,
+          39,
+          39,
+          40,
+          41,
+          44,
+          44,
+          44,
+          45,
+          45,
+          46,
+          47,
+          49,
+          49,
+          50,
+          50,
+          50,
+          51,
+          51,
+          52,
+          55,
+          55,
+          56,
+          59,
+          61,
+          61,
+          62,
+          63,
+          66,
+          69,
+          70,
+          70,
+          70,
+          71,
+          72,
+          73,
+          73,
+          73,
+          74,
+          75,
+          76,
+          76,
+          79,
+          79,
+          79,
+          81,
+          82,
+          82,
+          84,
+          85,
+          85,
+          85,
+          86,
+          88,
+          88,
+          90,
+          90,
+          91,
+          94,
+          95,
+          95,
+          96,
+          97,
+          98,
+          100,
+          102,
+          105,
+          106,
+          108,
+          108,
+          109,
+          110,
+          110,
+          110,
+          111,
+          111,
+          112,
+          113,
+          113,
+          114,
+          115,
+          115,
+          117,
+          118,
+          118,
+          120,
+          121,
+          122,
+          122,
+          122,
+          123,
+          125,
+          126,
+          126,
+          128,
+          130,
+          131,
+          133,
+          133,
+          134,
+          134,
+          134,
+          135,
+          135,
+          135,
+          136,
+          137,
+          142,
+          143,
+          143,
+          143,
+          144,
+          146,
+          147,
+          150,
+          150,
+          151,
+          151,
+          152,
+          152,
+          153,
+          156,
+          156,
+          156,
+          156,
+          158,
+          158,
+          159,
+          161,
+          162,
+          162,
+          163,
+          163,
+          164,
+          164,
+          165,
+          166,
+          169,
+          169,
+          170,
+          173,
+          174,
+          174,
+          176,
+          176,
+          178,
+          178,
+          178,
+          178,
+          178,
+          180,
+          180,
+          183,
+          187,
+          188,
+          189,
+          191,
+          191,
+          192,
+          193,
+          193,
+          196,
+          198,
+          198
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": -0.021030034869909286,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": 0.5923022031784058,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.24487519264221191,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 0.7863150835037231,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -0.24313902854919434,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.3435050845146179,
+                  "projector": [
+                    0.0,
+                    0.03985980153083801,
+                    0.0,
+                    0.057451214641332626,
+                    -0.2080070674419403
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  }
+                },
+                "pp_index_value": 0.2839825451374054,
+                "projector": [
+                  0.03936067968606949,
+                  0.0,
+                  0.008998331613838673,
+                  0.0010489848209545016,
+                  0.0
+                ],
+                "upper": {
+                  "cutpoint": -0.1263955533504486,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.14390642940998077,
+                  "projector": [
+                    0.0,
+                    0.08051031827926636,
+                    0.0,
+                    -0.0013259371044114232,
+                    -0.08300615847110748
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  }
+                }
+              },
+              "pp_index_value": 0.13197040557861328,
+              "projector": [
+                -0.03545518219470978,
+                0.0,
+                0.0053994320333004,
+                0.016507700085639954,
+                0.0
+              ],
+              "upper": {
+                "cutpoint": 2.0441336631774902,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                },
+                "pp_index_value": 0.565535306930542,
+                "projector": [
+                  0.05304171144962311,
+                  0.0005381128285080194,
+                  0.0,
+                  0.0,
+                  0.0565977543592453
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                }
+              }
+            },
+            "pp_index_value": 0.20625485479831696,
+            "projector": [
+              0.0,
+              0.0495440736413002,
+              -0.0016539152711629868,
+              -0.001461139996536076,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": -1.1373071670532227,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": -2.4423956871032715,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                },
+                "pp_index_value": 0.6910116672515869,
+                "projector": [
+                  0.0,
+                  0.0,
+                  -0.008917270228266716,
+                  0.04675687849521637,
+                  -0.22441846132278442
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                }
+              },
+              "pp_index_value": 0.6988514065742493,
+              "projector": [
+                0.0,
+                0.07243013381958008,
+                -0.02650507353246212,
+                -0.02465943805873394,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              }
+            }
+          },
+          "pp_index_value": 0.19289571046829224,
+          "projector": [
+            0.0,
+            0.027659740298986435,
+            -0.006680639460682869,
+            -0.004912426229566336,
+            0.0
+          ],
+          "upper": {
+            "cutpoint": 0.6657059192657471,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.5955868363380432,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": -1.8314483165740967,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "OrangeFemale"
+                },
+                "pp_index_value": 0.31778159737586975,
+                "projector": [
+                  -0.07105977833271027,
+                  0.0,
+                  0.0,
+                  0.03331636264920235,
+                  -0.19470712542533875
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              },
+              "pp_index_value": 0.07261637598276138,
+              "projector": [
+                0.01813841611146927,
+                0.02354603074491024,
+                0.0,
+                0.0,
+                0.014529315754771233
+              ],
+              "upper": {
+                "cutpoint": 0.14178919792175293,
+                "degenerate": false,
+                "groups": [
+                  "BlueFemale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -0.03920547664165497,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueFemale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeFemale"
+                  },
+                  "pp_index_value": 0.24759720265865326,
+                  "projector": [
+                    -0.1447509378194809,
+                    0.0,
+                    0.0,
+                    0.04647734388709068,
+                    0.034688133746385574
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  }
+                },
+                "pp_index_value": 0.06467167288064957,
+                "projector": [
+                  0.0,
+                  0.05726240202784538,
+                  0.025890734046697617,
+                  0.0,
+                  -0.1082192212343216
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              }
+            },
+            "pp_index_value": 0.3857959508895874,
+            "projector": [
+              0.024934561923146248,
+              0.007093554828315973,
+              0.002864912385120988,
+              0.0,
+              0.0
+            ],
+            "upper": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            }
+          }
+        },
+        "sample_indices": [
+          1,
+          2,
+          2,
+          6,
+          7,
+          9,
+          10,
+          11,
+          11,
+          13,
+          19,
+          20,
+          21,
+          21,
+          23,
+          24,
+          24,
+          25,
+          26,
+          29,
+          29,
+          29,
+          29,
+          29,
+          30,
+          31,
+          32,
+          32,
+          33,
+          33,
+          34,
+          34,
+          34,
+          35,
+          35,
+          36,
+          37,
+          39,
+          39,
+          40,
+          41,
+          41,
+          41,
+          42,
+          42,
+          42,
+          43,
+          44,
+          46,
+          49,
+          50,
+          50,
+          51,
+          51,
+          51,
+          53,
+          54,
+          54,
+          54,
+          54,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          66,
+          68,
+          68,
+          69,
+          71,
+          71,
+          71,
+          73,
+          74,
+          77,
+          77,
+          77,
+          80,
+          82,
+          83,
+          85,
+          85,
+          86,
+          87,
+          87,
+          89,
+          90,
+          90,
+          91,
+          91,
+          92,
+          93,
+          93,
+          93,
+          94,
+          95,
+          96,
+          96,
+          97,
+          103,
+          104,
+          105,
+          106,
+          106,
+          107,
+          108,
+          108,
+          109,
+          109,
+          110,
+          110,
+          112,
+          113,
+          115,
+          116,
+          116,
+          117,
+          118,
+          118,
+          118,
+          120,
+          122,
+          126,
+          127,
+          127,
+          128,
+          129,
+          130,
+          131,
+          134,
+          135,
+          136,
+          136,
+          136,
+          136,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          147,
+          147,
+          148,
+          148,
+          149,
+          149,
+          150,
+          151,
+          155,
+          155,
+          156,
+          156,
+          156,
+          157,
+          159,
+          160,
+          160,
+          161,
+          162,
+          163,
+          165,
+          165,
+          166,
+          167,
+          167,
+          167,
+          169,
+          170,
+          170,
+          171,
+          171,
+          174,
+          175,
+          176,
+          177,
+          177,
+          177,
+          177,
+          178,
+          179,
+          181,
+          182,
+          183,
+          184,
+          184,
+          185,
+          189,
+          190,
+          191,
+          191,
+          193,
+          196,
+          197,
+          197,
+          198,
+          198
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": -0.3979494571685791,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": 1.3733325004577637,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            },
+            "pp_index_value": 0.1622869223356247,
+            "projector": [
+              0.06724044680595398,
+              0.0,
+              0.0,
+              -0.005758128594607115,
+              0.026486456394195557
+            ],
+            "upper": {
+              "cutpoint": 0.4630296230316162,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              },
+              "pp_index_value": 0.6359128952026367,
+              "projector": [
+                0.0,
+                -0.0728791132569313,
+                0.0,
+                0.023416737094521523,
+                0.027746139094233513
+              ],
+              "upper": {
+                "cutpoint": -1.4827187061309814,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                },
+                "pp_index_value": 0.6225030422210693,
+                "projector": [
+                  -0.2073449045419693,
+                  0.06578057259321213,
+                  0.0,
+                  0.03697574511170387,
+                  0.0
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                }
+              }
+            }
+          },
+          "pp_index_value": 0.23517157137393951,
+          "projector": [
+            -0.006522828247398138,
+            -0.02425902709364891,
+            0.0018678372725844383,
+            0.0,
+            0.0
+          ],
+          "upper": {
+            "cutpoint": 0.5021978616714478,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.7013159990310669,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 0.3828696012496948,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": 0.9044198989868164,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  },
+                  "pp_index_value": 0.13525156676769257,
+                  "projector": [
+                    0.0,
+                    0.0,
+                    0.020122257992625237,
+                    0.02391999028623104,
+                    0.011225513182580471
+                  ],
+                  "upper": {
+                    "cutpoint": 1.5842907428741455,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueMale",
+                      "BlueFemale"
+                    ],
+                    "lower": {
+                      "cutpoint": 1.940873146057129,
+                      "degenerate": false,
+                      "groups": [
+                        "BlueMale",
+                        "BlueFemale"
+                      ],
+                      "lower": {
+                        "cutpoint": 3.0422325134277344,
+                        "degenerate": false,
+                        "groups": [
+                          "BlueMale",
+                          "BlueFemale"
+                        ],
+                        "lower": {
+                          "cutpoint": 1.7168058156967163,
+                          "degenerate": false,
+                          "groups": [
+                            "BlueMale",
+                            "BlueFemale"
+                          ],
+                          "lower": {
+                            "degenerate": false,
+                            "value": "BlueMale"
+                          },
+                          "pp_index_value": 0.5169302821159363,
+                          "projector": [
+                            0.0,
+                            0.4750233590602875,
+                            -0.027733253315091133,
+                            0.0,
+                            -0.20221814513206482
+                          ],
+                          "upper": {
+                            "degenerate": false,
+                            "value": "BlueFemale"
+                          }
+                        },
+                        "pp_index_value": 0.21967430412769318,
+                        "projector": [
+                          0.11296873539686203,
+                          0.0,
+                          0.052694715559482574,
+                          0.023450901731848717,
+                          0.0
+                        ],
+                        "upper": {
+                          "degenerate": false,
+                          "value": "BlueMale"
+                        }
+                      },
+                      "pp_index_value": 0.08205196261405945,
+                      "projector": [
+                        0.0,
+                        0.0,
+                        0.014820496551692486,
+                        0.04059818014502525,
+                        0.04663175716996193
+                      ],
+                      "upper": {
+                        "degenerate": false,
+                        "value": "BlueFemale"
+                      }
+                    },
+                    "pp_index_value": 0.0531996451318264,
+                    "projector": [
+                      0.0,
+                      0.0,
+                      0.03728136047720909,
+                      0.012803975492715836,
+                      0.0165555439889431
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "BlueMale"
+                    }
+                  }
+                },
+                "pp_index_value": 0.2022879272699356,
+                "projector": [
+                  0.044531770050525665,
+                  0.0,
+                  0.0,
+                  -0.03153923898935318,
+                  0.07072517275810242
+                ],
+                "upper": {
+                  "cutpoint": -1.6616649627685547,
+                  "degenerate": false,
+                  "groups": [
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeFemale"
+                  },
+                  "pp_index_value": 0.22399254143238068,
+                  "projector": [
+                    0.0,
+                    -0.3514302372932434,
+                    0.0,
+                    0.03083626739680767,
+                    0.08310443162918091
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  }
+                }
+              },
+              "pp_index_value": 0.13005350530147552,
+              "projector": [
+                0.03551732003688812,
+                0.0,
+                0.005280483979731798,
+                0.0026753318961709738,
+                0.0
+              ],
+              "upper": {
+                "cutpoint": 1.3925018310546875,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                },
+                "pp_index_value": 0.679838240146637,
+                "projector": [
+                  0.0,
+                  0.09094735234975815,
+                  -0.0021848008036613464,
+                  0.012258199974894524,
+                  0.0
+                ],
+                "upper": {
+                  "cutpoint": -1.4012720584869385,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  },
+                  "pp_index_value": 0.3523775339126587,
+                  "projector": [
+                    0.0,
+                    0.0,
+                    -0.02624506503343582,
+                    -0.059260621666908264,
+                    0.11296424269676208
+                  ],
+                  "upper": {
+                    "cutpoint": 3.3624684810638428,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueFemale",
+                      "OrangeMale",
+                      "OrangeFemale"
+                    ],
+                    "lower": {
+                      "degenerate": false,
+                      "value": "BlueFemale"
+                    },
+                    "pp_index_value": 0.6721965670585632,
+                    "projector": [
+                      0.2039317488670349,
+                      0.0,
+                      0.028386132791638374,
+                      -0.0067922696471214294,
+                      0.0
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "OrangeFemale"
+                    }
+                  }
+                }
+              }
+            },
+            "pp_index_value": 0.08167842775583267,
+            "projector": [
+              0.022699283435940742,
+              0.0,
+              0.004787879064679146,
+              -0.000397467432776466,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": 0.16308653354644775,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 0.09581732749938965,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                },
+                "pp_index_value": 0.2157316654920578,
+                "projector": [
+                  0.05099005252122879,
+                  0.0,
+                  -0.056332066655159,
+                  0.0,
+                  0.07885559648275375
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                }
+              },
+              "pp_index_value": 0.3930777907371521,
+              "projector": [
+                -0.04349767416715622,
+                0.14309170842170715,
+                0.0,
+                -0.02914886176586151,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              }
+            }
+          }
+        },
+        "sample_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5,
+          6,
+          8,
+          8,
+          8,
+          10,
+          11,
+          12,
+          12,
+          13,
+          13,
+          14,
+          16,
+          16,
+          25,
+          26,
+          28,
+          30,
+          30,
+          31,
+          32,
+          33,
+          33,
+          34,
+          35,
+          36,
+          36,
+          37,
+          38,
+          39,
+          40,
+          42,
+          42,
+          42,
+          43,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          48,
+          48,
+          49,
+          51,
+          51,
+          51,
+          52,
+          54,
+          56,
+          56,
+          60,
+          62,
+          63,
+          64,
+          66,
+          67,
+          67,
+          67,
+          67,
+          71,
+          71,
+          73,
+          75,
+          75,
+          75,
+          76,
+          77,
+          80,
+          80,
+          80,
+          81,
+          81,
+          81,
+          81,
+          82,
+          82,
+          82,
+          83,
+          83,
+          83,
+          85,
+          85,
+          85,
+          86,
+          87,
+          89,
+          90,
+          91,
+          91,
+          92,
+          94,
+          95,
+          98,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          107,
+          108,
+          108,
+          109,
+          109,
+          109,
+          110,
+          111,
+          112,
+          112,
+          113,
+          113,
+          115,
+          118,
+          121,
+          122,
+          124,
+          124,
+          125,
+          126,
+          127,
+          128,
+          128,
+          128,
+          129,
+          132,
+          132,
+          132,
+          132,
+          132,
+          133,
+          137,
+          137,
+          138,
+          138,
+          141,
+          141,
+          143,
+          143,
+          144,
+          146,
+          148,
+          148,
+          149,
+          150,
+          151,
+          152,
+          154,
+          154,
+          155,
+          156,
+          158,
+          160,
+          160,
+          161,
+          164,
+          164,
+          165,
+          165,
+          166,
+          166,
+          166,
+          167,
+          168,
+          169,
+          169,
+          169,
+          171,
+          174,
+          177,
+          177,
+          177,
+          180,
+          183,
+          184,
+          185,
+          185,
+          186,
+          187,
+          188,
+          188,
+          189,
+          190,
+          191,
+          191,
+          192,
+          192,
+          195,
+          196,
+          198,
+          198,
+          198,
+          199,
+          199
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": 0.36621367931365967,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": -0.2559806704521179,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 1.6152493953704834,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeMale"
+              },
+              "pp_index_value": 0.7532577514648438,
+              "projector": [
+                0.022852402180433273,
+                0.08373942226171494,
+                0.008368904702365398,
+                0.0,
+                0.0
+              ],
+              "upper": {
+                "cutpoint": 1.0960428714752197,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": 3.1130545139312744,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueFemale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeFemale"
+                  },
+                  "pp_index_value": 0.783062219619751,
+                  "projector": [
+                    -0.14010339975357056,
+                    0.0,
+                    0.0,
+                    0.10471372306346893,
+                    0.0955989733338356
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  }
+                },
+                "pp_index_value": 0.8330885171890259,
+                "projector": [
+                  0.0,
+                  -0.07803098857402802,
+                  0.0,
+                  0.038421422243118286,
+                  0.03997591882944107
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                }
+              }
+            },
+            "pp_index_value": 0.1176934540271759,
+            "projector": [
+              -0.02242008037865162,
+              0.0,
+              0.0,
+              0.011495080776512623,
+              -0.024552423506975174
+            ],
+            "upper": {
+              "cutpoint": 0.45884135365486145,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 1.3234660625457764,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": 1.6803362369537354,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  },
+                  "pp_index_value": 0.4825841188430786,
+                  "projector": [
+                    -0.00986903253942728,
+                    0.17852899432182312,
+                    0.0,
+                    0.015087001025676727,
+                    0.0
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  }
+                },
+                "pp_index_value": 0.5569721460342407,
+                "projector": [
+                  0.05949757993221283,
+                  -0.05840708315372467,
+                  0.0,
+                  0.0,
+                  0.13748811185359955
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                }
+              },
+              "pp_index_value": 0.06355912983417511,
+              "projector": [
+                0.001973141683265567,
+                0.0,
+                0.0,
+                0.01766393519937992,
+                -0.0027013656217604876
+              ],
+              "upper": {
+                "cutpoint": 1.1799538135528564,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -1.2066137790679932,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "cutpoint": -0.9100996255874634,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueFemale",
+                      "OrangeFemale"
+                    ],
+                    "lower": {
+                      "degenerate": false,
+                      "value": "OrangeFemale"
+                    },
+                    "pp_index_value": 0.7113193273544312,
+                    "projector": [
+                      0.0,
+                      0.0,
+                      0.042736027389764786,
+                      0.08613996207714081,
+                      -0.39123275876045227
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "BlueFemale"
+                    }
+                  },
+                  "pp_index_value": 0.45790642499923706,
+                  "projector": [
+                    0.012991741299629211,
+                    -0.21768340468406677,
+                    0.0388093963265419,
+                    0.0,
+                    0.0
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  }
+                },
+                "pp_index_value": 0.1866026222705841,
+                "projector": [
+                  0.0,
+                  0.0,
+                  0.009558891877532005,
+                  0.015032246708869934,
+                  0.03769301995635033
+                ],
+                "upper": {
+                  "cutpoint": 3.09277606010437,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  },
+                  "pp_index_value": 0.12197862565517426,
+                  "projector": [
+                    0.0,
+                    0.0,
+                    0.08922003954648972,
+                    0.020421134307980537,
+                    -0.060861825942993164
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  }
+                }
+              }
+            }
+          },
+          "pp_index_value": 0.19994518160820007,
+          "projector": [
+            0.018284624442458153,
+            0.0,
+            0.0021855798549950123,
+            -0.0007141254609450698,
+            0.0
+          ],
+          "upper": {
+            "cutpoint": -0.5128777027130127,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            },
+            "pp_index_value": 0.6642390489578247,
+            "projector": [
+              0.0,
+              -0.08393608778715134,
+              0.01089879684150219,
+              0.007016947027295828,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": -0.63920658826828,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "BlueMale"
+              },
+              "pp_index_value": 0.1565084606409073,
+              "projector": [
+                0.09369637072086334,
+                -0.013323568738996983,
+                0.0,
+                -0.04892340302467346,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "OrangeMale"
+              }
+            }
+          }
+        },
+        "sample_indices": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          3,
+          4,
+          5,
+          5,
+          5,
+          6,
+          7,
+          7,
+          8,
+          10,
+          11,
+          12,
+          12,
+          14,
+          15,
+          15,
+          16,
+          18,
+          18,
+          18,
+          20,
+          20,
+          24,
+          26,
+          27,
+          29,
+          29,
+          30,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          38,
+          39,
+          40,
+          42,
+          44,
+          45,
+          46,
+          48,
+          50,
+          51,
+          51,
+          52,
+          53,
+          56,
+          56,
+          56,
+          57,
+          57,
+          57,
+          60,
+          60,
+          60,
+          63,
+          63,
+          65,
+          66,
+          66,
+          66,
+          67,
+          70,
+          73,
+          74,
+          75,
+          76,
+          78,
+          79,
+          81,
+          82,
+          82,
+          83,
+          83,
+          84,
+          84,
+          84,
+          85,
+          85,
+          86,
+          89,
+          90,
+          91,
+          91,
+          91,
+          93,
+          94,
+          94,
+          98,
+          99,
+          99,
+          100,
+          101,
+          103,
+          103,
+          103,
+          104,
+          107,
+          109,
+          109,
+          109,
+          110,
+          110,
+          110,
+          111,
+          111,
+          112,
+          113,
+          113,
+          115,
+          115,
+          116,
+          116,
+          116,
+          117,
+          117,
+          118,
+          119,
+          121,
+          123,
+          124,
+          124,
+          126,
+          126,
+          128,
+          128,
+          130,
+          130,
+          131,
+          133,
+          136,
+          137,
+          138,
+          140,
+          140,
+          140,
+          141,
+          146,
+          147,
+          149,
+          149,
+          151,
+          151,
+          153,
+          153,
+          154,
+          154,
+          154,
+          155,
+          155,
+          158,
+          159,
+          159,
+          160,
+          161,
+          161,
+          162,
+          163,
+          163,
+          165,
+          165,
+          166,
+          167,
+          168,
+          170,
+          170,
+          170,
+          171,
+          173,
+          174,
+          176,
+          178,
+          184,
+          185,
+          185,
+          186,
+          186,
+          188,
+          189,
+          189,
+          189,
+          190,
+          191,
+          194,
+          195,
+          196,
+          197,
+          197,
+          197,
+          198,
+          198
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": -0.33351200819015503,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": -0.3965253233909607,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            },
+            "pp_index_value": 0.6477202773094177,
+            "projector": [
+              0.0,
+              -0.06579466164112091,
+              0.007545327302068472,
+              0.006223576609045267,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": -1.0800282955169678,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale"
+              ],
+              "lower": {
+                "cutpoint": -1.2151970863342285,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "cutpoint": -2.5258264541625977,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.4719514548778534,
+                  "projector": [
+                    0.0,
+                    -0.12046349793672562,
+                    0.0,
+                    0.029178738594055176,
+                    -0.10710790008306503
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  }
+                },
+                "pp_index_value": 0.07296068966388702,
+                "projector": [
+                  0.0051508210599422455,
+                  -0.1831870675086975,
+                  0.0,
+                  0.0,
+                  0.0687105655670166
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                }
+              },
+              "pp_index_value": 0.277678519487381,
+              "projector": [
+                -0.04334332421422005,
+                0.0,
+                0.014434108510613441,
+                0.0,
+                -0.053977787494659424
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueMale"
+              }
+            }
+          },
+          "pp_index_value": 0.27697789669036865,
+          "projector": [
+            0.0,
+            0.0024625896476209164,
+            -0.004899213556200266,
+            0.0,
+            -0.013715749606490135
+          ],
+          "upper": {
+            "cutpoint": 0.4979456067085266,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": -0.8676750063896179,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "BlueFemale"
+              },
+              "pp_index_value": 0.0766650065779686,
+              "projector": [
+                -0.04610011726617813,
+                0.0,
+                0.0,
+                0.015356370247900486,
+                -0.06509546935558319
+              ],
+              "upper": {
+                "cutpoint": 1.2370166778564453,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "cutpoint": -0.49176225066185,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  },
+                  "pp_index_value": 0.11145397275686264,
+                  "projector": [
+                    -0.08359050005674362,
+                    0.11388879269361496,
+                    -0.02942408062517643,
+                    0.0,
+                    0.0
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  }
+                },
+                "pp_index_value": 0.2704436182975769,
+                "projector": [
+                  0.030630657449364662,
+                  0.0,
+                  0.016503427177667618,
+                  0.0,
+                  0.03606574609875679
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                }
+              }
+            },
+            "pp_index_value": 0.2725923955440521,
+            "projector": [
+              0.024654585868120193,
+              -0.009606670588254929,
+              0.0,
+              0.0,
+              0.02431766502559185
+            ],
+            "upper": {
+              "cutpoint": -0.5926621556282043,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": -0.9362173080444336,
+                "degenerate": false,
+                "groups": [
+                  "BlueFemale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                },
+                "pp_index_value": 0.5104188323020935,
+                "projector": [
+                  0.09866254776716232,
+                  0.0,
+                  0.0,
+                  -0.07174568623304367,
+                  0.007846701890230179
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "OrangeFemale"
+                }
+              },
+              "pp_index_value": 0.7013245224952698,
+              "projector": [
+                0.010195250622928143,
+                -0.09281964600086212,
+                0.0,
+                0.0,
+                0.030636269599199295
+              ],
+              "upper": {
+                "cutpoint": 3.1065235137939453,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "OrangeFemale"
+                },
+                "pp_index_value": 0.3556377589702606,
+                "projector": [
+                  0.061750736087560654,
+                  0.0,
+                  0.03781554102897644,
+                  0.0,
+                  0.10909911245107651
+                ],
+                "upper": {
+                  "cutpoint": 2.511841058731079,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.7147800922393799,
+                  "projector": [
+                    -0.045371342450380325,
+                    0.0,
+                    0.024121681228280067,
+                    0.06837820261716843,
+                    0.0
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sample_indices": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          6,
+          8,
+          8,
+          11,
+          12,
+          12,
+          12,
+          14,
+          15,
+          15,
+          16,
+          17,
+          18,
+          18,
+          21,
+          22,
+          23,
+          24,
+          27,
+          28,
+          28,
+          29,
+          29,
+          30,
+          31,
+          33,
+          33,
+          34,
+          35,
+          35,
+          36,
+          36,
+          37,
+          37,
+          40,
+          41,
+          41,
+          42,
+          45,
+          45,
+          47,
+          47,
+          48,
+          49,
+          49,
+          50,
+          50,
+          51,
+          51,
+          52,
+          52,
+          53,
+          53,
+          53,
+          53,
+          55,
+          55,
+          56,
+          58,
+          58,
+          59,
+          60,
+          60,
+          62,
+          63,
+          63,
+          63,
+          64,
+          64,
+          65,
+          70,
+          70,
+          70,
+          71,
+          72,
+          75,
+          77,
+          77,
+          78,
+          81,
+          81,
+          82,
+          82,
+          85,
+          86,
+          86,
+          86,
+          86,
+          87,
+          90,
+          90,
+          91,
+          92,
+          97,
+          98,
+          101,
+          103,
+          104,
+          108,
+          110,
+          110,
+          110,
+          110,
+          111,
+          111,
+          111,
+          112,
+          112,
+          112,
+          112,
+          114,
+          114,
+          114,
+          115,
+          116,
+          117,
+          117,
+          121,
+          122,
+          123,
+          123,
+          123,
+          126,
+          127,
+          128,
+          129,
+          129,
+          130,
+          130,
+          131,
+          132,
+          134,
+          134,
+          135,
+          135,
+          137,
+          139,
+          141,
+          143,
+          144,
+          144,
+          146,
+          146,
+          148,
+          149,
+          152,
+          153,
+          153,
+          154,
+          154,
+          156,
+          156,
+          157,
+          157,
+          157,
+          158,
+          158,
+          159,
+          164,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          171,
+          172,
+          172,
+          173,
+          174,
+          175,
+          176,
+          178,
+          179,
+          181,
+          182,
+          183,
+          183,
+          183,
+          183,
+          183,
+          184,
+          185,
+          185,
+          187,
+          187,
+          189,
+          190,
+          190,
+          192,
+          194,
+          196,
+          198,
+          198,
+          199
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": 0.3543926477432251,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": -0.14755915105342865,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 1.029202938079834,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": -0.505281925201416,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -0.8953442573547363,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  },
+                  "pp_index_value": 0.29245930910110474,
+                  "projector": [
+                    0.05594750866293907,
+                    0.0,
+                    0.0,
+                    -0.05300512909889221,
+                    0.009048912674188614
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "OrangeFemale"
+                  }
+                },
+                "pp_index_value": 0.45696377754211426,
+                "projector": [
+                  0.018171610310673714,
+                  -0.0901617482304573,
+                  0.0,
+                  0.0,
+                  0.02241199091076851
+                ],
+                "upper": {
+                  "cutpoint": 1.7227051258087158,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.2716394066810608,
+                  "projector": [
+                    0.0,
+                    0.03736976906657219,
+                    0.029021602123975754,
+                    0.022026602178812027,
+                    0.0
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  }
+                }
+              },
+              "pp_index_value": 0.4380887746810913,
+              "projector": [
+                0.0,
+                0.0,
+                0.012116162106394768,
+                0.012345175258815289,
+                0.007227695547044277
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueMale"
+              }
+            },
+            "pp_index_value": 0.08478555083274841,
+            "projector": [
+              0.0,
+              0.0,
+              0.0009858721168711782,
+              0.009204764850437641,
+              -0.0405079647898674
+            ],
+            "upper": {
+              "cutpoint": 0.7502241134643555,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "BlueMale"
+              },
+              "pp_index_value": 0.10439842939376831,
+              "projector": [
+                0.0,
+                0.032911766320466995,
+                0.01239436212927103,
+                0.01493940781801939,
+                0.0
+              ],
+              "upper": {
+                "cutpoint": 0.1838746964931488,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                },
+                "pp_index_value": 0.10016655176877975,
+                "projector": [
+                  0.0,
+                  -0.09697014093399048,
+                  0.0,
+                  0.025116706266999245,
+                  0.04748259112238884
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                }
+              }
+            }
+          },
+          "pp_index_value": 0.34088969230651855,
+          "projector": [
+            0.011563371866941452,
+            0.0,
+            0.0,
+            -0.0007977141067385674,
+            0.011460595764219761
+          ],
+          "upper": {
+            "cutpoint": 0.6109716892242432,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.6506824493408203,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeMale"
+              },
+              "pp_index_value": 0.14493662118911743,
+              "projector": [
+                0.0,
+                0.03780694678425789,
+                0.053654421120882034,
+                0.0,
+                -0.1169268935918808
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueMale"
+              }
+            },
+            "pp_index_value": 0.6029376983642578,
+            "projector": [
+              -0.005711662117391825,
+              0.07898476719856262,
+              0.0,
+              -0.010113374330103397,
+              0.0
+            ],
+            "upper": {
+              "degenerate": false,
+              "value": "OrangeFemale"
+            }
+          }
+        },
+        "sample_indices": [
+          0,
+          0,
+          1,
+          3,
+          3,
+          4,
+          6,
+          7,
+          8,
+          8,
+          8,
+          8,
+          9,
+          9,
+          9,
+          10,
+          10,
+          11,
+          13,
+          13,
+          15,
+          17,
+          17,
+          18,
+          18,
+          19,
+          22,
+          25,
+          26,
+          30,
+          32,
+          33,
+          33,
+          35,
+          36,
+          36,
+          37,
+          37,
+          38,
+          38,
+          39,
+          40,
+          40,
+          40,
+          41,
+          42,
+          45,
+          47,
+          48,
+          48,
+          51,
+          51,
+          52,
+          52,
+          53,
+          54,
+          54,
+          55,
+          55,
+          55,
+          55,
+          56,
+          58,
+          61,
+          61,
+          65,
+          65,
+          65,
+          66,
+          69,
+          69,
+          70,
+          70,
+          70,
+          71,
+          71,
+          72,
+          72,
+          74,
+          75,
+          76,
+          77,
+          77,
+          78,
+          78,
+          78,
+          79,
+          81,
+          82,
+          82,
+          84,
+          84,
+          86,
+          88,
+          88,
+          90,
+          91,
+          92,
+          94,
+          96,
+          100,
+          103,
+          103,
+          103,
+          106,
+          108,
+          110,
+          110,
+          110,
+          111,
+          114,
+          114,
+          115,
+          115,
+          117,
+          117,
+          117,
+          119,
+          119,
+          119,
+          120,
+          121,
+          124,
+          124,
+          125,
+          127,
+          128,
+          128,
+          129,
+          129,
+          131,
+          132,
+          133,
+          135,
+          135,
+          136,
+          136,
+          138,
+          138,
+          138,
+          139,
+          140,
+          140,
+          143,
+          143,
+          144,
+          145,
+          146,
+          148,
+          148,
+          151,
+          152,
+          153,
+          153,
+          153,
+          154,
+          154,
+          155,
+          156,
+          157,
+          157,
+          158,
+          160,
+          161,
+          161,
+          164,
+          166,
+          169,
+          170,
+          172,
+          175,
+          176,
+          177,
+          177,
+          179,
+          179,
+          181,
+          182,
+          182,
+          183,
+          183,
+          183,
+          184,
+          185,
+          186,
+          188,
+          189,
+          189,
+          190,
+          193,
+          193,
+          194,
+          196,
+          196,
+          197,
+          198,
+          198,
+          198,
+          199,
+          199
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": 0.3430391848087311,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": 0.6317708492279053,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.25936102867126465,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 0.8554884791374207,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "cutpoint": 2.1144473552703857,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueFemale"
+                  },
+                  "pp_index_value": 0.34187015891075134,
+                  "projector": [
+                    0.16590377688407898,
+                    0.0,
+                    -0.04539165273308754,
+                    0.0,
+                    0.1859094202518463
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  }
+                },
+                "pp_index_value": 0.1758129745721817,
+                "projector": [
+                  0.0,
+                  0.03701368719339371,
+                  0.008566290140151978,
+                  0.014693721197545528,
+                  0.0
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              },
+              "pp_index_value": 0.16834408044815063,
+              "projector": [
+                0.0,
+                -0.041530806571245193,
+                0.009582800790667534,
+                0.0,
+                0.041439738124608994
+              ],
+              "upper": {
+                "cutpoint": 1.5099756717681885,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -0.07924288511276245,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "cutpoint": 1.4949407577514648,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueMale",
+                      "BlueFemale",
+                      "OrangeMale"
+                    ],
+                    "lower": {
+                      "degenerate": false,
+                      "value": "BlueMale"
+                    },
+                    "pp_index_value": 0.27291616797447205,
+                    "projector": [
+                      0.0,
+                      0.27879342436790466,
+                      0.0,
+                      -0.047819674015045166,
+                      -0.01764438860118389
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "BlueFemale"
+                    }
+                  },
+                  "pp_index_value": 0.23972682654857635,
+                  "projector": [
+                    0.03799111768603325,
+                    0.0,
+                    -0.05695560574531555,
+                    0.0,
+                    0.08159229904413223
+                  ],
+                  "upper": {
+                    "cutpoint": 0.5296437740325928,
+                    "degenerate": false,
+                    "groups": [
+                      "OrangeMale",
+                      "OrangeFemale"
+                    ],
+                    "lower": {
+                      "degenerate": false,
+                      "value": "OrangeMale"
+                    },
+                    "pp_index_value": 0.4574713408946991,
+                    "projector": [
+                      0.0,
+                      0.19316287338733673,
+                      -0.029591061174869537,
+                      0.0,
+                      -0.06285843998193741
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "OrangeFemale"
+                    }
+                  }
+                },
+                "pp_index_value": 0.3496592938899994,
+                "projector": [
+                  -0.010332751087844372,
+                  0.12955257296562195,
+                  0.0,
+                  0.0,
+                  -0.0013264090521261096
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              }
+            },
+            "pp_index_value": 0.20081976056098938,
+            "projector": [
+              0.0,
+              0.034523628652095795,
+              0.0,
+              -0.002346679335460067,
+              0.01798705942928791
+            ],
+            "upper": {
+              "cutpoint": 5.4490065574646,
+              "degenerate": false,
+              "groups": [
+                "BlueFemale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              },
+              "pp_index_value": 0.559693455696106,
+              "projector": [
+                0.0,
+                0.06727642565965652,
+                0.11890906095504761,
+                0.0,
+                0.05398506671190262
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "BlueFemale"
+              }
+            }
+          },
+          "pp_index_value": 0.21786850690841675,
+          "projector": [
+            0.0,
+            -0.003863697871565819,
+            0.004884043242782354,
+            0.0,
+            0.015094061382114887
+          ],
+          "upper": {
+            "cutpoint": -0.44023793935775757,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": -0.199524387717247,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              },
+              "pp_index_value": 0.5170961618423462,
+              "projector": [
+                0.0,
+                -0.07369717210531235,
+                0.0,
+                0.00933888927102089,
+                0.0284342672675848
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "OrangeMale"
+              }
+            },
+            "pp_index_value": 0.21340179443359375,
+            "projector": [
+              -0.046281956136226654,
+              0.0,
+              0.025235913693904877,
+              0.0,
+              -0.03419134393334389
+            ],
+            "upper": {
+              "degenerate": false,
+              "value": "BlueMale"
+            }
+          }
+        },
+        "sample_indices": [
+          1,
+          1,
+          4,
+          6,
+          8,
+          9,
+          10,
+          10,
+          12,
+          12,
+          12,
+          13,
+          14,
+          15,
+          15,
+          16,
+          16,
+          16,
+          18,
+          20,
+          21,
+          21,
+          21,
+          24,
+          25,
+          26,
+          27,
+          28,
+          31,
+          32,
+          34,
+          35,
+          35,
+          35,
+          35,
+          36,
+          37,
+          38,
+          39,
+          39,
+          41,
+          42,
+          45,
+          45,
+          46,
+          47,
+          49,
+          49,
+          49,
+          49,
+          50,
+          50,
+          50,
+          51,
+          52,
+          54,
+          54,
+          56,
+          57,
+          58,
+          59,
+          59,
+          59,
+          60,
+          61,
+          61,
+          67,
+          67,
+          67,
+          68,
+          69,
+          70,
+          70,
+          72,
+          72,
+          73,
+          73,
+          77,
+          77,
+          78,
+          79,
+          80,
+          80,
+          80,
+          81,
+          83,
+          84,
+          84,
+          86,
+          87,
+          88,
+          89,
+          92,
+          93,
+          94,
+          94,
+          95,
+          95,
+          96,
+          97,
+          100,
+          100,
+          101,
+          102,
+          103,
+          103,
+          105,
+          106,
+          106,
+          106,
+          108,
+          111,
+          111,
+          114,
+          115,
+          115,
+          117,
+          118,
+          120,
+          120,
+          120,
+          120,
+          122,
+          125,
+          126,
+          126,
+          128,
+          128,
+          129,
+          129,
+          130,
+          132,
+          132,
+          133,
+          134,
+          134,
+          136,
+          136,
+          137,
+          138,
+          138,
+          138,
+          138,
+          139,
+          139,
+          140,
+          145,
+          146,
+          148,
+          149,
+          152,
+          154,
+          154,
+          155,
+          155,
+          155,
+          156,
+          156,
+          157,
+          161,
+          161,
+          161,
+          161,
+          162,
+          162,
+          163,
+          164,
+          164,
+          164,
+          165,
+          167,
+          167,
+          169,
+          170,
+          170,
+          170,
+          171,
+          171,
+          173,
+          173,
+          173,
+          173,
+          176,
+          178,
+          180,
+          181,
+          182,
+          182,
+          184,
+          187,
+          189,
+          190,
+          191,
+          192,
+          192,
+          193,
+          194,
+          196,
+          197,
+          199
+        ]
+      },
+      {
+        "degenerate": false,
+        "root": {
+          "cutpoint": 0.48232513666152954,
+          "degenerate": false,
+          "groups": [
+            "BlueMale",
+            "BlueFemale",
+            "OrangeMale",
+            "OrangeFemale"
+          ],
+          "lower": {
+            "cutpoint": 0.5139275193214417,
+            "degenerate": false,
+            "groups": [
+              "BlueMale",
+              "BlueFemale",
+              "OrangeMale",
+              "OrangeFemale"
+            ],
+            "lower": {
+              "cutpoint": 0.12658783793449402,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "BlueFemale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": 0.4980091452598572,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "BlueFemale",
+                  "OrangeMale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "cutpoint": -1.146471381187439,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "BlueFemale",
+                    "OrangeMale",
+                    "OrangeFemale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  },
+                  "pp_index_value": 0.29071155190467834,
+                  "projector": [
+                    0.0,
+                    0.0,
+                    0.0021292187739163637,
+                    0.06045049428939819,
+                    -0.2902335226535797
+                  ],
+                  "upper": {
+                    "cutpoint": 2.1103596687316895,
+                    "degenerate": false,
+                    "groups": [
+                      "BlueMale",
+                      "BlueFemale",
+                      "OrangeMale"
+                    ],
+                    "lower": {
+                      "degenerate": false,
+                      "value": "BlueMale"
+                    },
+                    "pp_index_value": 0.24928152561187744,
+                    "projector": [
+                      0.0,
+                      0.3375292420387268,
+                      -0.0011070185573771596,
+                      0.0,
+                      -0.07361943274736404
+                    ],
+                    "upper": {
+                      "degenerate": false,
+                      "value": "BlueFemale"
+                    }
+                  }
+                },
+                "pp_index_value": 0.41011202335357666,
+                "projector": [
+                  0.01844179630279541,
+                  0.0,
+                  0.0,
+                  0.004386709071695805,
+                  0.018699638545513153
+                ],
+                "upper": {
+                  "cutpoint": -0.6298401355743408,
+                  "degenerate": false,
+                  "groups": [
+                    "BlueMale",
+                    "OrangeMale"
+                  ],
+                  "lower": {
+                    "degenerate": false,
+                    "value": "BlueMale"
+                  },
+                  "pp_index_value": 0.23025065660476685,
+                  "projector": [
+                    0.040934231132268906,
+                    -0.027918431907892227,
+                    0.0,
+                    -0.027030333876609802,
+                    0.0
+                  ],
+                  "upper": {
+                    "degenerate": false,
+                    "value": "OrangeMale"
+                  }
+                }
+              },
+              "pp_index_value": 0.18297892808914185,
+              "projector": [
+                0.0,
+                0.04578256979584694,
+                -0.008864924311637878,
+                -0.00458148680627346,
+                0.0
+              ],
+              "upper": {
+                "cutpoint": 0.044484943151474,
+                "degenerate": false,
+                "groups": [
+                  "BlueFemale",
+                  "OrangeFemale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "OrangeFemale"
+                },
+                "pp_index_value": 0.07278931885957718,
+                "projector": [
+                  0.0,
+                  0.0011047911830246449,
+                  0.0,
+                  0.024080606177449226,
+                  -0.06045413389801979
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "BlueFemale"
+                }
+              }
+            },
+            "pp_index_value": 0.12894541025161743,
+            "projector": [
+              0.019304240122437477,
+              0.0,
+              0.003956670872867107,
+              0.0005200141458772123,
+              0.0
+            ],
+            "upper": {
+              "cutpoint": 0.33187824487686157,
+              "degenerate": false,
+              "groups": [
+                "BlueMale",
+                "OrangeMale",
+                "OrangeFemale"
+              ],
+              "lower": {
+                "cutpoint": -0.09952157735824585,
+                "degenerate": false,
+                "groups": [
+                  "BlueMale",
+                  "OrangeMale"
+                ],
+                "lower": {
+                  "degenerate": false,
+                  "value": "BlueMale"
+                },
+                "pp_index_value": 0.48226678371429443,
+                "projector": [
+                  0.04305440932512283,
+                  0.0,
+                  0.0,
+                  -0.05395730957388878,
+                  0.08621994405984879
+                ],
+                "upper": {
+                  "degenerate": false,
+                  "value": "OrangeMale"
+                }
+              },
+              "pp_index_value": 0.545805037021637,
+              "projector": [
+                0.0,
+                0.15811596810817719,
+                -0.028371676802635193,
+                -0.02086559869349003,
+                0.0
+              ],
+              "upper": {
+                "degenerate": false,
+                "value": "OrangeFemale"
+              }
+            }
+          },
+          "pp_index_value": 0.24713151156902313,
+          "projector": [
+            0.005808091256767511,
+            0.021882856264710426,
+            0.0,
+            0.0,
+            0.0005815872573293746
+          ],
+          "upper": {
+            "degenerate": false,
+            "value": "OrangeFemale"
+          }
+        },
+        "sample_indices": [
+          0,
+          4,
+          4,
+          5,
+          6,
+          11,
+          12,
+          13,
+          16,
+          17,
+          17,
+          18,
+          18,
+          20,
+          23,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          27,
+          27,
+          28,
+          28,
+          29,
+          29,
+          29,
+          30,
+          30,
+          30,
+          33,
+          34,
+          35,
+          36,
+          36,
+          39,
+          40,
+          40,
+          40,
+          40,
+          41,
+          43,
+          45,
+          45,
+          46,
+          47,
+          47,
+          48,
+          49,
+          50,
+          52,
+          52,
+          53,
+          54,
+          55,
+          57,
+          59,
+          59,
+          60,
+          60,
+          61,
+          61,
+          62,
+          62,
+          62,
+          66,
+          67,
+          68,
+          70,
+          70,
+          72,
+          74,
+          76,
+          79,
+          79,
+          79,
+          80,
+          82,
+          83,
+          84,
+          85,
+          86,
+          86,
+          86,
+          88,
+          90,
+          90,
+          93,
+          93,
+          94,
+          94,
+          95,
+          95,
+          95,
+          95,
+          97,
+          97,
+          98,
+          98,
+          100,
+          101,
+          101,
+          102,
+          103,
+          103,
+          104,
+          109,
+          109,
+          110,
+          110,
+          110,
+          112,
+          113,
+          115,
+          116,
+          116,
+          117,
+          118,
+          119,
+          119,
+          120,
+          120,
+          120,
+          121,
+          123,
+          124,
+          126,
+          127,
+          127,
+          128,
+          129,
+          130,
+          131,
+          131,
+          131,
+          133,
+          137,
+          137,
+          137,
+          138,
+          139,
+          139,
+          140,
+          143,
+          144,
+          145,
+          148,
+          148,
+          148,
+          151,
+          154,
+          154,
+          155,
+          155,
+          155,
+          155,
+          155,
+          156,
+          158,
+          158,
+          160,
+          160,
+          161,
+          163,
+          164,
+          164,
+          166,
+          166,
+          169,
+          169,
+          174,
+          174,
+          179,
+          180,
+          181,
+          182,
+          182,
+          183,
+          185,
+          185,
+          187,
+          188,
+          190,
+          191,
+          192,
+          193,
+          193,
+          194,
+          194,
+          195,
+          195,
+          196,
+          196,
+          196,
+          196,
+          197,
+          197,
+          197,
+          199
+        ]
+      }
+    ]
+  },
+  "model_type": "forest",
+  "oob_metrics": {
+    "confusion_matrix": {
+      "group_errors": [
+        0.21276596188545227,
+        0.2448979616165161,
+        0.1875,
+        0.18000000715255737
+      ],
+      "labels": [
+        "BlueMale",
+        "BlueFemale",
+        "OrangeMale",
+        "OrangeFemale"
+      ],
+      "matrix": [
+        [
+          37,
+          6,
+          3,
+          1
+        ],
+        [
+          6,
+          37,
+          0,
+          6
+        ],
+        [
+          5,
+          2,
+          39,
+          2
+        ],
+        [
+          3,
+          4,
+          2,
+          41
+        ]
+      ]
+    },
+    "error_rate": 0.20618557929992676
+  },
+  "predictions": [
+    "BlueMale",
+    "BlueFemale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "OrangeMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueMale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "BlueFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "BlueMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeMale",
+    "OrangeFemale",
+    "BlueMale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale",
+    "OrangeFemale"
+  ],
+  "training_metrics": {
+    "confusion_matrix": {
+      "group_errors": [
+        0.03999999910593033,
+        0.10000000149011612,
+        0.019999999552965164,
+        0.019999999552965164
+      ],
+      "labels": [
+        "BlueMale",
+        "BlueFemale",
+        "OrangeMale",
+        "OrangeFemale"
+      ],
+      "matrix": [
+        [
+          48,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          45,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          49,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          49
+        ]
+      ]
+    },
+    "error_rate": 0.04500001668930054
+  },
+  "variable_importance": {
+    "permuted": [
+      0.21840564906597137,
+      0.3100655674934387,
+      0.14795054495334625,
+      0.18809853494167328,
+      0.2502472400665283
+    ],
+    "projections": [
+      0.5012491941452026,
+      0.6709367036819458,
+      0.45329970121383667,
+      0.5769191980361938,
+      0.7276073098182678
+    ],
+    "scale": [
+      3.4953248500823975,
+      2.5733399391174316,
+      7.118982791900635,
+      7.871955394744873,
+      3.424772262573242
+    ],
+    "weighted_projections": [
+      0.12651416659355164,
+      0.1661587506532669,
+      0.09384012222290039,
+      0.14076824486255646,
+      0.15942206978797913
+    ]
+  },
+  "vote_proportions": [
+    [
+      0.5,
+      0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.4000000059604645,
+      0.6000000238418579,
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.0,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.0,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.6000000238418579,
+      0.30000001192092896,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.699999988079071,
+      0.10000000149011612,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.699999988079071,
+      0.20000000298023224,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.699999988079071,
+      0.20000000298023224,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.699999988079071,
+      0.0,
+      0.20000000298023224,
+      0.10000000149011612
+    ],
+    [
+      0.8999999761581421,
+      0.10000000149011612,
+      0.0,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.30000001192092896,
+      0.10000000149011612,
+      0.6000000238418579,
+      0.0
+    ],
+    [
+      0.6000000238418579,
+      0.20000000298023224,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.6000000238418579,
+      0.20000000298023224,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.5,
+      0.10000000149011612,
+      0.4000000059604645,
+      0.0
+    ],
+    [
+      0.6000000238418579,
+      0.20000000298023224,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.6000000238418579,
+      0.20000000298023224,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.5,
+      0.30000001192092896,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.6000000238418579,
+      0.20000000298023224,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.699999988079071,
+      0.20000000298023224,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.0,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.6000000238418579,
+      0.0,
+      0.0,
+      0.4000000059604645
+    ],
+    [
+      0.800000011920929,
+      0.0,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.0,
+      0.10000000149011612,
+      0.10000000149011612
+    ],
+    [
+      0.800000011920929,
+      0.0,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.699999988079071,
+      0.0,
+      0.30000001192092896,
+      0.0
+    ],
+    [
+      0.800000011920929,
+      0.0,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.5,
+      0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.8999999761581421,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.800000011920929,
+      0.10000000149011612,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.800000011920929,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.800000011920929,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.699999988079071,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.20000000298023224,
+      0.699999988079071,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.699999988079071,
+      0.0,
+      0.30000001192092896
+    ],
+    [
+      0.0,
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.699999988079071,
+      0.0,
+      0.30000001192092896
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.800000011920929,
+      0.0,
+      0.0
+    ],
+    [
+      0.30000001192092896,
+      0.699999988079071,
+      0.0,
+      0.0
+    ],
+    [
+      0.30000001192092896,
+      0.699999988079071,
+      0.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.8999999761581421,
+      0.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.800000011920929,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.10000000149011612,
+      0.8999999761581421,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.800000011920929,
+      0.0,
+      0.20000000298023224
+    ],
+    [
+      0.0,
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.10000000149011612,
+      0.8999999761581421,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.8999999761581421,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.8999999761581421,
+      0.0,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.8999999761581421,
+      0.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.699999988079071,
+      0.10000000149011612,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.800000011920929,
+      0.0,
+      0.20000000298023224
+    ],
+    [
+      0.10000000149011612,
+      0.699999988079071,
+      0.10000000149011612,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.6000000238418579,
+      0.0,
+      0.4000000059604645
+    ],
+    [
+      0.0,
+      0.699999988079071,
+      0.0,
+      0.30000001192092896
+    ],
+    [
+      0.10000000149011612,
+      0.4000000059604645,
+      0.20000000298023224,
+      0.30000001192092896
+    ],
+    [
+      0.20000000298023224,
+      0.30000001192092896,
+      0.0,
+      0.5
+    ],
+    [
+      0.10000000149011612,
+      0.20000000298023224,
+      0.0,
+      0.699999988079071
+    ],
+    [
+      0.10000000149011612,
+      0.20000000298023224,
+      0.0,
+      0.699999988079071
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.6000000238418579,
+      0.20000000298023224,
+      0.20000000298023224,
+      0.0
+    ],
+    [
+      0.4000000059604645,
+      0.10000000149011612,
+      0.5,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.20000000298023224,
+      0.5,
+      0.10000000149011612
+    ],
+    [
+      0.30000001192092896,
+      0.0,
+      0.699999988079071,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.10000000149011612,
+      0.800000011920929,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.10000000149011612,
+      0.699999988079071,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.0,
+      0.6000000238418579,
+      0.20000000298023224
+    ],
+    [
+      0.20000000298023224,
+      0.0,
+      0.5,
+      0.30000001192092896
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.699999988079071,
+      0.20000000298023224
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.800000011920929,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.0,
+      0.800000011920929,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.8999999761581421,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.699999988079071,
+      0.20000000298023224
+    ],
+    [
+      0.0,
+      0.0,
+      0.8999999761581421,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.30000001192092896,
+      0.0,
+      0.699999988079071,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.0,
+      0.800000011920929,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.0,
+      0.800000011920929,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.20000000298023224,
+      0.0,
+      0.800000011920929,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.800000011920929,
+      0.10000000149011612
+    ],
+    [
+      0.0,
+      0.0,
+      0.800000011920929,
+      0.20000000298023224
+    ],
+    [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.8999999761581421,
+      0.10000000149011612
+    ],
+    [
+      0.20000000298023224,
+      0.20000000298023224,
+      0.20000000298023224,
+      0.4000000059604645
+    ],
+    [
+      0.30000001192092896,
+      0.10000000149011612,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    [
+      0.30000001192092896,
+      0.10000000149011612,
+      0.20000000298023224,
+      0.4000000059604645
+    ],
+    [
+      0.0,
+      0.30000001192092896,
+      0.0,
+      0.699999988079071
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.20000000298023224,
+      0.699999988079071
+    ],
+    [
+      0.0,
+      0.20000000298023224,
+      0.0,
+      0.800000011920929
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.800000011920929
+    ],
+    [
+      0.0,
+      0.20000000298023224,
+      0.0,
+      0.800000011920929
+    ],
+    [
+      0.0,
+      0.20000000298023224,
+      0.0,
+      0.800000011920929
+    ],
+    [
+      0.10000000149011612,
+      0.0,
+      0.30000001192092896,
+      0.6000000238418579
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.0,
+      0.10000000149011612,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.800000011920929
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.10000000149011612,
+      0.800000011920929
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.20000000298023224,
+      0.699999988079071
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.10000000149011612,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.10000000149011612,
+      0.0,
+      0.8999999761581421
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

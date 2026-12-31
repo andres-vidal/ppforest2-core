@@ -50,22 +50,15 @@ namespace ppforest2 {
      * Dispatches to `ClassificationTree::train` or `RegressionTree::train`
      * based on `training_spec.mode`. Creates an RNG from the spec's seed.
      *
-     * `x` and `y` are taken by mutable reference because some strategies —
-     * notably `ByCutpoint` for regression — permute rows in place during
-     * training. Classification training does not mutate them, so the
-     * classification path pays no cost for this signature. The alternative
-     * (const-correct public API + defensive copy at the regression dispatch)
-     * would force a full-matrix copy per single-tree regression call, which
-     * is a real cost the library shouldn't absorb when the natural callers
-     * (R bindings, CLI) discard the data right after training anyway.
-     * Callers who need to preserve the original row order must copy before
-     * calling.
+     * `x` and `y` are taken by mutable reference because the `ByCutpoint`
+     * and `ByObservation` grouping strategies permute their rows in place
+     * during training. Callers who need the original row order must copy
+     * before calling, as `Model::train` does.
      *
      * @param spec  Training specification (strategies + mode).
-     * @param x     Feature matrix (n × p). May be permuted during regression training.
+     * @param x     Feature matrix (n × p). Its rows may be permuted.
      * @param y     Response vector (n) — integer labels for classification,
-     *              continuous response for regression. May be permuted during
-     *              regression training.
+     *              continuous response for regression. Permuted with `x`.
      * @return      Trained tree as a polymorphic pointer.
      */
     static Ptr train(TrainingSpec const& spec, types::FeatureMatrix& x, types::OutcomeVector& y);
@@ -103,16 +96,12 @@ namespace ppforest2 {
      * implementation used by `ClassificationTree::train` and
      * `RegressionTree::train`.
      *
-     * `x` and `y` are mutable: regression's `ByCutpoint` grouping strategy
-     * reorders rows in place. Classification doesn't mutate either — the
-     * reference is still non-const to keep the signature uniform across
-     * modes and avoid the "aliased mutable vs immutable view" smell of
-     * the prior pointer-based design.
+     * `x` and `y` are mutable: the `ByCutpoint` and `ByObservation` grouping
+     * strategies reorder their rows in place.
      *
      * @param spec       Training specification (strategies + mode).
-     * @param x          Feature matrix. Mutated by regression's in-place
-     *                   row reorder; untouched by classification.
-     * @param y          Response vector. Same mutation contract as `x`.
+     * @param x          Feature matrix. Its rows may be reordered.
+     * @param y          Response vector. Reordered with `x`.
      * @param y_part  Initial group partition for the root node.
      * @param rng        Random number generator (tree-local).
      * @return           Root `TreeNode` of the constructed tree.

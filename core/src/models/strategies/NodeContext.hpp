@@ -21,10 +21,9 @@ namespace ppforest2 {
     /**
      * @brief Full feature matrix.
      *
-     * Non-const because regression's `ByCutpoint` grouping strategy
-     * reorders rows in place within each node's range. Classification
-     * strategies only read — there's no mode-specific subtype, so the
-     * const promise lives at the strategy level, not in the context.
+     * Non-const because the `ByCutpoint` and `ByObservation` grouping
+     * strategies reorder rows in place within each node's range. Every
+     * other strategy only reads it.
      */
     types::FeatureMatrix& x;
     /** @brief Original G-group partition for this node. */
@@ -49,8 +48,8 @@ namespace ppforest2 {
      * @brief Raw response vector whose row order matches `x`.
      *
      * Regression strategies (`MeanResponse` leaf, `MinVariance` stop,
-     * `ByCutpoint` grouping) read or reorder it; classification
-     * strategies ignore it. Non-const for the same reason as `x`.
+     * `ByCutpoint` grouping) read it. The grouping strategies that
+     * reorder `x` reorder it too, so it is non-const for the same reason.
      */
     types::OutcomeVector& y_vec;
 
