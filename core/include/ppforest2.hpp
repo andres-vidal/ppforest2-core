@@ -35,6 +35,8 @@
 #include "models/strategies/leaf/LeafStrategy.hpp"
 #include "models/strategies/leaf/MajorityVote.hpp"
 
+#include "models/strategies/custom/Custom.hpp"
+
 #include "stats/Stats.hpp"
 #include "serialization/Json.hpp"
 

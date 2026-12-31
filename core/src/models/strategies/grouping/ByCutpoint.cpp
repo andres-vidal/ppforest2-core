@@ -1,75 +1,16 @@
 #include "models/strategies/grouping/ByCutpoint.hpp"
 
 #include "models/strategies/NodeContext.hpp"
-#include "utils/RangeVector.hpp"
+#include "models/strategies/grouping/Sides.hpp"
 #include "utils/Invariant.hpp"
 #include "utils/JsonReader.hpp"
 
-#include <algorithm>
 #include <nlohmann/json.hpp>
 
 using namespace ppforest2::types;
 using namespace ppforest2::stats;
 
 namespace ppforest2::grouping {
-
-  namespace {
-    /**
-     * @brief Partition rows in [start, end] by projected value vs cutpoint.
-     *
-     * Reorders x and continuous_y in place so that rows with projected
-     * value < cutpoint come first. Returns the index of the first right-child
-     * row (i.e., left child owns [start, mid-1], right owns [mid, end]).
-     *
-     * Uses `std::stable_partition`, so the relative order within each side
-     * is preserved. When the input range is ascending in `continuous_y`
-     * (the contract for ByCutpoint), each child's range is still ascending
-     * after this call — no follow-up sort is needed before `range_partition`.
-     */
-    int partition_by_cutpoint(
-        FeatureMatrix& x,
-        OutcomeVector& continuous_y,
-        pp::Projector const& projector,
-        Feature cutpoint,
-        int start,
-        int end
-    ) {
-      int const n = end - start + 1;
-
-      // 1. Project the node's rows onto the 1-D cutpoint axis.
-      FeatureVector const p = x.middleRows(start, n) * projector;
-
-      // 2. Stable index permutation: left-of-cutpoint rows first.
-      std::vector<int> perm = utils::range_vector(n);
-      auto const pivot      = std::stable_partition(perm.begin(), perm.end(), [&](int i) { return p(i) < cutpoint; });
-
-      // 3. Apply the permutation to x and continuous_y in place.
-      x.middleRows(start, n)         = x.middleRows(start, n)(perm, Eigen::indexing::all).eval();
-      continuous_y.segment(start, n) = continuous_y.segment(start, n)(perm).eval();
-
-      return start + static_cast<int>(std::distance(perm.begin(), pivot));
-    }
-
-    /**
-     * @brief Partition rows [start, end] for the next projection pursuit step.
-     *
-     * With at least 2 rows, splits them at the median into 2 groups: group 0
-     * gets the first half, group 1 the second half. Assumes the rows are
-     * already sorted by continuous_y within the range. With fewer than 2
-     * rows, returns a single group, which the stop rule turns into a leaf.
-     */
-    GroupPartition range_partition(int start, int end) {
-      int const n = end - start + 1;
-
-      if (n < 2) {
-        return GroupPartition(start, end);
-      }
-
-      return GroupPartition(start, end).bisect(start + n / 2);
-    }
-  }
-
-
   nlohmann::json ByCutpoint::to_json() const {
     return {{"name", "by_cutpoint"}};
   }
@@ -78,43 +19,22 @@ namespace ppforest2::grouping {
     return range_partition(0, static_cast<int>(y.size()) - 1);
   }
 
-
   void ByCutpoint::compute(NodeContext& ctx, stats::RNG& /*rng*/) const {
     invariant(ctx.projector.has_value(), "ByCutpoint requires projector on NodeContext");
     invariant(ctx.cutpoint.has_value(), "ByCutpoint requires cutpoint on NodeContext");
 
-    auto lower = ctx.lower_group.value();
-    auto upper = ctx.upper_group.value();
+    // The node owns a contiguous range of rows.
+    FeatureVector const projected =
+        ctx.x.middleRows(ctx.y.group_start(ctx.y.first_group()), ctx.y.total_size()) * ctx.projector.value();
 
-    auto const& y_part = ctx.active_partition();
+    Sides sides;
+    sides.reserve(static_cast<std::size_t>(projected.size()));
 
-    // Get the contiguous range this node owns.
-    int const node_start = std::min(y_part.group_start(lower), y_part.group_start(upper));
-    int const node_end   = std::max(y_part.group_end(lower), y_part.group_end(upper));
-
-    // 1. Partition by cutpoint: left-bound rows first.
-    int const mid =
-        partition_by_cutpoint(ctx.x, ctx.y_vec, ctx.projector.value(), ctx.cutpoint.value(), node_start, node_end);
-
-    int const left_n  = mid - node_start;
-    int const right_n = node_end - mid + 1;
-
-    // Edge case: all observations go to one side of the cutpoint. Write
-    // identical partitions of the whole range for both children; the
-    // no-progress check in Grouping::split detects this and aborts the node.
-    if (left_n == 0 || right_n == 0) {
-      GroupPartition const whole = range_partition(node_start, node_end);
-      ctx.lower_y_part.emplace(whole);
-      ctx.upper_y_part.emplace(whole);
-      return;
+    for (Feature const value : projected) {
+      sides.push_back(value < ctx.cutpoint.value() ? LOWER : UPPER);
     }
 
-    // 2. Partition each child for its own projection pursuit step.
-    // `partition_by_cutpoint` uses `std::stable_partition`, so each child's
-    // range is still ascending in `continuous_y` (the parent range was, by
-    // contract).
-    ctx.lower_y_part.emplace(range_partition(node_start, mid - 1));
-    ctx.upper_y_part.emplace(range_partition(mid, node_end));
+    split_range(ctx, sides);
   }
 
   Grouping::Ptr by_cutpoint() {

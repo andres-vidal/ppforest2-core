@@ -1,9 +1,14 @@
 #pragma once
 
+#include "models/TreeLeaf.hpp"
 #include "models/strategies/leaf/LeafStrategy.hpp"
 #include "models/strategies/Strategy.hpp"
+#include "stats/GroupPartition.hpp"
 
 namespace ppforest2::leaf {
+  /** @brief Number of observations of each group in @p y. */
+  TreeLeaf::GroupCounts count_groups(stats::GroupPartition const& y);
+
   /**
    * @brief Leaf creation by majority vote.
    *

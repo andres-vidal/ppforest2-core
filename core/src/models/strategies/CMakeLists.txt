@@ -23,6 +23,7 @@ add_library(ppforest2-strategies STATIC
   binarize/Disabled.cpp
   binarize/LargestGap.cpp
   binarize/None.cpp
+  custom/Custom.cpp
   cutpoint/BetweenCenters.cpp
   cutpoint/Cutpoint.cpp
   cutpoint/MinEntropy.cpp
@@ -30,6 +31,7 @@ add_library(ppforest2-strategies STATIC
   grouping/ByLabel.cpp
   grouping/ByObservation.cpp
   grouping/Grouping.cpp
+  grouping/Sides.cpp
   leaf/MajorityVote.cpp
   leaf/MeanResponse.cpp
   pp/PDA.cpp
