@@ -13,6 +13,8 @@
 #include <Eigen/Dense>
 
 #include "models/Evaluation.hpp"
+#include "stats/ConfusionMatrix.hpp"
+#include "stats/Metrics.hpp"
 #include "stats/Simulation.hpp"
 #include "io/Presentation.hpp"
 #include "utils/System.hpp"
@@ -249,6 +251,7 @@ namespace ppforest2::cli {
       std::vector<long long> times;
       std::vector<double> tr_errors;
       std::vector<double> te_errors;
+      std::vector<double> te_balanced_errors;
 
       for (int i = 0; i < tracker.max_iters; ++i) {
         out.progress(i, tracker.max_iters);
@@ -260,7 +263,16 @@ namespace ppforest2::cli {
 
         times.push_back(train_result.duration);
         tr_errors.push_back(error(*train_result.model, tr_x, tr_y));
-        te_errors.push_back(error(*train_result.model, te_x, te_y));
+
+        OutcomeVector const te_predictions = train_result.model->predict(te_x);
+
+        if (is_regression(*train_result.model)) {
+          te_errors.push_back(ppforest2::stats::mse(te_predictions, te_y));
+        } else {
+          ConfusionMatrix const cm(te_predictions.cast<GroupId>(), te_y.cast<GroupId>());
+          te_errors.push_back(ppforest2::stats::error_rate(te_predictions, te_y));
+          te_balanced_errors.push_back(static_cast<double>(cm.balanced_error()));
+        }
 
         out.progress(i + 1, tracker.max_iters);
 
@@ -274,9 +286,10 @@ namespace ppforest2::cli {
       tracker.print_result(out, static_cast<int>(times.size()));
 
       io::ModelStats stats;
-      stats.tr_times = as_vector(times);
-      stats.tr_error = as_vector(tr_errors);
-      stats.te_error = as_vector(te_errors);
+      stats.tr_times          = as_vector(times);
+      stats.tr_error          = as_vector(tr_errors);
+      stats.te_error          = as_vector(te_errors);
+      stats.te_balanced_error = as_vector(te_balanced_errors);
 
       return stats;
     }

@@ -173,6 +173,38 @@ TEST(ConfusionMatrix, ErrorGeneric) {
 }
 
 // ---------------------------------------------------------------------------
+// Balanced error — balanced_error()
+// ---------------------------------------------------------------------------
+
+/* Always predicting the large group: 25% error, but one of two groups all wrong. */
+TEST(ConfusionMatrix, BalancedErrorWeighsGroupsEqually) {
+  GroupIdVector actual      = VEC(GroupId, 0, 0, 0, 0, 0, 0, 1, 1);
+  GroupIdVector predictions = VEC(GroupId, 0, 0, 0, 0, 0, 0, 0, 0);
+
+  ConfusionMatrix const cm(predictions, actual);
+
+  EXPECT_FLOAT_EQ(cm.error(), 0.25F);
+  EXPECT_FLOAT_EQ(cm.balanced_error(), 0.5F);
+}
+
+TEST(ConfusionMatrix, BalancedErrorEqualsErrorForGroupsOfEqualSize) {
+  GroupIdVector actual      = VEC(GroupId, 0, 0, 1, 1);
+  GroupIdVector predictions = VEC(GroupId, 0, 1, 1, 1);
+
+  ConfusionMatrix const cm(predictions, actual);
+
+  EXPECT_FLOAT_EQ(cm.balanced_error(), cm.error());
+}
+
+/* Group 2 is predicted but never observed: it has no error rate to average. */
+TEST(ConfusionMatrix, BalancedErrorSkipsGroupsWithoutObservations) {
+  GroupIdVector actual      = VEC(GroupId, 0, 0, 1, 1);
+  GroupIdVector predictions = VEC(GroupId, 0, 2, 1, 1);
+
+  EXPECT_FLOAT_EQ(ConfusionMatrix(predictions, actual).balanced_error(), 0.25F);
+}
+
+// ---------------------------------------------------------------------------
 // Per-group error rates — group_errors()
 // ---------------------------------------------------------------------------
 

@@ -38,6 +38,12 @@ namespace ppforest2::io {
         {"Test Err", 10, Align::right},
     };
 
+    auto const balanced_error = stats.mean_te_balanced_error();
+
+    if (balanced_error) {
+      columns.push_back({"Bal. Err", 10, Align::right});
+    }
+
     if (stats.peak_rss_bytes >= 0) {
       columns.push_back({"Peak RSS", 10, Align::right});
     }
@@ -65,6 +71,10 @@ namespace ppforest2::io {
         tr_err,
         te_err,
     };
+
+    if (balanced_error) {
+      cells.push_back(fmt::format("{:.2f}%", *balanced_error * 100));
+    }
 
     if (stats.peak_rss_bytes >= 0) {
       double mb = static_cast<double>(stats.peak_rss_bytes) / (1024.0 * 1024.0);

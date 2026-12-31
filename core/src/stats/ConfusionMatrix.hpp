@@ -33,6 +33,7 @@ namespace ppforest2::stats {
    *
    *   float err = cm.error();                  // overall error rate
    *   auto per_class = cm.group_errors();      // per-group error rates
+   *   float balanced = cm.balanced_error();    // mean of the per-group error rates
    * @endcode
    */
   struct ConfusionMatrix {
@@ -61,5 +62,14 @@ namespace ppforest2::stats {
      * @return The proportion of misclassified samples.
      */
     float error() const;
+
+    /**
+     * @brief Compute the balanced error: the mean of the per-group error rates.
+     *
+     * Every group weighs the same whatever its size, so errors in small
+     * groups are not hidden by the large ones. Groups that were predicted
+     * but have no actual observations do not count.
+     */
+    float balanced_error() const;
   };
 }

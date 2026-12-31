@@ -21,6 +21,10 @@ namespace ppforest2::io {
         {"mean_test_error", mean_te_error},
     };
 
+    if (mean_te_balanced_error) {
+      j["mean_test_balanced_error"] = *mean_te_balanced_error;
+    }
+
     if (!data_path.empty()) {
       j["data"] = data_path;
     }
@@ -56,25 +60,27 @@ namespace ppforest2::io {
       , std_time_ms(j.value("std_time_ms", 0.0))
       , mean_tr_error(j.value("mean_train_error", 0.0))
       , mean_te_error(j.value("mean_test_error", 0.0))
+      , mean_te_balanced_error(j.value("mean_test_balanced_error", std::optional<double>{}))
       , peak_rss_bytes(j.value("peak_rss_bytes", std::optional<long>{}))
       , peak_rss_mb(j.value("peak_rss_mb", std::optional<double>{})) {}
 
   EvaluateResult ModelStats::summarize() const {
     EvaluateResult r;
-    r.data_path     = data_path;
-    r.mode          = mode;
-    r.n             = n;
-    r.p             = p;
-    r.g             = g;
-    r.size          = size;
-    r.n_vars        = n_vars;
-    r.p_vars        = p_vars;
-    r.train_ratio   = train_ratio;
-    r.runs          = static_cast<int>(tr_times.size());
-    r.mean_time_ms  = mean_time();
-    r.std_time_ms   = std_time();
-    r.mean_tr_error = mean_tr_error();
-    r.mean_te_error = mean_te_error();
+    r.data_path              = data_path;
+    r.mode                   = mode;
+    r.n                      = n;
+    r.p                      = p;
+    r.g                      = g;
+    r.size                   = size;
+    r.n_vars                 = n_vars;
+    r.p_vars                 = p_vars;
+    r.train_ratio            = train_ratio;
+    r.runs                   = static_cast<int>(tr_times.size());
+    r.mean_time_ms           = mean_time();
+    r.std_time_ms            = std_time();
+    r.mean_tr_error          = mean_tr_error();
+    r.mean_te_error          = mean_te_error();
+    r.mean_te_balanced_error = mean_te_balanced_error();
 
     if (peak_rss_bytes >= 0) {
       r.peak_rss_bytes = peak_rss_bytes;
@@ -91,9 +97,23 @@ namespace ppforest2::io {
     j["std_train_error"] = std_tr_error();
     j["std_test_error"]  = std_te_error();
 
+    bool const has_balanced_error = te_balanced_error.size() > 0;
+
+    if (has_balanced_error) {
+      j["std_test_balanced_error"] = stats::sd(te_balanced_error);
+    }
+
     nlohmann::json iterations = nlohmann::json::array();
     for (int i = 0; i < tr_times.size(); ++i) {
-      iterations.push_back({{"train_time_ms", tr_times[i]}, {"train_error", tr_error[i]}, {"test_error", te_error[i]}});
+      nlohmann::json iteration = {
+          {"train_time_ms", tr_times[i]}, {"train_error", tr_error[i]}, {"test_error", te_error[i]}
+      };
+
+      if (has_balanced_error) {
+        iteration["test_balanced_error"] = te_balanced_error[i];
+      }
+
+      iterations.push_back(iteration);
     }
 
     j["iterations"] = iterations;

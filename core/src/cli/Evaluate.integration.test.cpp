@@ -138,6 +138,30 @@ TEST(CLIEvaluate, EvaluateOutputHasIterationsArray) {
   EXPECT_TRUE(j["iterations"][0].contains("test_error"));
 }
 
+TEST(CLIEvaluate, BalancedErrorOnlyForClassification) {
+  TempFile const classification;
+  classification.clear();
+  ASSERT_EQ(run_ppforest2("-q evaluate -d " + CRAB_CSV + " -n 5 -r 0 -i 2 -o " + classification.path()).exit_code, 0);
+
+  auto const j = json::parse(classification.read());
+  EXPECT_TRUE(j.contains("mean_test_balanced_error"));
+  EXPECT_TRUE(j.contains("std_test_balanced_error"));
+  EXPECT_TRUE(j["iterations"][0].contains("test_balanced_error"));
+
+  TempFile const regression;
+  regression.clear();
+  ASSERT_EQ(
+      run_ppforest2("-q evaluate --mode regression -d " + MTCARS_CSV + " -n 5 -r 0 -i 2 -o " + regression.path())
+          .exit_code,
+      0
+  );
+
+  auto const r = json::parse(regression.read());
+  EXPECT_TRUE(r.contains("mean_test_error"));
+  EXPECT_FALSE(r.contains("mean_test_balanced_error"));
+  EXPECT_FALSE(r["iterations"][0].contains("test_balanced_error"));
+}
+
 /* Multiple iterations (-i 3) produce matching array size. */
 TEST(CLIEvaluate, EvaluateMultipleIterationsArray) {
   TempFile const output;
