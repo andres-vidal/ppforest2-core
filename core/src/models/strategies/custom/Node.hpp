@@ -14,6 +14,26 @@
  * the standard library, so the function can be compiled outside ppforest2.
  */
 namespace ppforest2::custom {
+  /**
+   * @brief Version of this header, for code compiled apart from ppforest2.
+   *
+   * Increase it when `Node`, `Projection` or a function type changes, so that
+   * a function compiled against another version can be rejected.
+   */
+  constexpr int INTERFACE_VERSION = 1;
+
+  /**
+   * @brief How Eigen allocates memory here: 0 for plain `malloc`, otherwise its alignment.
+   *
+   * It depends on the compiler options, such as `-march=native`. Matrices
+   * cannot cross between code compiled with different values.
+   */
+#if EIGEN_DEFAULT_ALIGN_BYTES == 0 || EIGEN_MALLOC_ALREADY_ALIGNED
+  constexpr int EIGEN_ALLOCATION = 0;
+#else
+  constexpr int EIGEN_ALLOCATION = EIGEN_DEFAULT_ALIGN_BYTES;
+#endif
+
   /** @brief Child of a split an observation or a group goes to. */
   constexpr int LOWER = 0;
   constexpr int UPPER = 1;
