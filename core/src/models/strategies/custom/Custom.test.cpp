@@ -479,6 +479,18 @@ TEST_F(CustomStrategies, ErrorOfTheFunctionNamesTheStrategy) {
   EXPECT_EQ(error_of([&] { train(spec, "iris"); }), "Custom strategy 'throws' failed: no luck");
 }
 
+TEST_F(CustomStrategies, ForestStopsAtTheFirstError) {
+  int calls = 0;
+  CustomProjectionPursuit::define("count", [&calls](Node const&) -> Projection {
+    ++calls;
+    throw std::runtime_error("call " + std::to_string(calls));
+  });
+
+  json const spec = {{"pp", spec_of("count")}, {"threads", 1}};
+  EXPECT_EQ(error_of([&] { train(spec, "iris"); }), "Custom strategy 'count' failed: call 1");
+  EXPECT_EQ(calls, 1);
+}
+
 TEST_F(CustomStrategies, UndefinedFunctionFailsOnlyWhenTraining) {
   json const spec = {{"pp", spec_of("nobody")}};
   EXPECT_NO_THROW(TrainingSpec::from_json(spec));

@@ -5,6 +5,7 @@
 #include "models/RegressionForest.hpp"
 #include "utils/Invariant.hpp"
 
+#include <atomic>
 #include <cstdint>
 #include <exception>
 
@@ -16,6 +17,12 @@ using namespace ppforest2::stats;
 using namespace ppforest2::types;
 
 namespace ppforest2 {
+  namespace {
+    void keep_lowest(std::atomic<std::uint64_t>& lowest, std::uint64_t value) {
+      std::uint64_t current = lowest;
+      while (value < current && !lowest.compare_exchange_weak(current, value)) {}
+    }
+  }
 
   void Forest::build_trees(TrainTree const& train_tree) {
     invariant(this->training_spec != nullptr, "Forest::build_trees: must have training spec");
@@ -33,11 +40,18 @@ namespace ppforest2 {
 
     std::vector<BaggedTree::Ptr> bags(size);
     std::vector<std::exception_ptr> errors(size);
+    std::atomic<std::uint64_t> first_failed{size};
 
     // clang-format off
     #pragma omp parallel for schedule(static)
     // clang-format on
     for (std::uint64_t i = 0; i < size; ++i) {
+      // The error reported is the one of the first tree that fails, so the
+      // trees after a failed one are not needed.
+      if (i > first_failed) {
+        continue;
+      }
+
       for (std::uint64_t attempt = 0; attempt <= max_retries; ++attempt) {
         try {
           // Stream id is load-bearing for golden-file reproducibility (see
@@ -52,6 +66,7 @@ namespace ppforest2 {
           }
         } catch (...) {
           errors[i] = std::current_exception();
+          keep_lowest(first_failed, i);
           break;
         }
       }
