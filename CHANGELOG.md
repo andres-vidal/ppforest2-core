@@ -19,6 +19,7 @@
 
 ## Bug fixes
 
+- Core: an error while a tree is trained ends the training of the forest. The rest of its trees used to be trained before the error was reported.
 - Core: a feature that is constant among the observations of a node no longer stops the tree there. It made the PDA eigenproblem singular, so the node became a leaf even when other features could split it. PDA now leaves such features out of the node's projection, with a zero coefficient. Models change for data where this happened, which is common in regression and in datasets with many repeated values; trees without such nodes are the same.
 - CLI: `serve` no longer returns HTTP 500 on `GET /` from a browser when the saved model is a single tree. The HTML summary built its variable-importance section from permuted importance, which only forests have, so a tree aborted the render. The page now shows every importance measure the model has, each in its own section: projection importance for a tree, and projection, weighted projection and permuted importance for a forest.
 - CLI: an exception escaping a `serve` request handler now produces a 500 whose JSON body carries the error message, and the message is echoed to stderr, instead of an empty 500 that hid the cause.

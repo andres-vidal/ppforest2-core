@@ -263,6 +263,8 @@
  * - `two_groups` (cutpoint and grouping) is `true` by default; `false`
  *   declares that the function accepts any number of groups, which
  *   `binarize::None` needs.
+ * - `define` also takes an object that is called like the function, such as a
+ *   lambda with captures.
  * - The function runs in the threads that train the forest, so it must be
  *   thread-safe. Random numbers come from `Node::uniform`, which keeps
  *   training reproducible.

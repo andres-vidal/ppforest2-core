@@ -10,9 +10,11 @@
 #include "models/strategies/vars/VariableSelection.hpp"
 #include "utils/UserError.hpp"
 
+#include <functional>
 #include <map>
 #include <set>
 #include <string>
+#include <type_traits>
 #include <utility>
 
 #include <nlohmann/json.hpp>
@@ -34,15 +36,18 @@ namespace ppforest2::custom {
    * The function runs in the threads that train the forest.
    *
    * @tparam Base      Strategy family.
-   * @tparam Function  Type of the function.
+   * @tparam Pointer   Type of a pointer to the function.
    */
-  template<typename Base, typename Function> class CustomStrategy : public Base {
+  template<typename Base, typename Pointer> class CustomStrategy : public Base {
   public:
+    /** @brief The function, or an object called like it that keeps state. */
+    using Function = std::function<std::remove_pointer_t<Pointer>>;
+
     std::string const id;
     Params const params;
 
     /** @brief Define the function of @p id, replacing any previous one. */
-    static void define(std::string const& id, Function function) { functions()[id] = function; }
+    static void define(std::string const& id, Function function) { functions()[id] = std::move(function); }
 
     nlohmann::json to_json() const override {
       nlohmann::json j = {{"name", "custom"}, {"id", id}};

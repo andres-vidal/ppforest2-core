@@ -182,7 +182,7 @@ namespace {
     return 0.5F;
   }
 
-  float nan(Node const& /*node*/) {
+  float not_a_number(Node const& /*node*/) {
     return std::numeric_limits<float>::quiet_NaN();
   }
 
@@ -461,9 +461,34 @@ TEST_F(CustomStrategies, UniformIsReproducible) {
 // Errors
 // ---------------------------------------------------------------------------
 
+TEST_F(CustomStrategies, FunctionCanKeepState) {
+  int calls = 0;
+  CustomStopRule::define("count", [&calls](Node const&) {
+    ++calls;
+    return true;
+  });
+  CustomStopRule const rule("count", {});
+
+  EXPECT_TRUE(rule.should_stop(f.ctx, f.rng));
+  EXPECT_TRUE(rule.should_stop(f.ctx, f.rng));
+  EXPECT_EQ(calls, 2);
+}
+
 TEST_F(CustomStrategies, ErrorOfTheFunctionNamesTheStrategy) {
   json const spec = {{"pp", spec_of("throws")}, {"threads", 4}};
   EXPECT_EQ(error_of([&] { train(spec, "iris"); }), "Custom strategy 'throws' failed: no luck");
+}
+
+TEST_F(CustomStrategies, ForestStopsAtTheFirstError) {
+  int calls = 0;
+  CustomProjectionPursuit::define("count", [&calls](Node const&) -> Projection {
+    ++calls;
+    throw std::runtime_error("call " + std::to_string(calls));
+  });
+
+  json const spec = {{"pp", spec_of("count")}, {"threads", 1}};
+  EXPECT_EQ(error_of([&] { train(spec, "iris"); }), "Custom strategy 'count' failed: call 1");
+  EXPECT_EQ(calls, 1);
 }
 
 TEST_F(CustomStrategies, UndefinedFunctionFailsOnlyWhenTraining) {
@@ -536,7 +561,7 @@ TEST_F(CustomStrategies, InvalidSides) {
 }
 
 TEST_F(CustomStrategies, CutpointNotFinite) {
-  CustomCutpoint::define("nan", nan);
+  CustomCutpoint::define("nan", not_a_number);
   project();
   EXPECT_THROW(CustomCutpoint("nan", {}).locate(f.ctx, f.rng), UserError);
 }
@@ -545,7 +570,7 @@ TEST_F(CustomStrategies, InvalidLeaf) {
   CustomLeaf::define("negative", value<-1>);
   CustomLeaf::define("beyond", value<2>);
   CustomLeaf::define("half", half);
-  CustomLeaf::define("nan", nan);
+  CustomLeaf::define("nan", not_a_number);
 
   for (std::string const id : {"negative", "beyond", "half", "nan"}) {
     EXPECT_THROW(CustomLeaf(id, {}).create_leaf(f.ctx, f.rng), UserError) << id;
